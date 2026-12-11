@@ -1042,3 +1042,16 @@ button { font: inherit; color: inherit; }
 .petals { z-index: 0; }
 #main, .colophon { position: relative; z-index: 1; }
 .layout-book .book { z-index: 2; }
+
+/* ── topic tags on papers ── */
+.tags { list-style: none; margin: .1rem 0 .55rem; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem; }
+.tags li { --t: var(--sky); padding: .1rem .55rem; border-radius: 999px; font-size: .72rem; line-height: 1.5; color: var(--night);
+  background: color-mix(in srgb, var(--t) 28%, var(--paper-hi)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t) 55%, transparent); }
+.tags li[data-tag="Coding agents"] { --t: var(--blossom); }
+.tags li[data-tag="AI4SE"], .tags li[data-tag="SE4AI"] { --t: var(--lavender); }
+.tags li[data-tag="Requirements engineering"] { --t: var(--peach); }
+.tags li[data-tag="Model-driven engineering"] { --t: var(--sky); }
+.tags li[data-tag="Multi-model consistency"] { --t: var(--sage); }
+.tags li[data-tag="Software testing"] { --t: var(--gilt); }
+.tags li[data-tag="Domain-driven design"] { --t: var(--sky-mid); }
+.tags li[data-tag="Empirical study"], .tags li[data-tag="Open source"], .tags li[data-tag="Benchmark"], .tags li[data-tag="Literature study"] { --t: var(--line); color: var(--ink-soft); }

@@ -406,6 +406,7 @@
         "<div>" +
           '<p class="track__title">' + esc(p.title) + "</p>" +
           (p.summary ? '<p class="track__summary">' + esc(p.summary) + "</p>" : "") +
+          (p.tags && p.tags.length ? '<ul class="tags" aria-label="Topics">' + p.tags.map(function (t) { return '<li data-tag="' + esc(t) + '">' + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
           '<p class="track__authors">' + authorsHTML(p) + "</p>" +
           '<p class="track__venue">' +
             (p.award ? '<span class="award">' + AWARD_ICON + esc(p.award) + "</span>" : "") +

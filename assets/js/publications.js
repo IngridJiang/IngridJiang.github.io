@@ -52,6 +52,7 @@ window.PUBLICATIONS = [
     venueShort: "arXiv",
     year: 2026,
     type: "preprint",
+    tags: ["Coding agents", "AI4SE", "Requirements engineering", "Empirical study"],
     summary:
       "Mines 3,553 real coding-agent sessions and finds that requirements arriving after the agent has started coding lead to about twice as much rework.",
     links: { arxiv: "https://arxiv.org/abs/2609.03028" },
@@ -64,6 +65,7 @@ window.PUBLICATIONS = [
     venueShort: "arXiv",
     year: 2026,
     type: "preprint",
+    tags: ["Coding agents", "AI4SE", "Open source", "Empirical study"],
     summary:
       "Studies open-source projects that adopted AI coding agents: afterwards, each pull request involves 4 to 10% fewer distinct human contributors.",
     links: { arxiv: "https://arxiv.org/abs/2606.26289" },
@@ -76,6 +78,7 @@ window.PUBLICATIONS = [
     venueShort: "PROFES 2026",
     year: 2026,
     type: "conference",
+    tags: ["SE4AI", "Requirements engineering", "Empirical study"],
     summary:
       "Studies whether the configuration of a multi-agent requirements engineering system changes the quality of the process it runs.",
     links: { doi: "https://doi.org/10.1007/978-3-032-45954-1_24" },
@@ -88,6 +91,7 @@ window.PUBLICATIONS = [
     venueShort: "arXiv",
     year: 2026,
     type: "preprint",
+    tags: ["SE4AI", "Requirements engineering", "Benchmark"],
     summary:
       "An open harness that compares multi-agent requirements engineering frameworks under one protocol, on cases mined from real GitHub feature requests.",
     links: { arxiv: "https://arxiv.org/abs/2611.13925" },
@@ -104,6 +108,7 @@ window.PUBLICATIONS = [
     award: "Best Paper Award",
     year: 2026,
     type: "conference",
+    tags: ["AI4SE", "Model-driven engineering", "Empirical study"],
     summary:
       "Generates model transformation code in four languages with three LLMs and compares prompting strategies. Few-shot examples consistently improve syntactic correctness; semantic correctness depends on the language.",
     links: { doi: "https://doi.org/10.5381/jot.2026.25.3.a22", arxiv: "https://arxiv.org/abs/2606.25193", repo: "https://doi.org/10.5445/IR/1000194182" },
@@ -116,6 +121,7 @@ window.PUBLICATIONS = [
     venueShort: "EMSE",
     year: 2027,
     type: "journal",
+    tags: ["AI4SE", "Model-driven engineering", "Literature study"],
     summary:
       "Maps 86 studies of LLMs in model-driven engineering: most use prompted, API-based LLMs to generate models, and few address migration, DSL engineering or metamodelling.",
     links: { doi: "https://doi.org/10.1007/s10664-026-10921-4" },
@@ -128,6 +134,7 @@ window.PUBLICATIONS = [
     venueShort: "SoSyM",
     year: 2026,
     type: "journal",
+    tags: ["AI4SE", "Model-driven engineering"],
     summary:
       "Evaluates how well LLMs update the instances of a textual DSL when its language definition evolves.",
     links: { doi: "https://doi.org/10.1007/s10270-026-01402-9" },
@@ -141,6 +148,7 @@ window.PUBLICATIONS = [
     note: "Published in the Journal of Object Technology 25(3)",
     year: 2026,
     type: "conference",
+    tags: ["AI4SE", "Model-driven engineering"],
     summary:
       "Uses LLMs to adapt Xtext grammars after the metamodel changes, learning from how earlier grammar versions were adapted, and outperforms a rule-based baseline on the evaluated languages.",
     links: { doi: "https://doi.org/10.5381/jot.2026.25.3.a13", arxiv: "https://arxiv.org/abs/2605.21465" },
@@ -153,6 +161,7 @@ window.PUBLICATIONS = [
     venueShort: "arXiv",
     year: 2026,
     type: "preprint",
+    tags: ["AI4SE", "Model-driven engineering"],
     summary:
       "Tests whether LLMs can build multi-level models. The generated models are mostly syntactically correct, with 52 to 79% semantic correctness; structure that the task only implies is often missing.",
     links: { arxiv: "https://arxiv.org/abs/2607.13257" },
@@ -167,6 +176,7 @@ window.PUBLICATIONS = [
     venueShort: "arXiv",
     year: 2026,
     type: "preprint",
+    tags: ["Multi-model consistency", "Model-driven engineering"],
     summary:
       "Formulates numeric consistency repair across models as a planning problem, so a standard planner can find valid, low-cost repairs when consistency rules change values.",
     links: { arxiv: "https://arxiv.org/abs/2612.16696" },
@@ -180,6 +190,7 @@ window.PUBLICATIONS = [
     note: "Published in the Journal of Object Technology 25(3)",
     year: 2026,
     type: "conference",
+    tags: ["Multi-model consistency", "Software testing", "Model-driven engineering"],
     summary:
       "Uses concolic execution to explore the paths that consistency-preserving rules can take after a model changes.",
     links: { doi: "https://doi.org/10.5381/jot.2026.25.3.a9", repo: "https://doi.org/10.5445/IR/1000194184" },
@@ -192,6 +203,7 @@ window.PUBLICATIONS = [
     venueShort: "MODELS 2026",
     year: 2026,
     type: "conference",
+    tags: ["Multi-model consistency", "Model-driven engineering"],
     summary:
       "Analyses whether interdependent models stay consistent while parts of them are still uncertain.",
     links: { doi: "https://doi.org/10.1145/3822455.3838782" },
@@ -205,6 +217,7 @@ window.PUBLICATIONS = [
     venueShort: "ICMM 2026",
     year: 2026,
     type: "workshop",
+    tags: ["Multi-model consistency", "Model-driven engineering"],
     summary:
       "A conceptual response to the ICMM 2026 challenge on continuously managing consistency and inconsistency across many models.",
     links: {},
@@ -217,6 +230,7 @@ window.PUBLICATIONS = [
     venueShort: "MODELS-C 2025",
     year: 2025,
     type: "workshop",
+    tags: ["Multi-model consistency", "Model-driven engineering"],
     summary:
       "Solves the MoM 2025 satellite configuration challenge with Vitruvius, a framework that keeps the views of a system consistent.",
     links: { doi: "https://doi.org/10.1109/MODELS-C68889.2025.00115" },
@@ -231,6 +245,7 @@ window.PUBLICATIONS = [
     venueShort: "ESEC/FSE 2026",
     year: 2026,
     type: "conference",
+    tags: ["Model-driven engineering", "Domain-driven design"],
     summary:
       "A vision for constraint-based round-trip engineering that keeps tactical domain-driven design models and code consistent, aimed at everyday developers.",
     links: { doi: "https://doi.org/10.1145/3803437.3805566" },
@@ -243,6 +258,7 @@ window.PUBLICATIONS = [
     venueShort: "arXiv",
     year: 2026,
     type: "preprint",
+    tags: ["Model-driven engineering", "Domain-driven design"],
     summary:
       "Presents JDomInO, a tool that synchronises Java code and its domain model in both directions. The domain model can also give AI code assistants design context.",
     links: { arxiv: "https://arxiv.org/abs/2608.05612" },
@@ -256,6 +272,7 @@ window.PUBLICATIONS = [
     note: "Registered report, Stage 1 accepted and presented at ICSME 2026 in Benevento; the full study goes to Empirical Software Engineering",
     year: 2026,
     type: "conference",
+    tags: ["Domain-driven design", "Open source", "Empirical study"],
     summary:
       "A registered-report mining study of how domain-driven design building blocks are used and evolve in open-source projects, and how often bounded-context boundaries are violated.",
     links: { arxiv: "https://arxiv.org/abs/2606.23984" },
@@ -269,6 +286,7 @@ window.PUBLICATIONS = [
     note: "Registered report, Stage 1 accepted and presented at ICSME 2026 in Benevento; the full study goes to Empirical Software Engineering",
     year: 2026,
     type: "conference",
+    tags: ["Model-driven engineering", "Empirical study"],
     summary:
       "A registered-report experiment measuring how far a single change spreads in two-level compared with multi-level modelling.",
     links: { arxiv: "https://arxiv.org/abs/2606.24721" },
