@@ -379,6 +379,9 @@ button { font: inherit; color: inherit; }
 .card h3 { font-family: var(--font-display); font-size: 1.05rem; color: var(--sky-deep); margin-bottom: 1rem; }
 .interests { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
 .interests li { display: flex; gap: .7rem; align-items: baseline; line-height: 1.4; }
+.card__h { margin-top: 1.6rem; }
+.edu { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; line-height: 1.45; }
+.edu b { font-weight: 500; }
 .interests li::before { content: ""; flex: none; width: 7px; height: 7px; background: var(--gilt); transform: translateY(-2px) rotate(45deg); }
 
 .arc { position: relative; margin-top: clamp(3.5rem, 7vw, 5.5rem); }
