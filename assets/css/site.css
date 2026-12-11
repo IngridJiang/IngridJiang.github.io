@@ -1203,3 +1203,22 @@ button { font: inherit; color: inherit; }
   .sheet--lines, .sheet--latest { margin-top: 1.8rem; width: 100%; align-self: stretch; }
   .sheet--latest { display: block; transform: rotate(-1deg); }
 }
+
+/* ── light through the glass: a chosen pane flares, then its papers arrive one by one ── */
+@keyframes pane-flash { 0% { filter: brightness(1); } 30% { filter: brightness(1.55) saturate(1.25); } 100% { filter: brightness(1.12) saturate(1.1); } }
+.pane.is-flash .glass { opacity: 1; animation: pane-flash .8s var(--ease); }
+.liner.is-entering .tracks { animation: none; }
+.liner.is-entering .track { animation: rise .55s var(--ease) both; }
+.liner.is-entering .track:nth-child(2) { animation-delay: .07s; }
+.liner.is-entering .track:nth-child(3) { animation-delay: .14s; }
+.liner.is-entering .track:nth-child(4) { animation-delay: .21s; }
+.liner.is-entering .track:nth-child(5) { animation-delay: .28s; }
+.liner.is-entering .track:nth-child(n+6) { animation-delay: .35s; }
+
+/* ── links in text: on hover a gold thread draws in from the left ── */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a:not([class]) { background: linear-gradient(var(--gilt), var(--gilt)) no-repeat 0 calc(100% - .04em) / 0 1px; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    transition: background-size .45s var(--ease), text-decoration-color .25s, color .2s; }
+  a:not([class]):hover, a:not([class]):focus-visible { background-size: 100% 1px; text-decoration-color: transparent; }
+}
+

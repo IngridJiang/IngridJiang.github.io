@@ -580,6 +580,10 @@
     active = id;
     if (rose) {
       [].forEach.call(rose.querySelectorAll(".sector"), function (s) { s.classList.toggle("is-active", s.getAttribute("data-line") === id); });
+      if (!reduceMotion) {
+        var lit = key ? rose.querySelectorAll('.pane[data-key="' + key + '"]') : rose.querySelectorAll('.sector[data-line="' + id + '"] .pane');
+        [].forEach.call(lit, function (g) { g.classList.remove("is-flash"); void g.getBoundingClientRect(); g.classList.add("is-flash"); setTimeout(function () { g.classList.remove("is-flash"); }, 900); });
+      }
       var num = document.getElementById("rose-num");
       if (num) num.textContent = l.numeral;
     }

@@ -60,7 +60,7 @@
       '<svg class="cat__sitter" viewBox="0 0 120 120" aria-hidden="true"><g data-part="belly"><path class="cat__fur" d="M60 50 C 40 50, 31 72, 32 94 C 33 108, 40 116, 50 116 L 72 116 C 84 116, 90 106, 88 92 C 87 72, 80 50, 60 50 Z"/><path class="cat__white" d="M60 62 C 52 64, 49 78, 53 92 C 55 99, 65 99, 67 92 C 71 78, 68 64, 60 62 Z"/></g><g data-part="paw"><ellipse class="cat__white cat__toes" cx="52" cy="114" rx="6.5" ry="3.6"/></g><g class="cat__paw" data-part="paw"><ellipse class="cat__white cat__toes" cx="67" cy="114" rx="6.5" ry="3.6"/></g><g class="cat__tail" data-part="tail"><path class="cat__tailpath" d="M86 100 C 100 100, 104 112, 92 115 C 80 117, 60 117, 44 116"/><path class="cat__tailtip" d="M50 116 C 46 116, 42 116, 40 115"/></g><g class="cat__head" data-part="head"><g class="cat__ear cat__ear--l" data-part="ear"><path class="cat__fur" d="M40 34 C 39 24, 41 15, 44 11 C 50 14, 55 20, 57 25 Z"/><path class="cat__inner" d="M43 29 C 43 23, 44 18, 46 16 C 49 18, 52 21, 53 24 Z"/></g><g class="cat__ear cat__ear--r" data-part="ear"><path class="cat__fur" d="M80 34 C 81 24, 79 15, 76 11 C 70 14, 65 20, 63 25 Z"/><path class="cat__inner" d="M77 29 C 77 23, 76 18, 74 16 C 71 18, 68 21, 67 24 Z"/></g><ellipse class="cat__fur" cx="60" cy="38" rx="23" ry="18.5"/><path class="cat__stripe" d="M55 22 C 55 25, 56 27, 57 28 M60 21 L 60 27 M65 22 C 65 25, 64 27, 63 28"/><ellipse class="cat__white" cx="60" cy="46" rx="9" ry="6"/><ellipse class="cat__blush" cx="47" cy="44" rx="3.6" ry="2"/><ellipse class="cat__blush" cx="73" cy="44" rx="3.6" ry="2"/><g class="cat__eyes"><ellipse class="cat__eye" cx="51" cy="37" rx="2.7" ry="3.3"/><ellipse class="cat__eye" cx="69" cy="37" rx="2.7" ry="3.3"/><circle class="cat__glint" cx="51.9" cy="35.9" r=".95"/><circle class="cat__glint" cx="69.9" cy="35.9" r=".95"/></g><g data-part="nose"><path class="cat__nose" d="M58.2 43.2 L 61.8 43.2 L 60 45.4 Z"/><path class="cat__line" d="M57.4 47.6 Q 58.7 49.2 60 47.6 Q 61.3 49.2 62.6 47.6"/></g><path class="cat__whisk" d="M49 45 L 37 43.5 M49 47.5 L 37 49 M71 45 L 83 43.5 M71 47.5 L 83 49"/></g><path class="cat__collar" d="M46 58 Q 60 64 74 58"/><circle class="cat__bell" cx="60" cy="62.4" r="2.8"/></svg>';
     book.appendChild(cat);
     var lines = ["mrrp!", "meow", "purr…", "nya~", "mrrrow~", "prrt?"];
-    var pageLine = { about: "mew!", news: "mew?", publications: "nyaa…", service: "prrt~" };
+    var pageLine = { about: "mew! (=^･ω･^=)", news: "mew? (=・ω・=)", publications: "nyaa… (=˘ω˘=)", service: "prrt~ ✿" };
     var spot = { about: .62, news: .34, publications: .12, service: .5 };
     var sayT, n0 = 0, cx = null, walkT, held = null;
     /* the page may be scaled up on large screens: screen pixels / zoom = CSS pixels */
@@ -392,6 +392,7 @@
     /* page turns: a pounce, then a little walk to its spot on the new page, then a hello */
     book.addEventListener("pageturn", function (e) {
       var id = current; wake(false); hopOff(true);
+      cat.classList.toggle("is-left", book.dataset.dir === "fwd");
       poke("is-pounce", Math.random() < .5 ? "!" : "mrrp?");
       setTimeout(function () {
         onArrive = function () { say(pageLine[id] || "mrrp!"); hearts(3); mood("love", 1800); };
@@ -480,11 +481,38 @@
     window.addEventListener("resize", function () { hopOff(true); place(freeX(cx || 0), false); setToy(tx); });
 
     var current = null;
-    function show(id, scroll) {
-      if (id === current) { if (scroll) book.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); return; }
+    /* the page just left lifts off at the spine and turns away, showing the new one beneath */
+    function leaf(prev, dir) {
+      var was = pages.querySelector(".book__leaf"); if (was) was.remove();
+      var l = prev.cloneNode(true);
+      l.classList.remove("turn-fwd", "turn-back"); l.classList.add("book__leaf", "leaf-" + dir);
+      l.removeAttribute("role"); l.setAttribute("aria-hidden", "true"); l.inert = true;
+      l.style.height = prev.offsetHeight + "px";
+      pages.appendChild(l);
+      var done = function () { if (l.parentNode) l.remove(); };
+      l.addEventListener("animationend", function (e) { if (e.target === l) done(); });
+      setTimeout(done, 1200);
+    }
+    /* the book's top edge is on screen near where it rests after scrolling to it */
+    function bookInView() { var r = book.getBoundingClientRect(); return r.top > -8 && r.top < innerHeight * .45; }
+    function afterScroll(fn) {
+      var done = false, go = function () { if (done) return; done = true; removeEventListener("scrollend", go); fn(); };
+      addEventListener("scrollend", go); setTimeout(go, 900);
+    }
+    function show(id, scroll, after) {
+      if (id === current) { if (scroll && !bookInView()) book.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); if (after) after(); return; }
+      /* turn the page only once the book is in view, so the turn can be seen */
+      if (scroll && scroll !== "here" && !reduce && current && !bookInView()) {
+        book.scrollIntoView({ behavior: "smooth" });
+        afterScroll(function () { show(id, "here", after); });
+        return;
+      }
       var dir = current && ids.indexOf(id) < ids.indexOf(current) ? "back" : "fwd";
+      var prev = current && pages.querySelector('.book__page[data-page="' + current + '"]');
+      if (prev && scroll && !reduce) leaf(prev, dir);
+      book.dataset.dir = dir;
       current = id;
-      pages.querySelectorAll(".book__page").forEach(function (p) {
+      pages.querySelectorAll(".book__page:not(.book__leaf)").forEach(function (p) {
         var on = p.dataset.page === id;
         p.hidden = !on;
         p.classList.remove("turn-fwd", "turn-back");
@@ -492,9 +520,10 @@
       });
       tabs.querySelectorAll(".book__tab").forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.page === id)); });
       document.querySelectorAll(".masthead nav a").forEach(function (a) { a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + id); });
-      if (scroll) book.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+      if (scroll && scroll !== "here" && !bookInView()) book.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
       if (scroll) book.dispatchEvent(new Event("pageturn"));
       var arc = document.getElementById("arc"); if (id === "about" && arc) arc.classList.add("is-grown");
+      if (after) after();
     }
     tabs.addEventListener("click", function (e) { var t = e.target.closest(".book__tab"); if (t) show(t.dataset.page, true); });
     /* any in-page link that points into a page opens that page first */
@@ -502,8 +531,10 @@
       var a = e.target.closest('a[href^="#"]'); if (!a) return;
       var target = document.getElementById(a.getAttribute("href").slice(1)); if (!target) return;
       var pg = target.closest(".book__page"); if (!pg) return;
-      e.preventDefault(); show(pg.dataset.page, true);
-      if (target.id !== pg.dataset.page && target.id !== ids[0]) setTimeout(function () { target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); }, 450);
+      e.preventDefault();
+      show(pg.dataset.page, true, target.id !== pg.dataset.page && target.id !== ids[0] ? function () {
+        setTimeout(function () { target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); }, 650);
+      } : null);
     }, true);
     var h = location.hash.slice(1), start = h && document.getElementById(h) && document.getElementById(h).closest(".book__page");
     show(start ? start.dataset.page : "about", false);
