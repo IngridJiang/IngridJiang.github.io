@@ -14,7 +14,7 @@ window.ALBUMS = [
     title: "Coding Agents at Work",
     short: "Coding agents",
     blurb:
-      "Coding agents in real use: requirements that arrive after the code, human contributor communities after agents arrive, and how multi-agent systems carry out requirements engineering.",
+      "How developers work with AI coding agents: requirements that appear after the agent has started coding, changes in open-source contributor communities, and multi-agent systems for requirements engineering.",
   },
   {
     id: "llm-mde",
@@ -22,7 +22,7 @@ window.ALBUMS = [
     title: "Language Models for Modelling",
     short: "Language models",
     blurb:
-      "What large language models can and cannot do for model-driven engineering, measured rather than assumed: transformation languages, grammars, textual DSLs and multi-level models.",
+      "Large language models in model-driven engineering: generating model transformations, adapting grammars, co-evolving textual DSLs and building multi-level models, each evaluated systematically.",
   },
   {
     id: "consistency",
@@ -30,7 +30,7 @@ window.ALBUMS = [
     title: "Consistency Across Models",
     short: "Consistency",
     blurb:
-      "A system is described by many models, kept in different tools. How to keep them in agreement: repairing broken constraints, exploring consistency-preserving paths, and reasoning under uncertainty.",
+      "Keeping the different models of one system consistent: repairing inconsistencies with automated planning, exploring consistency-preserving paths, and analysing consistency under uncertainty.",
   },
   {
     id: "models-code",
@@ -38,7 +38,7 @@ window.ALBUMS = [
     title: "Models and Code",
     short: "Models and code",
     blurb:
-      "Domain-driven design and modelling in practice: round-trip engineering between domain models and code, and studies of how real projects and modelling hierarchies are maintained.",
+      "Keeping domain models and code in sync through round-trip engineering, and empirical studies of domain-driven design and multi-level modelling in practice.",
   },
 ];
 
@@ -53,7 +53,7 @@ window.PUBLICATIONS = [
     year: 2026,
     type: "preprint",
     summary:
-      "Mines 3,553 real coding-agent sessions: a requirement that arrives after the agent has started coding is followed by about twice as much rewriting of the agent's code.",
+      "Mines 3,553 real coding-agent sessions and finds that requirements arriving after the agent has started coding lead to about twice as much rework.",
     links: { arxiv: "https://arxiv.org/abs/2609.03028" },
   },
   {
@@ -65,7 +65,7 @@ window.PUBLICATIONS = [
     year: 2026,
     type: "preprint",
     summary:
-      "Measures how AI coding agents change open-source communities: after adoption, each pull request involves 4 to 10% fewer distinct human contributors.",
+      "Studies open-source projects that adopted AI coding agents: afterwards, each pull request involves 4 to 10% fewer distinct human contributors.",
     links: { arxiv: "https://arxiv.org/abs/2606.26289" },
   },
   {
@@ -105,7 +105,7 @@ window.PUBLICATIONS = [
     year: 2026,
     type: "conference",
     summary:
-      "Builds and compares prompting strategies for generating model transformation code in four languages with three LLMs: few-shot examples fix syntax, semantics stays hard.",
+      "Generates model transformation code in four languages with three LLMs and compares prompting strategies. Few-shot examples consistently improve syntactic correctness; semantic correctness depends on the language.",
     links: { doi: "https://doi.org/10.5381/jot.2026.25.3.a22", arxiv: "https://arxiv.org/abs/2606.25193", repo: "https://doi.org/10.5445/IR/1000194182" },
   },
   {
@@ -117,7 +117,7 @@ window.PUBLICATIONS = [
     year: 2027,
     type: "journal",
     summary:
-      "Maps 86 studies of LLMs in model-driven engineering: most generate models with prompted, API-based LLMs, while migration, DSL engineering and metamodelling are barely explored.",
+      "Maps 86 studies of LLMs in model-driven engineering: most use prompted, API-based LLMs to generate models, and few address migration, DSL engineering or metamodelling.",
     links: { doi: "https://doi.org/10.1007/s10664-026-10921-4" },
   },
   {
@@ -142,7 +142,7 @@ window.PUBLICATIONS = [
     year: 2026,
     type: "conference",
     summary:
-      "Adapts Xtext grammars after metamodel evolution by learning from earlier versions, getting every adaptation right on the test languages where the rule-based baseline falls short.",
+      "Uses LLMs to adapt Xtext grammars after the metamodel changes, learning from how earlier grammar versions were adapted, and outperforms a rule-based baseline on the evaluated languages.",
     links: { doi: "https://doi.org/10.5381/jot.2026.25.3.a13", arxiv: "https://arxiv.org/abs/2605.21465" },
   },
   {
@@ -154,7 +154,7 @@ window.PUBLICATIONS = [
     year: 2026,
     type: "preprint",
     summary:
-      "Tests whether LLMs can build multi-level models: syntax is largely right, but they miss structure the task only implies, reaching 52 to 79% semantic correctness.",
+      "Tests whether LLMs can build multi-level models. The generated models are mostly syntactically correct, with 52 to 79% semantic correctness; structure that the task only implies is often missing.",
     links: { arxiv: "https://arxiv.org/abs/2607.13257" },
   },
 
@@ -168,7 +168,7 @@ window.PUBLICATIONS = [
     year: 2026,
     type: "preprint",
     summary:
-      "Encodes numeric consistency repair across models as a planning task, so a standard planner finds the valid and cheapest repairs even while tool rules keep changing values.",
+      "Formulates numeric consistency repair across models as a planning problem, so a standard planner can find valid, low-cost repairs when consistency rules change values.",
     links: { arxiv: "https://arxiv.org/abs/2612.16696" },
   },
   {
@@ -206,7 +206,7 @@ window.PUBLICATIONS = [
     year: 2026,
     type: "workshop",
     summary:
-      "A conceptual response to the ICMM 2026 challenge on managing consistency, and tolerating inconsistency, continuously across many models.",
+      "A conceptual response to the ICMM 2026 challenge on continuously managing consistency and inconsistency across many models.",
     links: {},
   },
   {
@@ -232,7 +232,7 @@ window.PUBLICATIONS = [
     year: 2026,
     type: "conference",
     summary:
-      "Envisions constraint-based round-trip engineering that keeps tactical domain-driven design models and code in step, for everyday developers.",
+      "A vision for constraint-based round-trip engineering that keeps tactical domain-driven design models and code consistent, aimed at everyday developers.",
     links: { doi: "https://doi.org/10.1145/3803437.3805566" },
   },
   {
@@ -244,7 +244,7 @@ window.PUBLICATIONS = [
     year: 2026,
     type: "preprint",
     summary:
-      "Presents JDomInO, which synchronises Java code and its domain model in both directions and could give AI code assistants the design context that raw code lacks.",
+      "Presents JDomInO, a tool that synchronises Java code and its domain model in both directions. The domain model can also give AI code assistants design context.",
     links: { arxiv: "https://arxiv.org/abs/2608.05612" },
   },
   {
@@ -257,7 +257,7 @@ window.PUBLICATIONS = [
     year: 2026,
     type: "conference",
     summary:
-      "A pre-registered mining study of how DDD building blocks are used and evolve in open-source projects, and how often bounded-context boundaries break.",
+      "A registered-report mining study of how domain-driven design building blocks are used and evolve in open-source projects, and how often bounded-context boundaries are violated.",
     links: { arxiv: "https://arxiv.org/abs/2606.23984" },
   },
   {
@@ -270,7 +270,7 @@ window.PUBLICATIONS = [
     year: 2026,
     type: "conference",
     summary:
-      "A pre-registered experiment comparing how far a single change cascades in two-level versus multi-level modelling.",
+      "A registered-report experiment measuring how far a single change spreads in two-level compared with multi-level modelling.",
     links: { arxiv: "https://arxiv.org/abs/2606.24721" },
   },
 ];
