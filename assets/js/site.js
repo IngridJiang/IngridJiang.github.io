@@ -385,13 +385,13 @@
       '<path class="pa-stem" d="M196 30 C 150 40, 120 20, 90 44 S 40 90, 30 140 C 26 160, 40 172, 52 164"/>' +
       L(120, 34, 200, 22, "pa-leaf") + L(78, 64, 150, 24, "pa-leaf light") + L(44, 104, 210, 22, "pa-leaf") + L(36, 150, 120, 18, "pa-leaf light") +
       B(52, 164, 10, "soft") + B(100, 42, 7) + "</svg>";
-    var tl = '<svg class="spill spill--tl" viewBox="0 0 200 180" aria-hidden="true">' +
-      '<path class="pa-stem" d="M150 120 C 120 70, 80 54, 50 62 C 24 69, 14 92, 26 108 C 34 118, 48 112, 44 102"/>' +
-      '<path class="pa-stem" d="M96 58 C 92 36, 70 20, 46 24"/>' +
-      '<path class="pa-hair" d="M140 110 C 112 84, 96 80, 70 84"/>' +
-      L(118, 82, 200, 22, "pa-leaf") + L(80, 58, 160, 20, "pa-leaf light") + L(34, 72, 230, 20, "pa-leaf") + L(70, 30, 190, 18, "pa-leaf light") + L(130, 104, 60, 18, "pa-leaf") +
-      B(44, 102, 11) + B(46, 24, 8, "soft") + B(100, 64, 6, "soft") +
-      '<path class="pa-spark" d="' + star(160, 40, 7, 2, 4) + '"/><path class="pa-spark" d="' + star(130, 22, 4.5, 1.3, 4) + '"/><path class="pa-spark" d="' + star(14, 40, 4, 1.2, 4) + '"/>' +
+    var tl = '<svg class="spill spill--tl" viewBox="0 0 200 240" aria-hidden="true">' +
+      '<path class="pa-stem" d="M132 240 C 128 214, 112 186, 96 160 C 82 136, 64 112, 46 94 C 30 78, 16 62, 22 48 C 27 37, 42 38, 40 50"/>' +
+      '<path class="pa-stem" d="M78 128 C 92 100, 118 78, 150 66 C 170 59, 186 60, 190 70"/>' +
+      '<path class="pa-hair" d="M104 172 C 92 150, 80 140, 66 136"/>' +
+      L(98, 164, 200, 20, "pa-leaf") + L(64, 114, 150, 20, "pa-leaf light") + L(40, 86, 220, 18, "pa-leaf") + L(122, 84, 230, 18, "pa-leaf light") + L(160, 64, 160, 16, "pa-leaf") + L(24, 60, 120, 16, "pa-leaf light") +
+      B(40, 50, 10) + B(190, 70, 8, "soft") + B(66, 136, 6, "soft") +
+      '<path class="pa-spark" d="' + star(14, 22, 5, 1.5, 4) + '"/><path class="pa-spark" d="' + star(74, 30, 6, 1.7, 4) + '"/><path class="pa-spark" d="' + star(118, 40, 3.5, 1, 4) + '"/>' +
       "</svg>";
     sheet.insertAdjacentHTML("beforeend", right + left + tl);
   }
