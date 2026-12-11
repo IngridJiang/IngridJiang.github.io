@@ -123,19 +123,144 @@
       var p = document.createElement("span"); p.className = "cat__puff"; p.setAttribute("aria-hidden", "true");
       p.innerHTML = "<i></i><i></i><i></i>";
       cat.appendChild(p); setTimeout(function () { p.remove(); }, 1900);
-      cat.classList.remove("is-toot"); void cat.offsetWidth; cat.classList.add("is-toot");
+      cat.classList.remove("is-toot"); void cat.offsetWidth; cat.classList.add("is-toot"); mood("smug", 1600);
       setTimeout(function () { cat.classList.remove("is-toot"); }, 1600);
       if (!quiet) say(["*pfft*", "*prrrp*", "…mew?"][Math.floor(Math.random() * 3)]);
     }
-    (function idleToot() {
-      setTimeout(function () { if (!document.hidden && !reduce) toot(false); idleToot(); }, 35000 + Math.random() * 40000);
+    /* faces: drawn over the head, one shown at a time through data-mood */
+    var EYE = "#2b3442";
+    function heart(x, y) { return "M" + x + " " + (y + 2.6) + " C" + (x - 4.2) + " " + (y - .6) + "," + (x - 2.6) + " " + (y - 4.4) + "," + x + " " + (y - 1.8) + " C" + (x + 2.6) + " " + (y - 4.4) + "," + (x + 4.2) + " " + (y - .6) + "," + x + " " + (y + 2.6) + "Z"; }
+    cat.querySelector(".cat__head").insertAdjacentHTML("beforeend",
+      '<g class="cat__f f-happy"><path class="cat__fl" d="M47.6 38.2 Q51 33.6 54.4 38.2 M65.6 38.2 Q69 33.6 72.4 38.2"/><path class="cat__fm" d="M56.8 47.4 Q60 52.4 63.2 47.4 Z"/></g>' +
+      '<g class="cat__f f-sleepy f-yawn"><path class="cat__fl" d="M47.6 37.2 Q51 40 54.4 37.2 M65.6 37.2 Q69 40 72.4 37.2"/></g>' +
+      '<g class="cat__f f-yawn"><ellipse class="cat__fm" cx="60" cy="49.6" rx="3.2" ry="4.2"/><ellipse class="cat__ft" cx="60" cy="52" rx="2" ry="1.5"/></g>' +
+      '<g class="cat__f f-love"><path class="cat__fh" d="' + heart(51, 37) + " " + heart(69, 37) + '"/></g>' +
+      '<g class="cat__f f-shock"><circle class="cat__fw" cx="51" cy="37" r="3.9"/><circle class="cat__fw" cx="69" cy="37" r="3.9"/><circle class="cat__fp" cx="51" cy="37" r="1.5"/><circle class="cat__fp" cx="69" cy="37" r="1.5"/><ellipse class="cat__fm" cx="60" cy="49.2" rx="1.7" ry="2.3"/></g>' +
+      '<g class="cat__f f-angry"><path class="cat__fl cat__brow" d="M45.4 31.4 L54.6 34.4 M74.6 31.4 L65.4 34.4"/><path class="cat__fl" d="M56.4 49.2 Q60 46.6 63.6 49.2"/><path class="cat__fang" d="M57.7 48.2 L58.2 50 L58.8 47.8 Z M61.2 47.8 L61.8 50 L62.3 48.2 Z"/></g>' +
+      '<g class="cat__f f-smug"><path class="cat__lid" d="M47.4 32.8 L54.6 32.8 L54.6 37.2 Q51 36.2 47.4 37.2 Z M65.4 32.8 L72.6 32.8 L72.6 37.2 Q69 36.2 65.4 37.2 Z"/><path class="cat__fl" d="M47.4 37.2 Q51 36.2 54.6 37.2 M65.4 37.2 Q69 36.2 72.6 37.2 M57 47.6 Q60.6 49.4 63.6 46.6"/></g>' +
+      '<g class="cat__f f-blep"><path class="cat__ft" d="M58.9 48.2 Q58.9 51.6 60 51.6 Q61.1 51.6 61.1 48.2 Z"/></g>' +
+      '<g class="cat__f f-dizzy"><path class="cat__fl" d="M48.6 34.6 L53.4 39.4 M53.4 34.6 L48.6 39.4 M66.6 34.6 L71.4 39.4 M71.4 34.6 L66.6 39.4 M56.4 48 Q58.2 46.6 60 48 Q61.8 49.4 63.6 48"/></g>');
+    var moodT;
+    function mood(m, ms) {
+      clearTimeout(moodT);
+      if (m) cat.dataset.mood = m; else delete cat.dataset.mood;
+      if (m && ms) moodT = setTimeout(function () { delete cat.dataset.mood; }, ms);
+    }
+    function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+    /* mischief, every so often while the cat is on screen and nobody is playing with it */
+    var napping = false, napT, justWoke = false, lastPoke = Date.now(), lastMis = "";
+    function onScreen() { var r = cat.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
+    function wake(cross) {
+      if (!napping) return;
+      napping = false; clearTimeout(napT); cat.classList.remove("is-napping");
+      if (cross) { mood("angry", 1700); poke("is-pounce", pick(["hmph!", "MRAOW.", "*grumpy*", "five more minutes…"])); }
+      else { mood("yawn", 1300); say("*stretches*"); }
+    }
+    /* cats push things off ledges: a ball of yarn appears, gets a look, then goes over the edge */
+    function knock() {
+      var y = document.createElement("span"); y.className = "cat__yarn"; y.setAttribute("aria-hidden", "true");
+      cat.appendChild(y); mood("smug");
+      setTimeout(function () { say("…"); }, 500);
+      setTimeout(function () {
+        poke("is-pounce"); y.classList.add("is-falling");
+        say(pick(["oops.", "*innocent*", "…wasn't me", "*pushes it off*"]));
+      }, 1500);
+      setTimeout(function () { y.remove(); mood(null); }, 3300);
+    }
+    function scratch() {
+      mood("angry", 1900); poke("is-trap", pick(["*scritch scritch*", "*sharpens claws*"]));
+      var s = document.createElement("span"); s.className = "cat__scratch"; s.setAttribute("aria-hidden", "true"); s.innerHTML = "<i></i><i></i><i></i>";
+      cat.appendChild(s); setTimeout(function () { s.remove(); }, 3200);
+    }
+    /* walk over to the page title and bat it */
+    function bonk() {
+      var hd = book.querySelector(".book__page:not([hidden]) .heading");
+      if (!hd) return knock();
+      var k = zoom(), br = book.getBoundingClientRect(), hr = hd.getBoundingClientRect();
+      var tx = (hr.left + hr.width * .55 - br.left) / k - cat.offsetWidth / 2;
+      mood("smug");
+      onArrive = function () {
+        poke("is-pounce", pick(["*bonk*", "*bap*", "tilted. better."]));
+        hd.classList.remove("is-bonked"); void hd.offsetWidth; hd.classList.add("is-bonked");
+        setTimeout(function () { hd.classList.remove("is-bonked"); mood(null); }, 1400);
+      };
+      if (!place(freeX(tx), true)) arrive();
+    }
+    var MIS = {
+      nap: function () { napping = true; mood("sleepy"); cat.classList.add("is-napping"); say("*curls up*"); napT = setTimeout(function () { wake(false); }, 10000); },
+      yawn: function () { mood("yawn", 1500); say("*yaaawn*"); },
+      blep: function () { mood("blep", 3500); },
+      stare: function () { mood("smug", 2600); say(pick(["…", "*judges you*"])); },
+      knock: knock, knock2: knock,
+      scratch: scratch,
+      bonk: bonk,
+      toot: function () { toot(false); },
+      groom: function () { mood("happy", 1600); poke("is-paw", "*licks paw*"); }
+    };
+    var CALM = ["nap", "yawn", "blep", "stare"];
+    (function idle() {
+      setTimeout(function () {
+        if (!document.hidden && !held && !napping && onScreen() && Date.now() - lastPoke > 6000) {
+          var keys = (reduce ? CALM : Object.keys(MIS)).filter(function (k) { return k !== lastMis && k.replace("2", "") !== lastMis.replace("2", ""); });
+          lastMis = pick(keys); MIS[lastMis]();
+        }
+        idle();
+      }, 11000 + Math.random() * 12000);
     })();
+
+    /* eyes follow the pointer; a pointer moving along the ledge gets pounced on */
+    var lookRAF = 0, px = 0, py = 0, lastChase = 0, crouching = false;
+    document.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      px = e.clientX; py = e.clientY;
+      if (!lookRAF) lookRAF = requestAnimationFrame(look);
+    }, { passive: true });
+    function look() {
+      lookRAF = 0;
+      var r = cat.getBoundingClientRect(), dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height * .32), d = Math.hypot(dx, dy) || 1, s = Math.min(1, d / 120);
+      var ex = dx / d * 1.5 * s, ey = dy / d * 1.2 * s;
+      if (cat.classList.contains("is-left")) ex = -ex;
+      cat.style.setProperty("--ex", ex.toFixed(2) + "px"); cat.style.setProperty("--ey", ey.toFixed(2) + "px");
+      chase(dx, dy);
+    }
+    function chase(dx, dy) {
+      if (reduce || held || napping || crouching || cat.classList.contains("is-walking")) return;
+      var k = zoom(); dx /= k; dy /= k;
+      if (Math.abs(dy) > 70 || Math.abs(dx) < 80 || Math.abs(dx) > 420) return;
+      var now = Date.now(); if (now - lastChase < 9000) return; lastChase = now;
+      if (Math.random() < .45) return;
+      crouching = true; cat.classList.toggle("is-left", dx < 0); cat.classList.add("is-crouch"); say("!");
+      setTimeout(function () {
+        cat.classList.remove("is-crouch"); crouching = false;
+        onArrive = function () { poke("is-pounce", pick(["*misses*", "got it!", "mrrp!", "where'd it go?"])); mood("happy", 1400); };
+        if (!place(freeX((cx || 0) + dx), true)) arrive();
+      }, 650);
+    }
+    /* fast scrolling makes the cat hold on */
+    var lastY = scrollY, lastWhoa = 0;
+    addEventListener("scroll", function () {
+      var v = Math.abs(scrollY - lastY); lastY = scrollY;
+      if (v < 120 || reduce || held || !onScreen() || Date.now() - lastWhoa < 7000) return;
+      lastWhoa = Date.now();
+      if (napping) { wake(true); return; }
+      mood("shock", 1100); cat.classList.remove("is-whoa"); void cat.offsetWidth; cat.classList.add("is-whoa");
+      say(pick(["whoa!", "*clings on*", "slow down!"]));
+      setTimeout(function () { cat.classList.remove("is-whoa"); }, 900);
+    }, { passive: true });
+    /* selected text is something shiny */
+    var lastSel = 0;
+    document.addEventListener("selectionchange", function () {
+      var t = String(window.getSelection()); if (t.length < 3 || held || napping || !onScreen() || Date.now() - lastSel < 15000) return;
+      lastSel = Date.now(); mood("shock", 700);
+      setTimeout(function () { mood("happy", 1300); say(pick(["ooh, shiny ✿", "*paws at it*"])); }, 700);
+    });
     /* page turns: a pounce, then a little walk to its spot on the new page, then a hello */
     book.addEventListener("pageturn", function (e) {
-      var id = current;
+      var id = current; wake(false);
       poke("is-pounce", Math.random() < .5 ? "!" : "mrrp?");
       setTimeout(function () {
-        onArrive = function () { say(pageLine[id] || "mrrp!"); hearts(3); };
+        onArrive = function () { say(pageLine[id] || "mrrp!"); hearts(3); mood("love", 1800); };
         var step = (Math.random() < .5 ? -1 : 1) * (14 + Math.random() * 18);
         if (!place(freeX((cx || 0) + step), true)) arrive();
       }, reduce ? 0 : 650);
@@ -143,11 +268,11 @@
     /* drag it along the top edge; a plain click is a pat */
     var lastPart = null;
     var REACT = {
-      head: ["is-pat", ["purr…", "prrrr ♥", "nya~", "*leans in*"], 3],
-      ear: ["is-ear", ["mrr!", "*flick*", "*twitch*"], 0],
-      nose: ["is-boop", ["mew?", "*achoo*", "*sniff sniff*"], 1],
-      belly: ["is-trap", ["hssss~", "*grabs*", "*bunny kicks*"], 0],
-      paw: ["is-paw", ["*pat*", "mrrp", "*kneads*"], 2],
+      head: ["is-pat", ["purr…", "prrrr ♥", "nya~", "*leans in*"], 3, false, "happy"],
+      ear: ["is-ear", ["mrr!", "*flick*", "*twitch*"], 0, false, "angry"],
+      nose: ["is-boop", ["mew?", "*achoo*", "*sniff sniff*"], 1, false, "blep"],
+      belly: ["is-trap", ["hssss~", "*grabs*", "*bunny kicks*"], 0, false, "angry"],
+      paw: ["is-paw", ["*pat*", "mrrp", "*kneads*"], 2, false, "love"],
       tail: ["is-tail", ["*pfft*", "*prrrp*", "…mew?"], 0, true],
       crown: ["is-glow", ["*sneezes at flower*", "nya ✿", "*preens*"], 4],
       halo: ["is-glow", ["*stares at nothing*", "prrt ✦"], 3]
@@ -155,6 +280,8 @@
     var cy = 0, runT;
     function setY(y) { cy = y; cat.style.setProperty("--cy", y + "px"); }
     cat.addEventListener("pointerdown", function (e) {
+      lastPoke = Date.now();
+      if (napping) { wake(true); justWoke = true; return; }
       var p = e.target.closest && e.target.closest("[data-part]"); lastPart = p ? p.getAttribute("data-part") : null;
       held = { x0: e.clientX, y0: e.clientY, c0: cx || 0, moved: false, off: false };
       clearTimeout(runT); cat.classList.remove("is-running");
@@ -163,7 +290,7 @@
     cat.addEventListener("pointermove", function (e) {
       if (!held) return;
       var k = zoom(), dx = (e.clientX - held.x0) / k, dy = (e.clientY - held.y0) / k;
-      if (!held.moved && Math.hypot(dx, dy) > 5) { held.moved = true; cat.classList.add("is-held"); say("MEW?!"); }
+      if (!held.moved && Math.hypot(dx, dy) > 5) { held.moved = true; cat.classList.add("is-held"); say("MEW?!"); mood("shock"); }
       if (!held.moved) return;
       if (!held.off && dy > 22) { /* pulled off the ledge: panic */
         held.off = true; cat.classList.add("is-scared"); say(["!!!", "MRAOW?!", "HSSS!"][Math.floor(Math.random() * 3)]);
@@ -180,9 +307,9 @@
       cat.classList.remove("is-held");
       cat.dataset.dragged = was ? "1" : "";
       if (!was) return;
-      if (!off) { poke("is-pounce", "*shakes fur*"); return; }
+      if (!off) { mood("smug", 1400); poke("is-pounce", "*shakes fur*"); return; }
       /* let go: land, then scramble back up to the ledge */
-      cat.classList.add("is-landed");
+      cat.classList.add("is-landed"); mood("dizzy");
       setTimeout(function () {
         cat.classList.remove("is-landed");
         var tx = Math.max(0, Math.min(room(), freeX(Math.max(0, Math.min(room(), cx))))), d = Math.hypot(tx - cx, cy);
@@ -193,6 +320,7 @@
         cat.style.setProperty("--cx", tx + "px"); cx = tx; setY(0);
         runT = setTimeout(function () {
           cat.classList.remove("is-running", "is-scared");
+          mood(pick(["angry", "smug", "dizzy"]), 1500);
           poke("is-pounce", ["*shakes fur*", "hmph.", "*licks paw*"][Math.floor(Math.random() * 3)]);
         }, ms + 30);
       }, reduce ? 0 : 260);
@@ -201,11 +329,14 @@
     cat.addEventListener("pointercancel", drop);
     cat.addEventListener("click", function () {
       if (cat.dataset.dragged === "1") { cat.dataset.dragged = ""; return; }
+      if (justWoke) { justWoke = false; return; }
+      lastPoke = Date.now();
       var part = lastPart || "head"; lastPart = null;
       var r = REACT[part] || REACT.head;
       poke(r[0], typeof r[1] === "string" ? r[1] : r[1][n0++ % r[1].length]);
       if (r[2]) hearts(r[2]);
       if (r[3]) toot(true);
+      if (r[4]) mood(r[4], 1700);
     });
     cat.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); place((cx || 0) + (e.key === "ArrowLeft" ? -60 : 60), true); }
