@@ -1172,3 +1172,10 @@ button { font: inherit; color: inherit; }
   box-shadow: 0 0 0 1px var(--gilt-soft), 0 6px 14px -8px var(--shade-2); opacity: 0; pointer-events: none;
   transition: opacity .15s, translate .15s; z-index: 10; }
 .mail:hover::after, .mail:focus::after { opacity: 1; translate: 0 0; }
+/* touch screens and phones: no hover, so the address is simply written out in place of "Email" */
+@media (hover: none), (max-width: 760px) {
+  .mail { font-size: 0 !important; text-decoration: none; cursor: text; user-select: all; }
+  .mail::before { content: attr(data-mail); font-size: .82rem; color: var(--ink); }
+  .colophon__ties .mail::before { font-size: .76rem; color: var(--vellum); }
+  .mail::after { display: none; }
+}
