@@ -517,6 +517,17 @@
     rose.addEventListener("focusout", restore);
   }
 
+  (function buildLineIndex() {
+    var hint = document.querySelector(".rose__hint");
+    if (!hint || !lines.length) return;
+    var ul = document.createElement("ul");
+    ul.className = "rose__lines"; ul.setAttribute("aria-label", "Research lines");
+    ul.innerHTML = lines.map(function (l) {
+      return '<li><a href="#publications" data-open-album="' + l.id + '" style="--line-colour: var(--l-' + l.id + ')"><i>' + l.numeral + "</i><span>" + esc(l.short) + "</span><b>" + pubsOf(l.id).length + "</b></a></li>";
+    }).join("");
+    hint.parentNode.insertBefore(ul, hint);
+  })();
+
   function openLine(id, key) {
     var l = lineById(id);
     if (!l || !liner) return;
@@ -528,6 +539,7 @@
       if (num) num.textContent = l.numeral;
     }
     if (caption) caption.innerHTML = lineCaption(id);
+    [].forEach.call(document.querySelectorAll(".rose__lines a"), function (a) { a.setAttribute("aria-current", String(a.getAttribute("data-open-album") === id)); });
     if (changed) {
       liner.innerHTML =
         '<header class="liner__head" style="--line-colour: var(--l-' + l.id + ')">' +
