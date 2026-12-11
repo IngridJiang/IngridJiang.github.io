@@ -1123,3 +1123,8 @@ button { font: inherit; color: inherit; }
 }
 @media (max-width: 820px) { .spill { display: none; } }
 @media print { .spill { display: none; } }
+/* fill the arch's top-left shoulder: the stamp moves there */
+@media (min-width: 821px) {
+  .cut--stamp { left: -1.5%; top: -2%; transform: rotate(-9deg); }
+  .cut--stamp:hover { transform: rotate(-4deg) scale(1.03); }
+}

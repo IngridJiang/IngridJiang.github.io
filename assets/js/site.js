@@ -356,7 +356,7 @@
   /* a Mucha arch: smooth round top, torn paper bottom (measured in px, redrawn on resize) */
   function archTear(el, rnd) {
     function draw() {
-      var w = el.offsetWidth, h = el.offsetHeight, rv = Math.min(w * .5, h * .4), pts = [], i, n = 48, amp = 6;
+      var w = el.offsetWidth, h = el.offsetHeight, rv = Math.min(w * .5, h * .28), pts = [], i, n = 48, amp = 6;
       if (!w || !h) return;
       pts.push("0px " + h * .98 + "px");
       for (i = 0; i <= n; i++) { var t = Math.PI - (i / n) * Math.PI; pts.push(f(w / 2 + (w / 2) * Math.cos(t)) + "px " + f(rv - rv * Math.sin(t)) + "px"); }
