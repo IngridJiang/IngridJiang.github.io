@@ -1,0 +1,557 @@
+(function () {
+  "use strict";
+
+  var ME = "Bowen Jiang";
+  var TYPE_LABEL = { journal: "Journal", conference: "Conference", workshop: "Workshop & challenge", preprint: "Preprint" };
+  var LINK_LABEL = { doi: "DOI", arxiv: "arXiv", repo: "KITopen", pdf: "PDF", code: "Code", artifact: "Artifact", slides: "Slides" };
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var lines = window.ALBUMS || [];
+  var pubs = window.PUBLICATIONS || [];
+  pubs.forEach(function (p, i) { p.key = "p" + i; });
+
+  /* ───────── helpers ───────── */
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function rad(deg) { return (deg * Math.PI) / 180; }
+  function pt(cx, cy, r, deg) { return [cx + r * Math.cos(rad(deg)), cy + r * Math.sin(rad(deg))]; }
+  function f(n) { return Math.round(n * 100) / 100; }
+  function P(p) { return f(p[0]) + " " + f(p[1]); }
+  function lineById(id) { return lines.filter(function (l) { return l.id === id; })[0]; }
+  function pubsOf(id) { return pubs.filter(function (p) { return p.album === id; }); }
+  function leaf(x, y, deg, len, cls) {
+    var L = len;
+    return '<path class="' + cls + '" transform="translate(' + f(x) + " " + f(y) + ") rotate(" + f(deg) + ')" d="M0 0 C' +
+      f(L * 0.3) + " " + f(-L * 0.32) + "," + f(L * 0.7) + " " + f(-L * 0.32) + "," + L + " 0 C" +
+      f(L * 0.7) + " " + f(L * 0.32) + "," + f(L * 0.3) + " " + f(L * 0.32) + ',0 0Z"/>';
+  }
+  function blossom(x, y, r, petalCls, heartCls) {
+    var s = "";
+    for (var i = 0; i < 5; i++) {
+      var p = pt(x, y, r * 0.62, i * 72 - 90);
+      s += '<circle class="' + petalCls + '" cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="' + f(r * 0.55) + '"/>';
+    }
+    return s + '<circle class="' + heartCls + '" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r * 0.3) + '"/>';
+  }
+  function star(cx, cy, R, r, n) {
+    var d = "";
+    for (var i = 0; i < n * 2; i++) d += (i ? "L" : "M") + P(pt(cx, cy, i % 2 ? r : R, (i * 180) / n - 90));
+    return d + "Z";
+  }
+
+  /* ───────── Plate I: the lettered halo ───────── */
+  function buildHalo(svg) {
+    if (!svg) return;
+    var c = 300, o = [];
+    o.push(
+      "<defs>" +
+        '<radialGradient id="haloFill" cx="50%" cy="50%" r="50%">' +
+          '<stop offset="0%" class="stop-a"/><stop offset="55%" class="stop-b"/><stop offset="86%" class="stop-c"/><stop offset="100%" class="stop-d"/>' +
+        "</radialGradient>" +
+        '<path id="inscriptionPath" d="M300 300 m-262 0 a262 262 0 1 1 524 0 a262 262 0 1 1 -524 0"/>' +
+      "</defs>"
+    );
+    o.push('<circle class="h-band fade" cx="300" cy="300" r="284"/>');
+    o.push('<circle class="h-line draw" cx="300" cy="300" r="296"/>');
+    o.push('<circle class="h-line soft draw" cx="300" cy="300" r="284"/>');
+    o.push('<circle class="h-line soft draw" cx="300" cy="300" r="254"/>');
+
+    var words = ["Models", "Consistency", "Language Models", "Coding Agents"], txt = "";
+    for (var r = 0; r < 2; r++) words.forEach(function (w) { txt += esc(w) + ' <tspan class="h-star">✦</tspan> '; });
+    o.push('<g class="inscription"><text class="h-text"><textPath href="#inscriptionPath" textLength="1640" lengthAdjust="spacing">' + txt + "</textPath></text></g>");
+
+    var dots = [];
+    for (var i = 0; i < 72; i++) {
+      var p = pt(c, c, 246, i * 5);
+      dots.push('<circle class="h-dot" cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="' + (i % 6 === 0 ? 3 : 1.6) + '"/>');
+    }
+    o.push('<g class="fade">' + dots.join("") + "</g>");
+
+    var ticks = [];
+    for (var j = 0; j < 144; j++) {
+      var a = j * 2.5, p1 = pt(c, c, j % 6 === 0 ? 210 : 222, a), p2 = pt(c, c, 238, a);
+      ticks.push('<line class="h-tick" x1="' + f(p1[0]) + '" y1="' + f(p1[1]) + '" x2="' + f(p2[0]) + '" y2="' + f(p2[1]) + '"/>');
+    }
+    o.push('<g class="spin">' + ticks.join("") + "</g>");
+
+    o.push('<circle class="h-disc fade" cx="300" cy="300" r="206"/>');
+    o.push('<circle class="h-line draw" cx="300" cy="300" r="207"/>');
+
+    var petals = [];
+    for (var k = 0; k < 20; k++) {
+      var ang = k * 18;
+      var a0 = pt(c, c, 172, ang - 6), tip = pt(c, c, 203, ang), a1 = pt(c, c, 172, ang + 6);
+      var cA = pt(c, c, 198, ang - 8), cB = pt(c, c, 198, ang + 8);
+      petals.push('<path class="h-petal" d="M' + P(a0) + " Q" + P(cA) + " " + P(tip) + " Q" + P(cB) + " " + P(a1) + '"/>');
+    }
+    o.push('<g class="fade">' + petals.join("") + '<circle class="h-petal" cx="300" cy="300" r="171"/></g>');
+    svg.innerHTML = o.join("");
+  }
+
+  /* ───────── Plate I: vines, blossoms and whiplash lines, mirrored ───────── */
+  function buildPosterArt(svg) {
+    if (!svg) return;
+    var side = [];
+    side.push('<path class="pa-stem" d="M60 800 C 52 700, 140 650, 112 548 S 52 392, 128 312 S 236 196, 196 122 C 178 88, 128 96, 138 130 C 144 150, 170 146, 168 132"/>');
+    side.push('<path class="pa-stem sky" d="M116 800 C 126 716, 206 690, 196 600 S 156 470, 226 420 C 266 392, 298 420, 283 446 C 272 464, 250 454, 256 440"/>');
+    side.push('<path class="pa-stem" d="M24 800 C 36 702, 14 642, 52 560 S 104 452, 66 380 C 50 350, 20 360, 28 384"/>');
+    side.push('<path class="pa-hair" d="M330 800 C 292 700, 372 640, 322 560 S 244 430, 306 356 C 330 330, 360 348, 350 372"/>');
+    side.push('<path class="pa-hair" d="M372 800 C 344 722, 414 664, 376 592 C 360 562, 390 540, 404 556"/>');
+    side.push('<path class="pa-hair" d="M286 800 C 250 742, 300 690, 262 640"/>');
+    [
+      [100, 600, -130, 34, "pa-leaf"], [124, 520, -40, 30, "pa-leaf"], [84, 450, -150, 30, "pa-leaf light"],
+      [150, 330, -30, 28, "pa-leaf"], [200, 206, -62, 26, "pa-leaf light"], [190, 640, -30, 30, "pa-leaf light"],
+      [176, 520, -140, 28, "pa-leaf"], [240, 410, -20, 24, "pa-leaf"], [40, 622, -150, 28, "pa-leaf"], [70, 470, -30, 26, "pa-leaf light"],
+    ].forEach(function (l) { side.push(leaf(l[0], l[1], l[2], l[3], l[4])); });
+    side.push('<g class="bloom">' +
+      blossom(168, 132, 11, "pa-petal", "pa-heart") + blossom(256, 440, 9, "pa-petal", "pa-heart") +
+      blossom(28, 384, 8, "pa-petal", "pa-heart") + blossom(112, 548, 6, "pa-petal", "pa-heart") +
+      blossom(350, 372, 6, "pa-petal", "pa-heart") + "</g>");
+    var s = side.join("");
+    svg.innerHTML =
+      '<path class="pa-ground" d="M0 800 V 748 Q 600 690 1200 748 V 800 Z"/>' +
+      '<path class="pa-arch" d="M140 800 A 460 460 0 0 1 1060 800"/>' +
+      '<path class="pa-arch" d="M180 800 A 420 420 0 0 1 1020 800"/>' +
+      "<g>" + s + '</g><g transform="matrix(-1 0 0 1 1200 0)">' + s + "</g>";
+  }
+
+  /* ───────── Plate I: the jewelled medallion ───────── */
+  function buildMedallion(svg, btn) {
+    if (svg) {
+      var c = 150, o = [];
+      o.push('<circle class="m-ring" cx="150" cy="150" r="117"/>');
+      o.push('<circle class="m-ring soft" cx="150" cy="150" r="123"/>');
+      for (var i = 0; i < 40; i++) {
+        var p = pt(c, c, 131, i * 9);
+        o.push('<circle class="m-bead' + (i % 2 ? " sky" : "") + '" cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="' + (i % 2 ? 2 : 3) + '"/>');
+      }
+      o.push('<circle class="m-ring soft" cx="150" cy="150" r="139"/>');
+      o.push(leaf(150, 14, -160, 30, "m-leaf") + leaf(150, 14, -20, 30, "m-leaf"));
+      o.push(blossom(124, 20, 8, "m-petal", "m-bead") + blossom(176, 20, 8, "m-petal", "m-bead") + blossom(150, 12, 12, "m-petal", "m-bead"));
+      o.push(leaf(150, 288, 160, 26, "m-leaf") + leaf(150, 288, 20, 26, "m-leaf"));
+      o.push('<circle class="m-bead" cx="150" cy="289" r="4"/>');
+      svg.innerHTML = o.join("");
+    }
+    if (btn) {
+      btn.addEventListener("click", function () {
+        var on = btn.getAttribute("aria-pressed") === "true";
+        btn.setAttribute("aria-pressed", on ? "false" : "true");
+        btn.setAttribute("aria-label", on ? "Show the portrait in colour" : "Show the portrait as a lithograph");
+      });
+    }
+  }
+
+  /* ───────── Plate II: the arc from models to agents ───────── */
+  function bloomSVG(kind) {
+    var o = ['<svg viewBox="0 0 104 104" aria-hidden="true">'];
+    if (kind === "bud") {
+      o.push('<circle class="b-halo soft" cx="52" cy="52" r="40"/>');
+      o.push('<path class="b-sepal" d="M52 70 C 40 66, 33 56, 33 46 C 43 50, 50 58, 52 70Z"/><path class="b-sepal" d="M52 70 C 64 66, 71 56, 71 46 C 61 50, 54 58, 52 70Z"/>');
+      o.push('<path class="b-petal" d="M52 26 C 40 40, 41 58, 52 66 C 63 58, 64 40, 52 26Z"/>');
+    } else if (kind === "half") {
+      o.push('<circle class="b-halo soft" cx="52" cy="52" r="44"/><circle class="b-halo" cx="52" cy="52" r="40"/>');
+      o.push('<path class="b-sepal" d="M52 74 C 40 72, 30 64, 28 54 C 40 56, 49 64, 52 74Z"/><path class="b-sepal" d="M52 74 C 64 72, 74 64, 76 54 C 64 56, 55 64, 52 74Z"/>');
+      o.push('<path class="b-petal sky" d="M52 64 C 36 62, 24 50, 22 36 C 36 38, 48 48, 52 64Z"/><path class="b-petal sky" d="M52 64 C 68 62, 80 50, 82 36 C 68 38, 56 48, 52 64Z"/>');
+      o.push('<path class="b-petal" d="M52 64 C 40 50, 42 32, 52 20 C 62 32, 64 50, 52 64Z"/>');
+    } else {
+      for (var i = 0; i < 24; i++) {
+        var a = pt(52, 52, 42, i * 15), b = pt(52, 52, 50, i * 15);
+        o.push('<line class="b-ray" x1="' + f(a[0]) + '" y1="' + f(a[1]) + '" x2="' + f(b[0]) + '" y2="' + f(b[1]) + '"/>');
+      }
+      o.push('<circle class="b-halo" cx="52" cy="52" r="40"/>');
+      for (var k = 0; k < 8; k++) {
+        var ang = k * 45 - 90, t = pt(52, 52, 37, ang), l = pt(52, 52, 14, ang - 26), r = pt(52, 52, 14, ang + 26);
+        var c1 = pt(52, 52, 34, ang - 22), c2 = pt(52, 52, 34, ang + 22);
+        o.push('<path class="b-petal' + (k % 2 ? " sky" : "") + '" d="M' + P(l) + " Q" + P(c1) + " " + P(t) + " Q" + P(c2) + " " + P(r) + ' Z"/>');
+      }
+      o.push('<circle class="b-heart" cx="52" cy="52" r="8"/>');
+    }
+    o.push("</svg>");
+    return o.join("");
+  }
+  function buildArc() {
+    var vine = document.getElementById("arc-vine");
+    if (vine) {
+      vine.setAttribute("viewBox", "0 0 1200 104");
+      vine.innerHTML =
+        '<path class="v-twin" pathLength="1" d="M0 30 C 90 90, 150 60, 200 52 S 320 4, 400 46 S 520 96, 600 52 S 740 6, 820 48 S 940 92, 1000 52 S 1120 10, 1200 64"/>' +
+        '<path class="v-main" pathLength="1" d="M0 74 C 100 20, 150 52, 200 52 S 330 98, 400 60 S 520 8, 600 52 S 760 100, 820 56 S 940 16, 1000 52 S 1140 92, 1200 36"/>';
+    }
+    [].forEach.call(document.querySelectorAll(".arc__bloom"), function (el) { el.innerHTML = bloomSVG(el.getAttribute("data-bloom")); });
+    var arc = document.getElementById("arc");
+    if (!arc) return;
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { arc.classList.add("is-grown"); io.disconnect(); } });
+      }, { threshold: 0.35 });
+      io.observe(arc);
+    } else arc.classList.add("is-grown");
+  }
+
+  /* ───────── Plate III: news ───────── */
+  function buildNews() {
+    var ol = document.getElementById("news-list");
+    if (!ol) return;
+    ol.innerHTML = (window.NEWS || []).map(function (n) {
+      return '<li><span class="news__date">' + esc(n.date) + '</span><p style="margin:0">' + n.html + "</p></li>";
+    }).join("");
+  }
+
+  /* ───────── Plate IV: the laurel seal ───────── */
+  function sealMarkup(pid) {
+    var c = 200, R = 112, o = [];
+    o.push('<defs><path id="' + pid + '" d="M200 200 m-166 0 a166 166 0 1 1 332 0 a166 166 0 1 1 -332 0"/></defs>');
+    o.push('<circle class="s-ring" cx="200" cy="200" r="196"/><circle class="s-ring soft" cx="200" cy="200" r="190"/>');
+    o.push('<circle class="s-ring" cx="200" cy="200" r="150"/><circle class="s-ring soft" cx="200" cy="200" r="144"/>');
+    o.push('<text class="s-text"><textPath href="#' + pid + '" textLength="1036" lengthAdjust="spacing">Best Paper Award ✦ ECMFA 2026 ✦ Rennes ✦ LLM4MTLs ✦ </textPath></text>');
+    function branch(from, to, dir) {
+      var a0 = pt(c, c, R, from), a1 = pt(c, c, R, to);
+      var s = '<path class="s-stem" d="M' + P(a0) + " A" + R + " " + R + " 0 0 " + (dir > 0 ? 1 : 0) + " " + P(a1) + '"/>';
+      for (var a = from, n = 0; dir > 0 ? a <= to : a >= to; a += dir * 13, n++) {
+        var p = pt(c, c, R, a), tangent = a + dir * 90;
+        s += leaf(p[0], p[1], tangent - 34, 24, "s-leaf" + (n % 2 ? " hi" : ""));
+        s += leaf(p[0], p[1], tangent + 34, 24, "s-leaf" + (n % 2 ? "" : " hi"));
+      }
+      return s;
+    }
+    o.push(branch(102, 246, 1));
+    o.push(branch(78, -66, -1));
+    o.push('<circle class="s-ring" cx="200" cy="186" r="44"/>');
+    o.push('<path class="s-star" d="' + star(200, 186, 34, 11, 8) + '"/>');
+    o.push('<text class="s-year" x="200" y="266" text-anchor="middle">MMXXVI</text>');
+    return o.join("");
+  }
+  function buildSeal(svg) { if (svg) svg.innerHTML = sealMarkup("sealPath"); }
+
+  /* ───────── Plate I: a perforated postage stamp carrying the seal ───────── */
+  function buildStamp(svg) {
+    if (!svg) return;
+    var W = 240, H = 290, r = 6, step = 16, holes = "";
+    for (var x = step / 2; x < W; x += step) holes += '<circle cx="' + x + '" cy="0" r="' + r + '"/><circle cx="' + x + '" cy="' + H + '" r="' + r + '"/>';
+    for (var y = step / 2; y < H; y += step) holes += '<circle cx="0" cy="' + y + '" r="' + r + '"/><circle cx="' + W + '" cy="' + y + '" r="' + r + '"/>';
+    svg.innerHTML =
+      '<defs><mask id="perf"><rect width="' + W + '" height="' + H + '" fill="#fff"/><g fill="#000">' + holes + "</g></mask></defs>" +
+      '<rect class="st-paper" width="' + W + '" height="' + H + '" mask="url(#perf)"/>' +
+      '<rect class="st-frame" x="16" y="16" width="' + (W - 32) + '" height="' + (H - 32) + '"/>' +
+      '<g transform="translate(30 26) scale(.45)">' + sealMarkup("stampPath") + "</g>" +
+      '<text class="st-text" x="120" y="236" text-anchor="middle" font-size="15">Best Paper</text>' +
+      '<text class="st-small" x="120" y="258" text-anchor="middle" font-size="13">ECMFA 2026</text>';
+  }
+
+  /* ───────── collage: blossom stickers and torn paper edges ───────── */
+  function buildStickers() {
+    [].forEach.call(document.querySelectorAll("[data-sticker]"), function (el) {
+      var inner = bloomSVG(el.getAttribute("data-sticker")).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
+      el.innerHTML = '<circle class="b-halo" cx="52" cy="52" r="50" style="fill: var(--paper-hi); stroke: none"/>' + inner;
+    });
+  }
+  function tear() {
+    var seed = 7;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    [].forEach.call(document.querySelectorAll("[data-torn]"), function (el) {
+      var m = el.getAttribute("data-torn");
+      var T = m === "all" || m === "y" || m === "top", B = m === "all" || m === "y" || m === "bottom";
+      var L = m === "all" || m === "x", R = m === "all" || m === "x";
+      var amp = 6, pts = [], i, n = 44, k = 12;
+      for (i = 0; i <= n; i++) pts.push(f((i / n) * 100) + "% " + (T ? f(rnd() * amp) : 0) + "px");
+      for (i = 1; i < k; i++) pts.push((R ? "calc(100% - " + f(rnd() * amp) + "px)" : "100%") + " " + f((i / k) * 100) + "%");
+      for (i = n; i >= 0; i--) pts.push(f((i / n) * 100) + "% " + (B ? "calc(100% - " + f(rnd() * amp) + "px)" : "100%"));
+      for (i = k - 1; i > 0; i--) pts.push((L ? f(rnd() * amp) + "px" : "0") + " " + f((i / k) * 100) + "%");
+      el.style.clipPath = "polygon(" + pts.join(",") + ")";
+    });
+  }
+
+  /* ───────── tracks ───────── */
+  function authorsHTML(p) {
+    var list = p.authors.map(function (a) { return a === ME ? '<span class="me">' + esc(a) + "</span>" : esc(a); });
+    var s = list.length > 1 ? list.slice(0, -1).join(", ") + (p.etAl ? ", " : " and ") + list[list.length - 1] : list[0];
+    if (p.etAl) s += ", et al.";
+    return s;
+  }
+  function bibtex(p) {
+    var last = p.authors[0].split(" ").pop().normalize("NFD").replace(/[^\w]/g, "").toLowerCase();
+    var word = p.title.split(/[^A-Za-z0-9]+/).filter(function (w) { return w.length > 3; })[0] || "paper";
+    var kind = p.type === "journal" ? "article" : p.type === "preprint" ? "misc" : "inproceedings";
+    var out = ["@" + kind + "{" + last + p.year + word.toLowerCase() + ","];
+    out.push("  title     = {" + p.title + "},");
+    out.push("  author    = {" + p.authors.join(" and ") + (p.etAl ? " and others" : "") + "},");
+    if (kind === "article") out.push("  journal   = {" + p.venue.replace(/\s+\d+\(\d+\)$/, "") + "},");
+    else if (kind === "inproceedings") out.push("  booktitle = {" + p.venue + "},");
+    out.push("  year      = {" + p.year + "},");
+    var l = p.links || {};
+    if (l.doi) out.push("  doi       = {" + l.doi.replace("https://doi.org/", "") + "},");
+    if (kind === "misc" && l.arxiv) { out.push("  eprint    = {" + l.arxiv.split("/abs/")[1] + "},"); out.push("  archivePrefix = {arXiv},"); }
+    out[out.length - 1] = out[out.length - 1].replace(/,$/, "");
+    out.push("}");
+    return out.join("\n");
+  }
+  var AWARD_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + star(12, 12, 11, 4.5, 8) + '"/></svg>';
+  var uid = 0;
+  function trackHTML(p, n, showLine) {
+    var id = "bib-" + uid++;
+    var links = Object.keys(p.links || {}).map(function (k) { return '<a href="' + esc(p.links[k]) + '">' + (LINK_LABEL[k] || esc(k)) + "</a>"; });
+    links.push('<button type="button" class="cite-btn" aria-expanded="false" aria-controls="' + id + '">Cite</button>');
+    var line = showLine ? lineById(p.album) : null;
+    return (
+      '<li class="track" data-key="' + p.key + '">' +
+        '<span class="track__no" aria-hidden="true">' + n + "</span>" +
+        "<div>" +
+          '<p class="track__title">' + esc(p.title) + "</p>" +
+          (p.summary ? '<p class="track__summary">' + esc(p.summary) + "</p>" : "") +
+          '<p class="track__authors">' + authorsHTML(p) + "</p>" +
+          '<p class="track__venue">' +
+            (p.award ? '<span class="award">' + AWARD_ICON + esc(p.award) + "</span>" : "") +
+            '<span class="badge" data-type="' + p.type + '" title="' + TYPE_LABEL[p.type] + '">' + esc(p.venueShort) + "</span>" +
+            "<i>" + esc(p.venue) + "</i>" +
+            (p.venueShort.indexOf(String(p.year)) === -1 ? "<span>" + p.year + "</span>" : "") +
+            (p.note ? '<span class="track__note">' + esc(p.note) + "</span>" : "") +
+            (line ? '<span class="track__note track__line">Research line ' + line.numeral + ", " + esc(line.title) + "</span>" : "") +
+          "</p>" +
+          '<p class="track__links">' + links.join("") + "</p>" +
+          '<div class="bib-wrap" id="' + id + '" hidden><pre class="bib">' + esc(bibtex(p)) + '</pre><button type="button" class="bib-copy">Copy</button></div>' +
+        "</div>" +
+      "</li>"
+    );
+  }
+
+  /* ───────── Plate V: the rose window ───────── */
+  var rose = document.getElementById("rose");
+  var caption = document.getElementById("rose-caption");
+  var liner = document.getElementById("liner");
+  var active = null;
+
+  function lineCaption(id) {
+    var l = lineById(id), n = pubsOf(id).length;
+    return l ? "Research line " + l.numeral + ", " + esc(l.title) + "<em>" + n + (n === 1 ? " paper" : " papers") + ". Choose a pane to find one.</em>" : "";
+  }
+
+  function buildRose() {
+    if (!rose) return;
+    var c = 300, o = [];
+    o.push(
+      "<defs>" +
+        '<radialGradient id="glassSheen" cx="50%" cy="28%" r="70%"><stop offset="0%" class="stop-w0"/><stop offset="100%" class="stop-w1"/></radialGradient>' +
+        '<linearGradient id="giltGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" class="stop-g1"/><stop offset="100%" class="stop-g2"/></linearGradient>' +
+        // label paths: clockwise from the bottom (left, top, right), and anticlockwise from the top (for the lower sector)
+        '<path id="rp-cw" d="M300 562 A262 262 0 1 1 300 38 A262 262 0 1 1 300 562"/>' +
+        '<path id="rp-ccw" d="M300 24 A276 276 0 1 0 300 576 A276 276 0 1 0 300 24"/>' +
+      "</defs>"
+    );
+    o.push('<circle class="r-band" cx="300" cy="300" r="290"/>');
+    o.push('<circle class="r-frame" cx="300" cy="300" r="296"/><circle class="r-frame soft" cx="300" cy="300" r="290"/>');
+    o.push('<circle cx="300" cy="300" r="252" style="fill: var(--night)"/>');
+
+    lines.forEach(function (l, i) {
+      var mid = -90 + 90 * i, start = mid - 42, span = 84;
+      var list = pubsOf(l.id), n = list.length || 1, w = span / n;
+      var g = ['<g class="sector" data-line="' + l.id + '">'];
+      list.forEach(function (p, k) {
+        var a0 = start + k * w + 1.4, a1 = start + (k + 1) * w - 1.4, am = (a0 + a1) / 2;
+        var r0 = 94, rs = 194, r1 = 244;
+        var d = "M" + P(pt(c, c, r0, a0)) + " L" + P(pt(c, c, rs, a0)) +
+          " Q" + P(pt(c, c, r1 - 8, a0)) + " " + P(pt(c, c, r1, am)) +
+          " Q" + P(pt(c, c, r1 - 8, a1)) + " " + P(pt(c, c, rs, a1)) +
+          " L" + P(pt(c, c, r0, a1)) + " A" + r0 + " " + r0 + " 0 0 0 " + P(pt(c, c, r0, a0)) + "Z";
+        var first = p.authors[0] === ME;
+        var label = p.title + ", " + p.venueShort + (p.venueShort.indexOf(String(p.year)) === -1 ? " " + p.year : "") + (p.award ? ", " + p.award : "") + (first ? ", first-authored" : "");
+        var jewel = pt(c, c, 152, am);
+        g.push(
+          '<g class="pane' + (p.award ? " is-award" : "") + '" data-line="' + l.id + '" data-key="' + p.key + '" tabindex="0" role="button" aria-label="' + esc(label) + '">' +
+            '<path class="glass" d="' + d + '"/><path class="r-sheen" d="' + d + '"/><path class="r-lead" d="' + d + '"/>' +
+            (p.award ? '<path class="r-jewel" d="' + star(jewel[0], jewel[1], 9, 3.6, 8) + '"/>' : first ? '<circle class="r-jewel" cx="' + f(jewel[0]) + '" cy="' + f(jewel[1]) + '" r="5.5"/>' : "") +
+          "</g>"
+        );
+      });
+      var bottom = mid === 90;
+      var offset = bottom ? 50 : (((mid - 90 + 720) % 360) / 360) * 100;
+      g.push('<text class="r-label" text-anchor="middle" tabindex="0" role="button" data-line="' + l.id + '" aria-label="Open research line ' + l.numeral + ", " + esc(l.title) + '">' +
+        '<textPath href="#' + (bottom ? "rp-ccw" : "rp-cw") + '" startOffset="' + f(offset) + '%">' + l.numeral + " ✦ " + esc(l.short) + "</textPath></text>");
+      g.push("</g>");
+      o.push(g.join(""));
+    });
+
+    for (var m = 0; m < 4; m++) {
+      var a = -135 + 90 * m, p1 = pt(c, c, 86, a), p2 = pt(c, c, 290, a);
+      o.push('<line class="r-mullion" x1="' + f(p1[0]) + '" y1="' + f(p1[1]) + '" x2="' + f(p2[0]) + '" y2="' + f(p2[1]) + '"/>');
+    }
+    o.push('<circle class="r-frame" cx="300" cy="300" r="252"/>');
+    o.push('<circle cx="300" cy="300" r="88" style="fill: var(--night)"/><circle class="r-center" cx="300" cy="300" r="82"/>');
+    for (var q = 0; q < 24; q++) {
+      var dp = pt(c, c, 70, q * 15);
+      o.push('<circle class="r-heart" cx="' + f(dp[0]) + '" cy="' + f(dp[1]) + '" r="' + (q % 2 ? 1.4 : 2.4) + '"/>');
+    }
+    o.push('<text id="rose-num" x="300" y="314" text-anchor="middle" style="font-family: var(--font-display); font-size: 40px; fill: var(--ink)"></text>');
+    rose.innerHTML = o.join("");
+
+    rose.addEventListener("click", function (e) {
+      var pane = e.target.closest(".pane");
+      if (pane) return openLine(pane.getAttribute("data-line"), pane.getAttribute("data-key"));
+      var lab = e.target.closest(".r-label");
+      if (lab) openLine(lab.getAttribute("data-line"));
+    });
+    rose.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var t = e.target.closest(".pane, .r-label");
+      if (!t) return;
+      e.preventDefault();
+      openLine(t.getAttribute("data-line"), t.classList.contains("pane") ? t.getAttribute("data-key") : null);
+    });
+    function show(e) {
+      var pane = e.target.closest && e.target.closest(".pane");
+      if (!pane) return;
+      var p = pubs.filter(function (x) { return x.key === pane.getAttribute("data-key"); })[0];
+      caption.innerHTML = esc(p.title) + "<em>" + esc(p.venueShort) + (p.venueShort.indexOf(String(p.year)) === -1 ? ", " + p.year : "") + (p.award ? ", " + esc(p.award) : "") + "</em>";
+    }
+    function restore() { caption.innerHTML = lineCaption(active); }
+    rose.addEventListener("mouseover", show);
+    rose.addEventListener("focusin", show);
+    rose.addEventListener("mouseleave", restore);
+    rose.addEventListener("focusout", restore);
+  }
+
+  function openLine(id, key) {
+    var l = lineById(id);
+    if (!l || !liner) return;
+    var changed = active !== id;
+    active = id;
+    if (rose) {
+      [].forEach.call(rose.querySelectorAll(".sector"), function (s) { s.classList.toggle("is-active", s.getAttribute("data-line") === id); });
+      var num = document.getElementById("rose-num");
+      if (num) num.textContent = l.numeral;
+    }
+    if (caption) caption.innerHTML = lineCaption(id);
+    if (changed) {
+      liner.innerHTML =
+        '<header class="liner__head" style="--line-colour: var(--l-' + l.id + ')">' +
+          '<span class="liner__num" aria-hidden="true">' + l.numeral + "</span>" +
+          "<h3>" + esc(l.title) + "</h3>" +
+          "<p>" + esc(l.blurb) + "</p>" +
+        "</header>" +
+        '<ol class="tracks">' + pubsOf(id).map(function (p, i) { return trackHTML(p, i + 1, false); }).join("") + "</ol>";
+      if (!reduceMotion) { liner.classList.remove("is-entering"); void liner.offsetWidth; liner.classList.add("is-entering"); }
+    }
+    if (key) {
+      var li = liner.querySelector('[data-key="' + key + '"]');
+      if (li) {
+        li.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+        li.classList.add("is-lit");
+        setTimeout(function () { li.classList.remove("is-lit"); }, 1600);
+      }
+    }
+  }
+
+  /* ───────── by-year view ───────── */
+  var filterBox = document.getElementById("filters");
+  var yearList = document.getElementById("yearlist");
+  var activeType = "all";
+  function renderFilters() {
+    if (!filterBox) return;
+    filterBox.innerHTML = ["all", "journal", "conference", "workshop", "preprint"].map(function (t) {
+      var n = t === "all" ? pubs.length : pubs.filter(function (p) { return p.type === t; }).length;
+      if (!n) return "";
+      return '<button type="button" data-type="' + t + '" aria-pressed="' + (t === activeType) + '">' + (t === "all" ? "All" : TYPE_LABEL[t]) + "<span>" + n + "</span></button>";
+    }).join("");
+    filterBox.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      activeType = b.getAttribute("data-type");
+      [].forEach.call(filterBox.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      renderYears();
+    });
+  }
+  function renderYears() {
+    if (!yearList) return;
+    var list = pubs.filter(function (p) { return activeType === "all" || p.type === activeType; });
+    var years = {};
+    list.forEach(function (p) { (years[p.year] = years[p.year] || []).push(p); });
+    var keys = Object.keys(years).sort(function (a, b) { return b - a; });
+    yearList.innerHTML = keys.length
+      ? keys.map(function (y) {
+          return '<section class="year" aria-label="' + y + '"><h3>' + y + '</h3><ol class="tracks">' +
+            years[y].map(function (p, i) { return trackHTML(p, i + 1, true); }).join("") + "</ol></section>";
+        }).join("")
+      : '<p class="empty">No papers of this type yet.</p>';
+  }
+
+  /* ───────── view switch ───────── */
+  var layout = document.getElementById("rose-layout");
+  var byYear = document.getElementById("byyear");
+  function setView(v) {
+    [].forEach.call(document.querySelectorAll(".view-switch button"), function (b) {
+      b.setAttribute("aria-checked", b.getAttribute("data-view") === v ? "true" : "false");
+    });
+    layout.hidden = v !== "window";
+    byYear.hidden = v !== "years";
+  }
+  var vs = document.querySelector(".view-switch");
+  if (vs) {
+    vs.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setView(b.getAttribute("data-view")); });
+    vs.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      var bs = vs.querySelectorAll("button"), next = document.activeElement === bs[0] ? bs[1] : bs[0];
+      next.focus(); setView(next.getAttribute("data-view"));
+    });
+  }
+
+  /* links elsewhere on the page that open a research line */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-open-album]");
+    if (a) { setView("window"); openLine(a.getAttribute("data-open-album")); }
+  });
+
+  /* ───────── cite toggles ───────── */
+  document.addEventListener("click", function (e) {
+    var c = e.target.closest(".cite-btn");
+    if (c) {
+      var box = document.getElementById(c.getAttribute("aria-controls"));
+      var open = c.getAttribute("aria-expanded") === "true";
+      c.setAttribute("aria-expanded", open ? "false" : "true");
+      box.hidden = open;
+      return;
+    }
+    var cp = e.target.closest(".bib-copy");
+    if (cp) {
+      var text = cp.previousElementSibling.textContent;
+      var done = function () { cp.textContent = "Copied"; setTimeout(function () { cp.textContent = "Copy"; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { cp.textContent = "Select and copy"; });
+      else cp.textContent = "Select and copy";
+    }
+  });
+
+  /* ───────── masthead ───────── */
+  var mast = document.querySelector(".masthead");
+  function onScroll() { mast.classList.toggle("is-scrolled", window.scrollY > window.innerHeight * 0.45); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("load", onScroll);
+  window.addEventListener("hashchange", onScroll);
+  onScroll();
+  var navLinks = [].slice.call(document.querySelectorAll(".masthead nav a"));
+  if ("IntersectionObserver" in window) {
+    var nio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === "#" + en.target.id ? "true" : "false"); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    ["about", "news", "publications", "service"].forEach(function (id) { var s = document.getElementById(id); if (s) nio.observe(s); });
+  }
+
+  /* ───────── go ───────── */
+  buildHalo(document.getElementById("halo"));
+  buildPosterArt(document.getElementById("poster-art"));
+  buildMedallion(document.getElementById("medallion-ring"), document.querySelector(".medallion__btn"));
+  buildArc();
+  buildNews();
+  buildSeal(document.getElementById("seal"));
+  buildStamp(document.getElementById("stamp"));
+  buildStickers();
+  tear();
+  buildRose();
+  openLine(lines[0] && lines[0].id);
+  renderFilters();
+  renderYears();
+  if (location.hash === "#by-year") setView("years");
+})();

@@ -1,0 +1,286 @@
+/*
+ * Publication data. To add a paper, append an object to PUBLICATIONS.
+ *   album:   research line (id from ALBUMS)
+ *   type:    "journal" | "conference" | "workshop" | "preprint"
+ *   links:   any of doi, arxiv, repo (KITopen), pdf, code, artifact, slides
+ *   summary: one or two plain sentences on what the paper does and finds
+ *   award:   optional, e.g. "Best Paper Award"
+ * Order inside a line = order of the list (and of the panes in the window).
+ */
+window.ALBUMS = [
+  {
+    id: "agents",
+    numeral: "I",
+    title: "Coding Agents at Work",
+    short: "Coding agents",
+    blurb:
+      "Coding agents in real use: requirements that arrive after the code, human contributor communities after agents arrive, and how multi-agent systems carry out requirements engineering.",
+  },
+  {
+    id: "llm-mde",
+    numeral: "II",
+    title: "Language Models for Modelling",
+    short: "Language models",
+    blurb:
+      "What large language models can and cannot do for model-driven engineering, measured rather than assumed: transformation languages, grammars, textual DSLs and multi-level models.",
+  },
+  {
+    id: "consistency",
+    numeral: "III",
+    title: "Consistency Across Models",
+    short: "Consistency",
+    blurb:
+      "A system is described by many models, kept in different tools. How to keep them in agreement: repairing broken constraints, exploring consistency-preserving paths, and reasoning under uncertainty.",
+  },
+  {
+    id: "models-code",
+    numeral: "IV",
+    title: "Models and Code",
+    short: "Models and code",
+    blurb:
+      "Domain-driven design and modelling in practice: round-trip engineering between domain models and code, and studies of how real projects and modelling hierarchies are maintained.",
+  },
+];
+
+window.PUBLICATIONS = [
+  /* ── I · Coding Agents at Work ───────────────────────────────── */
+  {
+    album: "agents",
+    title: "Requirements After the First Edit: Mining Late Requirement Emergence and Rework in Real-World Coding-Agent Sessions",
+    authors: ["Bowen Jiang", "Haowei Cheng", "Yuhong Fu", "Anne Koziolek", "Jialong Li", "Weixing Zhang"],
+    venue: "arXiv preprint",
+    venueShort: "arXiv",
+    year: 2026,
+    type: "preprint",
+    summary:
+      "Mines 3,553 real coding-agent sessions: a requirement that arrives after the agent has started coding is followed by about twice as much rewriting of the agent's code.",
+    links: { arxiv: "https://arxiv.org/abs/2609.03028" },
+  },
+  {
+    album: "agents",
+    title: "Augmentation with Dilution? A Large-Scale Empirical Study of Human Contributor Ecosystems After AI Coding Agent Adoption",
+    authors: ["Weixing Zhang", "Bowen Jiang", "Tianhai Liu", "Jialong Li", "Anne Koziolek"],
+    venue: "arXiv preprint",
+    venueShort: "arXiv",
+    year: 2026,
+    type: "preprint",
+    summary:
+      "Measures how AI coding agents change open-source communities: after adoption, each pull request involves 4 to 10% fewer distinct human contributors.",
+    links: { arxiv: "https://arxiv.org/abs/2606.26289" },
+  },
+  {
+    album: "agents",
+    title: "Does Agent Configuration Matter? An Empirical Study of Process-Level Quality Adaptation in Multi-Agent Requirements Engineering",
+    authors: ["Haowei Cheng", "Milhan Kim", "Bowen Jiang", "Weixing Zhang", "Yuhong Fu", "Truong Vinh Truong Duy", "Phan Thi Huyen Thanh", "Foutse Khomh", "Nobukazu Yoshioka", "Naoyasu Ubayashi", "Hironori Washizaki"],
+    venue: "International Conference on Product-Focused Software Process Improvement, Research Papers Track",
+    venueShort: "PROFES 2026",
+    year: 2026,
+    type: "conference",
+    summary:
+      "Studies whether the configuration of a multi-agent requirements engineering system changes the quality of the process it runs.",
+    links: { doi: "https://doi.org/10.1007/978-3-032-45954-1_24" },
+  },
+  {
+    album: "agents",
+    title: "OpenRE-Bench: A Benchmark Harness for Multi-Agent Requirements Engineering with Mined GitHub Issues",
+    authors: ["Haowei Cheng", "Milhan Kim", "Bowen Jiang", "Weixing Zhang", "Yuhong Fu", "Zhixu Liu", "Naoyasu Ubayashi", "Hironori Washizaki"],
+    venue: "arXiv preprint",
+    venueShort: "arXiv",
+    year: 2026,
+    type: "preprint",
+    summary:
+      "An open harness that compares multi-agent requirements engineering frameworks under one protocol, on cases mined from real GitHub feature requests.",
+    links: { arxiv: "https://arxiv.org/abs/2611.13925" },
+  },
+
+  /* ── II · Language Models for Modelling ──────────────────────── */
+  {
+    album: "llm-mde",
+    title: "LLM4MTLs: Automated Generation and Empirical Evaluation of Model Transformation Languages",
+    authors: ["Bowen Jiang", "Nathan Hagel", "Haowei Cheng", "Benedikt Jutz", "Arne Lange", "Weixing Zhang", "Rahul Sharma", "Ralf Reussner", "Anne Koziolek"],
+    venue: "European Conference on Modelling Foundations and Applications",
+    venueShort: "ECMFA 2026",
+    note: "Published in the Journal of Object Technology 25(3)",
+    award: "Best Paper Award",
+    year: 2026,
+    type: "conference",
+    summary:
+      "Builds and compares prompting strategies for generating model transformation code in four languages with three LLMs: few-shot examples fix syntax, semantics stays hard.",
+    links: { doi: "https://doi.org/10.5381/jot.2026.25.3.a22", arxiv: "https://arxiv.org/abs/2606.25193", repo: "https://doi.org/10.5445/IR/1000194182" },
+  },
+  {
+    album: "llm-mde",
+    title: "Large Language Models in Model-Driven Engineering: A Systematic Mapping Study",
+    authors: ["Weixing Zhang", "Bowen Jiang", "Yuhong Fu", "Haowei Cheng", "Maximilian Hummel", "Vincenzo Scotti", "Nathan Hagel", "Jialong Li", "Georg Grossmann", "Markus Stumptner", "Regina Hebig", "Daniel Strüber", "Anne Koziolek"],
+    venue: "Empirical Software Engineering 32(1)",
+    venueShort: "EMSE",
+    year: 2027,
+    type: "journal",
+    summary:
+      "Maps 86 studies of LLMs in model-driven engineering: most generate models with prompted, API-based LLMs, while migration, DSL engineering and metamodelling are barely explored.",
+    links: { doi: "https://doi.org/10.1007/s10664-026-10921-4" },
+  },
+  {
+    album: "llm-mde",
+    title: "Leveraging LLMs to Support Co-Evolution between Definitions and Instances of Textual DSLs: A Systematic Evaluation",
+    authors: ["Weixing Zhang", "Bowen Jiang", "Yuhong Fu", "Anne Koziolek", "Regina Hebig", "Daniel Strüber"],
+    venue: "Software and Systems Modeling",
+    venueShort: "SoSyM",
+    year: 2026,
+    type: "journal",
+    summary:
+      "Evaluates how well LLMs update the instances of a textual DSL when its language definition evolves.",
+    links: { doi: "https://doi.org/10.1007/s10270-026-01402-9" },
+  },
+  {
+    album: "llm-mde",
+    title: "Leveraging LLMs for Grammar Adaptation: A Study on Metamodel-Grammar Co-Evolution",
+    authors: ["Weixing Zhang", "Bowen Jiang", "Rahul Sharma", "Regina Hebig", "Daniel Strüber"],
+    venue: "European Conference on Modelling Foundations and Applications",
+    venueShort: "ECMFA 2026",
+    note: "Published in the Journal of Object Technology 25(3)",
+    year: 2026,
+    type: "conference",
+    summary:
+      "Adapts Xtext grammars after metamodel evolution by learning from earlier versions, getting every adaptation right on the test languages where the rule-based baseline falls short.",
+    links: { doi: "https://doi.org/10.5381/jot.2026.25.3.a13", arxiv: "https://arxiv.org/abs/2605.21465" },
+  },
+  {
+    album: "llm-mde",
+    title: "Can LLMs Learn and Apply Multi-Level Modelling Semantics? A First Empirical Study",
+    authors: ["Yuhong Fu", "Weixing Zhang", "Bowen Jiang", "Haowei Cheng", "Karamjit Kaur", "Markus Stumptner"],
+    venue: "arXiv preprint",
+    venueShort: "arXiv",
+    year: 2026,
+    type: "preprint",
+    summary:
+      "Tests whether LLMs can build multi-level models: syntax is largely right, but they miss structure the task only implies, reaching 52 to 79% semantic correctness.",
+    links: { arxiv: "https://arxiv.org/abs/2607.13257" },
+  },
+
+  /* ── III · Consistency Across Models ─────────────────────────── */
+  {
+    album: "consistency",
+    title: "NiCoRec: Numeric Inter-Model Consistency Recovery via Semantics-Preserving Planning",
+    authors: ["Bowen Jiang", "Weixing Zhang", "Jialong Li", "Anne Koziolek"],
+    venue: "arXiv preprint",
+    venueShort: "arXiv",
+    year: 2026,
+    type: "preprint",
+    summary:
+      "Encodes numeric consistency repair across models as a planning task, so a standard planner finds the valid and cheapest repairs even while tool rules keep changing values.",
+    links: { arxiv: "https://arxiv.org/abs/2612.16696" },
+  },
+  {
+    album: "consistency",
+    title: "CoCoPath: Concolic Exploration of Consistency-Preserving Paths",
+    authors: ["Bowen Jiang", "Miriam Boss", "Thomas Weber", "Weixing Zhang", "Mattias Ulbrich", "Anne Koziolek"],
+    venue: "European Conference on Modelling Foundations and Applications",
+    venueShort: "ECMFA 2026",
+    note: "Published in the Journal of Object Technology 25(3)",
+    year: 2026,
+    type: "conference",
+    summary:
+      "Uses concolic execution to explore the paths that consistency-preserving rules can take after a model changes.",
+    links: { doi: "https://doi.org/10.5381/jot.2026.25.3.a9", repo: "https://doi.org/10.5445/IR/1000194184" },
+  },
+  {
+    album: "consistency",
+    title: "UncertainTree: Analyzing Multi-Model Consistency under Uncertainty",
+    authors: ["Nathan Hagel", "Johannes Mäkelburg", "Martin Armbruster", "Bowen Jiang", "Benedikt Jutz", "Lars König", "Arne Lange", "Robin Maisch", "Fabian Reinbold", "Thomas Weber", "Maribel Acosta", "Anne Koziolek"],
+    venue: "ACM/IEEE 29th International Conference on Model Driven Engineering Languages and Systems, New Ideas and Emerging Results (NIER) Track",
+    venueShort: "MODELS 2026",
+    year: 2026,
+    type: "conference",
+    summary:
+      "Analyses whether interdependent models stay consistent while parts of them are still uncertain.",
+    links: { doi: "https://doi.org/10.1145/3822455.3838782" },
+  },
+  {
+    album: "consistency",
+    title: "Continuous Management of (In-)Consistency in Multi-Model Development: A Conceptual Response to the ICMM 2026 Challenge",
+    authors: ["Razieh Dehghani", "F. Eger", "Martin Armbruster", "Muhammad Asim Minhas", "Bowen Jiang", "Benedikt Jutz"],
+    etAl: true,
+    venue: "ICMM 2026, Challenge Track",
+    venueShort: "ICMM 2026",
+    year: 2026,
+    type: "workshop",
+    summary:
+      "A conceptual response to the ICMM 2026 challenge on managing consistency, and tolerating inconsistency, continuously across many models.",
+    links: {},
+  },
+  {
+    album: "consistency",
+    title: "Modeling the MoM 2025 Satellite Configuration Challenge with Vitruvius",
+    authors: ["Benedikt Jutz", "Thomas Weber", "Arne Lange", "Razieh Dehghani", "Bowen Jiang", "Martin Armbruster", "Kevin Feichtinger", "Nathan Hagel", "Minakshi Kaushik", "Lars König", "Manar Mazkatli", "Muhammad Asim Minhas", "Dirk Neumann", "Erik Burger", "Anne Koziolek", "Ralf Reussner"],
+    venue: "MODELS Companion 2025, MoM Challenge",
+    venueShort: "MODELS-C 2025",
+    year: 2025,
+    type: "workshop",
+    summary:
+      "Solves the MoM 2025 satellite configuration challenge with Vitruvius, a framework that keeps the views of a system consistent.",
+    links: { doi: "https://doi.org/10.1109/MODELS-C68889.2025.00115" },
+  },
+
+  /* ── IV · Models and Code ────────────────────────────────────── */
+  {
+    album: "models-code",
+    title: "Round-trip Engineering for Tactical DDD: A Constraint-Based Vision for the Masses",
+    authors: ["Weixing Zhang", "Mario Herb", "Martin Armbruster", "Bowen Jiang", "Marcel Vielsack", "Anne Koziolek"],
+    venue: "34th ACM International Conference on the Foundations of Software Engineering, Ideas, Visions and Reflections Track",
+    venueShort: "ESEC/FSE 2026",
+    year: 2026,
+    type: "conference",
+    summary:
+      "Envisions constraint-based round-trip engineering that keeps tactical domain-driven design models and code in step, for everyday developers.",
+    links: { doi: "https://doi.org/10.1145/3803437.3805566" },
+  },
+  {
+    album: "models-code",
+    title: "Keeping Models and Code in Sync: Roundtrip Engineering for Tactical Domain-Driven Design",
+    authors: ["Weixing Zhang", "Mario Herb", "Wai Chung Dorothy Cheng", "Michael Wagner", "Bowen Jiang", "Tianhai Liu", "Anne Koziolek"],
+    venue: "arXiv preprint",
+    venueShort: "arXiv",
+    year: 2026,
+    type: "preprint",
+    summary:
+      "Presents JDomInO, which synchronises Java code and its domain model in both directions and could give AI code assistants the design context that raw code lacks.",
+    links: { arxiv: "https://arxiv.org/abs/2608.05612" },
+  },
+  {
+    album: "models-code",
+    title: "Domain-Driven Design in Practice: A Mining Study of Maintenance and Evolution in Open-Source Repositories",
+    authors: ["Weixing Zhang", "Bowen Jiang", "Yuhong Fu", "Haowei Cheng", "Mario Herb", "Anne Koziolek"],
+    venue: "IEEE International Conference on Software Maintenance and Evolution, Registered Reports Track",
+    venueShort: "ICSME 2026 RR",
+    note: "Registered report; the study protocol is on arXiv",
+    year: 2026,
+    type: "conference",
+    summary:
+      "A pre-registered mining study of how DDD building blocks are used and evolve in open-source projects, and how often bounded-context boundaries break.",
+    links: { arxiv: "https://arxiv.org/abs/2606.23984" },
+  },
+  {
+    album: "models-code",
+    title: "Two-Level vs. Multi-Level Modelling: An Empirical Study of Cascading Maintenance Burden",
+    authors: ["Yuhong Fu", "Weixing Zhang", "Bowen Jiang", "Haowei Cheng", "Georg Grossmann", "Karamjit Kaur", "Matt Selway", "Markus Stumptner"],
+    venue: "IEEE International Conference on Software Maintenance and Evolution, Registered Reports Track",
+    venueShort: "ICSME 2026 RR",
+    note: "Registered report; the study protocol is on arXiv",
+    year: 2026,
+    type: "conference",
+    summary:
+      "A pre-registered experiment comparing how far a single change cascades in two-level versus multi-level modelling.",
+    links: { arxiv: "https://arxiv.org/abs/2606.24721" },
+  },
+];
+
+/* News: newest first. Dates are month and year. */
+window.NEWS = [
+  { date: "Dec 2026", html: "NiCoRec, on repairing numeric consistency between models with a planner, is <a href=\"https://arxiv.org/abs/2612.16696\">on arXiv</a>." },
+  { date: "Nov 2026", html: "Our PROFES 2026 paper on agent configuration in multi-agent requirements engineering is <a href=\"https://doi.org/10.1007/978-3-032-45954-1_24\">published</a>." },
+  { date: "Oct 2026", html: "UncertainTree, on multi-model consistency under uncertainty, appears at <a href=\"https://doi.org/10.1145/3822455.3838782\">MODELS 2026</a>." },
+  { date: "Sep 2026", html: "Requirements After the First Edit, a study of late requirements in coding-agent sessions, is <a href=\"https://arxiv.org/abs/2609.03028\">on arXiv</a>." },
+  { date: "Jul 2026", html: "LLM4MTLs receives the <strong>Best Paper Award</strong> at ECMFA 2026 in Rennes." },
+  { date: "Jul 2026", html: "Journal papers in <a href=\"https://doi.org/10.1007/s10664-026-10921-4\">Empirical Software Engineering</a> and <a href=\"https://doi.org/10.1007/s10270-026-01402-9\">Software and Systems Modeling</a>, and a vision paper at <a href=\"https://doi.org/10.1145/3803437.3805566\">ESEC/FSE 2026</a>." },
+];

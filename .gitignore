@@ -1,0 +1,9 @@
+# local tooling and private originals: never published
+.claude/
+.agents/
+skills-lock.json
+IMG_9445.JPG
+some doc.txt
+*.psd
+.DS_Store
+Thumbs.db
