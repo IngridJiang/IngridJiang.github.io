@@ -379,3 +379,56 @@
 @keyframes cat-crouch { 0% { transform: none; } 30% { transform: translateY(4px) scaleY(.86); } 50% { transform: translateY(4px) scaleY(.86) rotate(-3deg); } 70% { transform: translateY(4px) scaleY(.86) rotate(3deg); } 100% { transform: translateY(4px) scaleY(.86); } }
 @keyframes cat-whoa { 0%, 100% { transform: none; } 20% { transform: rotate(-9deg); } 45% { transform: rotate(7deg); } 70% { transform: rotate(-3deg); } }
 @keyframes cat-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+/* ── the toy on the ledge ── */
+.layout-book .toy { position: absolute; z-index: 3; top: -13px; left: 0; translate: var(--tx, 0px) 0; width: 14px; height: 14px; padding: 0; border: 0; border-radius: 50%;
+  cursor: grab; touch-action: none; background: repeating-linear-gradient(35deg, var(--blossom) 0 2px, var(--blossom-hi) 2px 4px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--night) 35%, transparent), 0 2px 3px var(--shade-1); transition: scale .2s var(--ease); --fx: 18px; }
+.layout-book .toy::before { content: ""; position: absolute; inset: -12px; }
+.layout-book .toy[hidden] { display: none; }
+.layout-book .toy[data-kind="pearl"] { background: radial-gradient(circle at 35% 32%, #fff 0 18%, var(--gilt-hi) 45%, var(--gilt) 100%); }
+.layout-book .toy[data-kind="petal"] { width: 15px; height: 12px; top: -11px; border-radius: 0 100% 0 100%; rotate: -20deg;
+  background: linear-gradient(135deg, var(--blossom-hi), var(--blossom)); }
+.layout-book .toy:hover { scale: 1.15; }
+.layout-book .toy.is-held { cursor: grabbing; scale: 1.25; }
+.layout-book .toy:focus-visible { outline: 2px solid var(--night); outline-offset: 3px; }
+.layout-book .toy.is-new { animation: toy-in .6s var(--ease) both; }
+.layout-book .toy.is-falling { animation: yarn-fall 1.5s cubic-bezier(.45, 0, .8, .6) forwards; pointer-events: none; }
+@keyframes toy-in { 0% { opacity: 0; transform: translateY(-14px) scale(.6); } 60% { opacity: 1; transform: translateY(1px) scale(1.08); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .layout-book .toy.is-falling { animation: none; opacity: 0; transition: opacity .15s; } .layout-book .toy.is-new { animation: none; } }
+
+/* ── a tab with the cat sitting on it ── */
+.layout-book .book__tab { transition: translate .3s var(--ease), scale .3s var(--ease); }
+.layout-book .book__tab.is-sat { translate: 0 5px; scale: 1 .96; transform-origin: 50% 100%; }
+
+/* ── the cat lying on the book's spine while you read further down ── */
+.layout-book .cat.cat-spine { position: fixed; z-index: 6; top: auto; bottom: 18px; left: 0; width: 58px; height: 35px; translate: 0 0; opacity: 0; pointer-events: none;
+  transition: opacity .35s var(--ease), translate .45s var(--ease); translate: -18px 0; }
+.layout-book .cat.cat-spine.is-here { opacity: 1; translate: 0 0; pointer-events: auto; }
+.cat-spine .cs-tail { transform-box: fill-box; transform-origin: 100% 0; }
+.cat-spine .cs-page { fill: var(--paper-hi); stroke: var(--gilt); stroke-width: .7; stroke-linejoin: round; }
+.cat-spine .cs-lines { fill: none; stroke: var(--sky-mid); stroke-width: .6; stroke-linecap: round; }
+.cat-spine .cs-book, .cat-spine .cs-down { display: none; }
+.cat-spine[data-page="publications"] .cs-book, .cat-spine[data-page="publications"] .cs-down { display: inline; }
+.cat-spine[data-page="publications"] .cs-open { display: none; }
+.layout-book .cat.cat-spine .cat__say { top: -46%; left: 40%; }
+@media (prefers-reduced-motion: no-preference) {
+  .cat-spine .cs-tail { animation: cs-tail 2.6s ease-in-out infinite; }
+  .cat-spine[data-page="publications"] .cs-head { animation: cs-read 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 30% 90%; }
+}
+@media (prefers-reduced-motion: reduce) { .layout-book .cat.cat-spine { translate: 0 0; } }
+@keyframes cs-tail { 0%, 100% { rotate: 0deg; } 50% { rotate: 16deg; } }
+@keyframes cs-read { 0%, 40%, 100% { rotate: 0deg; } 50%, 60% { rotate: 6deg; } }
+
+/* ── the cat lounging on the footer's scalloped edge ── */
+.layout-book .cat.cat-spine.cat--foot { position: absolute; z-index: 2; top: auto; bottom: calc(100% + 11px); left: auto; right: 10%; width: 54px; height: 32px; translate: 0 8px;
+  transition: opacity .3s var(--ease), translate .4s cubic-bezier(.3, 1.6, .5, 1); }
+.layout-book .cat.cat-spine.cat--foot.is-here { translate: 0 0; }
+.layout-book .cat.cat--foot .cat__say { top: -60%; left: auto; right: 70%; }
+@media (max-width: 760px) { .layout-book .cat.cat-spine.cat--foot { right: 6%; } }
+@media print { .toy, .cat-spine, .cat--foot { display: none !important; } }
+.cat.cat-spine .cat__fur, .cat.cat-spine .cat__white { stroke: var(--cat-line); stroke-width: 1.9; }
+.cat.cat-spine .cat__white { stroke-width: 1.2; }
+.cat.cat-spine .cat__fl { stroke-width: 1.6; }
+.cat.cat-spine .cs-tail { stroke-width: 7; filter: drop-shadow(0 0 .8px var(--cat-line)) drop-shadow(0 0 .8px var(--cat-line)); }
+.cat.cat-spine svg { filter: drop-shadow(0 2px 3px var(--shade-1)); }

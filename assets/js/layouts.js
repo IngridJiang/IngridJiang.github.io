@@ -158,7 +158,8 @@
       else { mood("yawn", 1300); say("*stretches*"); }
     }
     /* cats push things off ledges: a ball of yarn appears, gets a look, then goes over the edge */
-    function knock() {
+    function knock() { if (toy && !toy.hidden && !toyBusy) fetchToy(); else knockTemp(); }
+    function knockTemp() {
       var y = document.createElement("span"); y.className = "cat__yarn"; y.setAttribute("aria-hidden", "true");
       cat.appendChild(y); mood("smug");
       setTimeout(function () { say("…"); }, 500);
@@ -196,12 +197,14 @@
       scratch: scratch,
       bonk: bonk,
       toot: function () { toot(false); },
-      groom: function () { mood("happy", 1600); poke("is-paw", "*licks paw*"); }
+      groom: function () { mood("happy", 1600); poke("is-paw", "*licks paw*"); },
+      shove: function () { shove(); },
+      tabsit: function () { tabsit(); }
     };
     var CALM = ["nap", "yawn", "blep", "stare"];
     (function idle() {
       setTimeout(function () {
-        if (!document.hidden && !held && !napping && onScreen() && Date.now() - lastPoke > 6000) {
+        if (!document.hidden && !held && !napping && !sitting && !toyBusy && onScreen() && Date.now() - lastPoke > 6000) {
           var keys = (reduce ? CALM : Object.keys(MIS)).filter(function (k) { return k !== lastMis && k.replace("2", "") !== lastMis.replace("2", ""); });
           lastMis = pick(keys); MIS[lastMis]();
         }
@@ -225,7 +228,7 @@
       chase(dx, dy);
     }
     function chase(dx, dy) {
-      if (reduce || held || napping || crouching || cat.classList.contains("is-walking")) return;
+      if (reduce || held || napping || crouching || sitting || toyBusy || cat.classList.contains("is-walking")) return;
       var k = zoom(); dx /= k; dy /= k;
       if (Math.abs(dy) > 70 || Math.abs(dx) < 80 || Math.abs(dx) > 420) return;
       var now = Date.now(); if (now - lastChase < 9000) return; lastChase = now;
@@ -255,9 +258,207 @@
       lastSel = Date.now(); mood("shock", 700);
       setTimeout(function () { mood("happy", 1300); say(pick(["ooh, shiny ✿", "*paws at it*"])); }, 700);
     });
+    /* ── a toy on the ledge: drag it next to the cat (or press it) and the cat pushes it off ── */
+    var toy = document.createElement("button");
+    toy.type = "button"; toy.className = "toy"; toy.hidden = true;
+    toy.setAttribute("aria-label", "A toy for the cat: drag it next to the cat, or press it");
+    book.appendChild(toy);
+    var KINDS = ["yarn", "pearl", "petal"], kindI = 0, tx = 0, toyBusy = false, tHeld = null;
+    function pagesW() { return book.querySelector(".book__pages").clientWidth; }
+    function setToy(x) { tx = Math.max(0, Math.min(pagesW() - 16, x)); toy.style.setProperty("--tx", tx + "px"); }
+    function spawnToy() {
+      var w = cat.offsetWidth, max = room(), x = 0;
+      for (var i = 0; i < 16; i++) {
+        x = Math.random() * max;
+        if (Math.abs(x - (cx || 0)) > w * 1.5 && Math.abs(freeX(x) - x) < 8) break;
+      }
+      toy.dataset.kind = KINDS[kindI++ % KINDS.length];
+      toy.classList.remove("is-falling"); toy.style.removeProperty("--fx");
+      setToy(Math.min(x + w * .86, pagesW() - 16)); toy.hidden = false; toyBusy = false;
+      toy.classList.add("is-new"); setTimeout(function () { toy.classList.remove("is-new"); }, 700);
+    }
+    function fetchToy() {
+      if (toyBusy || toy.hidden || held || sitting) return;
+      toyBusy = true; if (napping) wake(false);
+      var w = cat.offsetWidth, right = tx + 7 > (cx || 0) + w / 2;
+      var x = Math.max(0, Math.min(room(), right ? tx - w * .86 : tx + 14 - w * .14));
+      onArrive = function () {
+        cat.classList.toggle("is-left", !right); mood("smug"); say("…");
+        setTimeout(function () {
+          poke("is-pounce"); toy.style.setProperty("--fx", (right ? 18 : -18) + "px"); toy.classList.add("is-falling");
+          say(pick(["oops.", "*innocent*", "…wasn't me", "*pushes it off*", "gravity works."]));
+          setTimeout(function () { toy.hidden = true; mood(null); setTimeout(spawnToy, 6000); }, 1500);
+        }, reduce ? 300 : 900);
+      };
+      if (!place(x, true)) arrive();
+    }
+    toy.addEventListener("pointerdown", function (e) {
+      if (toyBusy) return;
+      tHeld = { x0: e.clientX, t0: tx, moved: false }; toy.setPointerCapture(e.pointerId);
+    });
+    toy.addEventListener("pointermove", function (e) {
+      if (!tHeld) return;
+      var dx = (e.clientX - tHeld.x0) / zoom();
+      if (!tHeld.moved && Math.abs(dx) > 4) { tHeld.moved = true; toy.classList.add("is-held"); }
+      if (tHeld.moved) setToy(tHeld.t0 + dx);
+    });
+    function toyDrop() {
+      if (!tHeld) return;
+      var m = tHeld.moved; tHeld = null; toy.classList.remove("is-held"); toy.dataset.dragged = m ? "1" : "";
+      if (!m) return;
+      lastPoke = Date.now();
+      if (Math.abs(tx + 7 - ((cx || 0) + cat.offsetWidth / 2)) < cat.offsetWidth * 1.4) fetchToy();
+      else if (Math.random() < .5) { mood("shock", 700); say("!"); }
+    }
+    toy.addEventListener("pointerup", toyDrop);
+    toy.addEventListener("pointercancel", toyDrop);
+    toy.addEventListener("click", function () {
+      if (toy.dataset.dragged === "1") { toy.dataset.dragged = ""; return; }
+      lastPoke = Date.now(); fetchToy();
+    });
+
+    /* ── nudge a hero card that hangs just above the ledge, so it sits crooked for a moment ── */
+    function shove() {
+      if (reduce) return knock();
+      var k = zoom(), br = book.getBoundingClientRect(), catTop = cat.getBoundingClientRect().top / k, w = cat.offsetWidth, best = null, bd = 1e9;
+      [].forEach.call(document.querySelectorAll(".collage > *"), function (el) {
+        if (el.matches(".sheet--sky, .cut--halo, .sheet--strip") || !el.offsetWidth) return;
+        var r = el.getBoundingClientRect(), bottom = r.bottom / k;
+        if (bottom < catTop - 80 || bottom > catTop + 4) return;
+        var d = Math.abs(((r.left + r.right) / 2 - br.left) / k - w / 2 - (cx || 0));
+        if (d < bd) { bd = d; best = { el: el, l: (r.left - br.left) / k, r: (r.right - br.left) / k }; }
+      });
+      if (!best) return knock();
+      var fromLeft = (cx || 0) + w / 2 < (best.l + best.r) / 2;
+      var x = Math.max(0, Math.min(room(), fromLeft ? best.l - w * .3 : best.r - w * .7));
+      mood("smug");
+      onArrive = function () {
+        cat.classList.toggle("is-left", !fromLeft);
+        poke("is-paw", pick(["*push*", "*nudge nudge*", "crooked. better.", "*boops the card*"]));
+        var el = best.el, sgn = fromLeft ? 1 : -1;
+        el.style.animation = "none";
+        el.style.transition = "rotate .45s cubic-bezier(.3,1.5,.5,1), translate .45s cubic-bezier(.3,1.5,.5,1)";
+        el.style.rotate = sgn * 4 + "deg"; el.style.translate = sgn * 10 + "px -4px";
+        setTimeout(function () {
+          el.style.rotate = ""; el.style.translate = ""; mood(null);
+          setTimeout(function () { el.style.transition = ""; }, 600);
+        }, 1700);
+      };
+      if (!place(x, true)) arrive();
+    }
+
+    /* ── hop up and sit on a tab, which bends a little under the weight ── */
+    var sitting = null, sitT;
+    function jumpTo(x, y, ms, done) {
+      cat.classList.toggle("is-left", x < (cx || 0)); cat.classList.add("is-running");
+      cat.style.transitionDuration = ms + "ms"; cat.style.setProperty("--cx", x + "px"); cx = x; setY(y);
+      setTimeout(function () { cat.classList.remove("is-running"); if (done) done(); }, ms);
+    }
+    function tabsit() {
+      var all = [].slice.call(tabs.querySelectorAll(".book__tab")), vertical = getComputedStyle(tabs).flexDirection === "column";
+      var choices = vertical ? all.slice(0, 1) : all.filter(function (t) { return t.getAttribute("aria-selected") !== "true"; });
+      if (!choices.length) return knock();
+      var t = pick(choices), k = zoom(), br = book.getBoundingClientRect(), r = t.getBoundingClientRect();
+      if (r.top < 70 || r.top > innerHeight - 20) return knock();
+      var w = cat.offsetWidth, h = cat.offsetHeight;
+      var x = ((r.left + r.right) / 2 - br.left) / k - w / 2, y = (r.top - br.top) / k + 9 - cat.offsetTop - h;
+      sitting = t; mood("happy"); say(pick(["*hop*", "mrrp!"]));
+      jumpTo(x, y, reduce ? 0 : 650, function () {
+        if (sitting !== t) return;
+        t.classList.add("is-sat"); mood("smug", 2000); poke("is-pounce", pick(["*sits*", "my tab.", "comfy.", "this one's mine"]));
+      });
+      sitT = setTimeout(function () { hopOff(); }, 7000);
+    }
+    function hopOff(quiet) {
+      if (!sitting) return;
+      clearTimeout(sitT); sitting.classList.remove("is-sat"); sitting = null;
+      var x = freeX(Math.max(0, Math.min(room(), cx || 0)));
+      if (quiet) { cat.style.transitionDuration = "0ms"; cat.style.setProperty("--cx", x + "px"); cx = x; setY(0); return; }
+      jumpTo(x, 0, reduce ? 0 : 650, function () { mood(null); });
+    }
+
+    /* ── where the cat is as you scroll: on the ledge, lying on the book's spine, or on the footer ── */
+    function sayOn(el, t) {
+      var b = el.querySelector(".cat__say"); b.textContent = t; el.classList.add("is-talking");
+      clearTimeout(el._sayT); el._sayT = setTimeout(function () { el.classList.remove("is-talking"); }, 1700);
+    }
+    function wiggle(el) { el.classList.remove("is-pat"); void el.offsetWidth; el.classList.add("is-pat"); setTimeout(function () { el.classList.remove("is-pat"); }, 700); }
+    var spineCat = document.createElement("button");
+    spineCat.type = "button"; spineCat.className = "cat cat-spine";
+    spineCat.setAttribute("aria-label", "The cat, lying on the book's spine");
+    spineCat.innerHTML = '<span class="cat__say" aria-live="polite"></span><svg viewBox="0 0 110 66" aria-hidden="true">' +
+      '<path class="cat__tailpath cs-tail" d="M22 47 C 9 49, 5 59, 13 63"/>' +
+      '<ellipse class="cat__fur" cx="44" cy="47" rx="28" ry="13"/><ellipse class="cat__white" cx="50" cy="54" rx="14" ry="4.6"/>' +
+      '<g class="cs-head"><path class="cat__fur" d="M64 27 C 63 19, 65 13, 68 10 C 72 13, 75 17, 77 21 Z"/><path class="cat__inner" d="M66.5 23.5 C 66.5 19, 67.5 15.5, 69 14 C 71 16, 73 18.5, 74 21 Z"/>' +
+      '<path class="cat__fur" d="M90 25 C 92 17, 91 11, 89 8 C 84 10, 81 14, 78 19 Z"/><path class="cat__inner" d="M87.6 21.6 C 88.8 17, 88.6 14, 87.4 12.2 C 85 13.6, 83 16, 81.4 18.6 Z"/>' +
+      '<ellipse class="cat__fur" cx="77" cy="34" rx="17" ry="14"/><ellipse class="cat__white" cx="78" cy="41" rx="7" ry="4.6"/>' +
+      '<ellipse class="cat__blush" cx="67" cy="39" rx="3" ry="1.7"/><ellipse class="cat__blush" cx="89" cy="39" rx="3" ry="1.7"/>' +
+      '<path class="cat__fl cs-down" d="M68.6 33.4 Q71 35.6 73.4 33.4 M81.6 33.4 Q84 35.6 86.4 33.4"/>' +
+      '<g class="cs-open"><ellipse class="cat__eye" cx="71" cy="33" rx="2.2" ry="2.8"/><ellipse class="cat__eye" cx="84" cy="33" rx="2.2" ry="2.8"/><circle class="cat__glint" cx="71.8" cy="32" r=".8"/><circle class="cat__glint" cx="84.8" cy="32" r=".8"/></g>' +
+      '<path class="cat__nose" d="M76.4 38.4 L79.6 38.4 L78 40.4 Z"/></g>' +
+      '<ellipse class="cat__white cat__toes" cx="66" cy="58.5" rx="5.6" ry="3.3"/><ellipse class="cat__white cat__toes" cx="84" cy="59.5" rx="5.6" ry="3.3"/>' +
+      '<g class="cs-book"><path class="cs-page" d="M70 57 L82 52 L82 61 L70 64 Z"/><path class="cs-page" d="M82 52 L94 57 L94 64 L82 61 Z"/>' +
+      '<path class="cs-lines" d="M73 58 L79 55.6 M73 60.4 L79 58 M85 55.6 L91 58 M85 58 L91 60.4"/></g></svg>';
+    document.body.appendChild(spineCat);
+    spineCat.addEventListener("click", function () {
+      wiggle(spineCat);
+      sayOn(spineCat, spineCat.dataset.page === "publications" ? pick(["shh, reading", "*turns page*", "good paper.", "*cites you*"]) : pick(["mrrp?", "*tail flick*", "prrt", "still here ♥"]));
+    });
+    var foot = document.querySelector(".colophon"), footCat = null;
+    if (foot) {
+      footCat = document.createElement("button");
+      footCat.type = "button"; footCat.className = "cat cat-spine cat--foot";
+      footCat.setAttribute("aria-label", "The cat, lounging on the footer");
+      footCat.innerHTML = spineCat.innerHTML;
+      foot.appendChild(footCat);
+      footCat.addEventListener("click", function () {
+        wiggle(footCat);
+        sayOn(footCat, pick(["the end ✿", "thanks for reading!", "prrt~", "back to top? ↑"]));
+      });
+    }
+    var pose = "", poseRAF = 0;
+    function spineSpot() {
+      var k = zoom(), br = book.getBoundingClientRect(), sec = book.querySelector(".book__page:not([hidden]) > section");
+      if (!sec) return null;
+      var bl = br.left / k, left = Math.max(2, bl - 26), contentL = sec.getBoundingClientRect().left / k + parseFloat(getComputedStyle(sec).paddingLeft);
+      return left + spineCat.offsetWidth + 2 <= contentL ? left : null;
+    }
+    function updatePose() {
+      poseRAF = 0;
+      var cr = cat.getBoundingClientRect(), br = book.getBoundingClientRect();
+      var ledge = cr.bottom > 0 && cr.top < innerHeight, p = "", sl = null;
+      if (!ledge && !held && !sitting) {
+        if (foot && foot.getBoundingClientRect().top < innerHeight - 30) p = "foot";
+        else if (br.top < 0 && br.bottom > innerHeight * .55 && innerWidth > 760 && (sl = spineSpot()) !== null) p = "spine";
+      }
+      if (p === "spine") { spineCat.style.left = sl + "px"; spineCat.dataset.page = current; }
+      if (p === pose) return;
+      pose = p;
+      spineCat.classList.toggle("is-here", p === "spine");
+      if (footCat) footCat.classList.toggle("is-here", p === "foot");
+      if (p === "spine") setTimeout(function () { if (pose === "spine") sayOn(spineCat, current === "publications" ? "*reading*" : "*watches you scroll*"); }, 700);
+      if (p === "foot" && footCat) setTimeout(function () { if (pose === "foot") sayOn(footCat, pick(["*hops down*", "mrrp~", "made it!"])); }, 500);
+      if (ledge) hello();
+    }
+    function askPose() { if (!poseRAF) poseRAF = requestAnimationFrame(updatePose); }
+    addEventListener("scroll", askPose, { passive: true });
+    addEventListener("resize", askPose);
+    book.addEventListener("pageturn", function () { setTimeout(askPose, 700); });
+
+    /* ── remembers a returning visitor (stored only in the visitor's own browser) ── */
+    var visits = 0;
+    try { visits = +localStorage.getItem("cat-visits") || 0; localStorage.setItem("cat-visits", String(visits + 1)); } catch (e) {}
+    var helloPending = visits > 0;
+    function hello() {
+      if (!helloPending || !onScreen() || held) return;
+      helloPending = false;
+      setTimeout(function () { mood("love", 2400); say(visits > 3 ? pick(["you again! ♥", "missed you ♥", "my favourite human!"]) : "you're back!"); hearts(4); }, 900);
+    }
+    setTimeout(function () { hello(); spawnToy(); askPose(); }, 1600);
+
     /* page turns: a pounce, then a little walk to its spot on the new page, then a hello */
     book.addEventListener("pageturn", function (e) {
-      var id = current; wake(false);
+      var id = current; wake(false); hopOff(true);
       poke("is-pounce", Math.random() < .5 ? "!" : "mrrp?");
       setTimeout(function () {
         onArrive = function () { say(pageLine[id] || "mrrp!"); hearts(3); mood("love", 1800); };
@@ -282,6 +483,7 @@
     cat.addEventListener("pointerdown", function (e) {
       lastPoke = Date.now();
       if (napping) { wake(true); justWoke = true; return; }
+      if (sitting) { hopOff(); say(pick(["fine.", "hmph."])); justWoke = true; return; }
       var p = e.target.closest && e.target.closest("[data-part]"); lastPart = p ? p.getAttribute("data-part") : null;
       held = { x0: e.clientX, y0: e.clientY, c0: cx || 0, moved: false, off: false };
       clearTimeout(runT); cat.classList.remove("is-running");
@@ -342,7 +544,7 @@
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); place((cx || 0) + (e.key === "ArrowLeft" ? -60 : 60), true); }
     });
     cat.setAttribute("aria-label", "Cat: click to pet, drag or use arrow keys to move it");
-    window.addEventListener("resize", function () { place(freeX(cx || 0), false); });
+    window.addEventListener("resize", function () { hopOff(true); place(freeX(cx || 0), false); setToy(tx); });
 
     var current = null;
     function show(id, scroll) {
