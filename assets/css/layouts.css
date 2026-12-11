@@ -402,10 +402,10 @@
 .layout-book .book__tab.is-sat { translate: 0 5px; scale: 1 .96; transform-origin: 50% 100%; }
 
 /* ── the cat lying on the book's spine while you read further down ── */
-.layout-book .cat.cat-spine { position: fixed; z-index: 6; top: auto; bottom: 18px; left: 0; width: 58px; height: 35px; translate: 0 0; opacity: 0; pointer-events: none;
+.layout-book .cat.cat-spine { position: fixed; z-index: 6; top: auto; bottom: 14px; left: 0; width: 58px; height: 46px; translate: 0 0; opacity: 0; pointer-events: none;
   transition: opacity .35s var(--ease), translate .45s var(--ease); translate: -18px 0; }
 .layout-book .cat.cat-spine.is-here { opacity: 1; translate: 0 0; pointer-events: auto; }
-.cat-spine .cs-tail { transform-box: fill-box; transform-origin: 100% 0; }
+.cat-spine .cs-tail { transform-box: fill-box; transform-origin: 0% 100%; }
 .cat-spine .cs-page { fill: var(--paper-hi); stroke: var(--gilt); stroke-width: .7; stroke-linejoin: round; }
 .cat-spine .cs-lines { fill: none; stroke: var(--sky-mid); stroke-width: .6; stroke-linecap: round; }
 .cat-spine .cs-book, .cat-spine .cs-down { display: none; }
@@ -414,15 +414,21 @@
 .layout-book .cat.cat-spine .cat__say { top: -46%; left: 40%; }
 @media (prefers-reduced-motion: no-preference) {
   .cat-spine .cs-tail { animation: cs-tail 2.6s ease-in-out infinite; }
-  .cat-spine[data-page="publications"] .cs-head { animation: cs-read 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 30% 90%; }
+  .cat-spine[data-page="publications"] .cs-head { animation: cs-read 5s ease-in-out infinite; }
 }
 @media (prefers-reduced-motion: reduce) { .layout-book .cat.cat-spine { translate: 0 0; } }
 @keyframes cs-tail { 0%, 100% { rotate: 0deg; } 50% { rotate: 16deg; } }
 @keyframes cs-read { 0%, 40%, 100% { rotate: 0deg; } 50%, 60% { rotate: 6deg; } }
 
 @media print { .toy, .cat-spine { display: none !important; } }
-.cat.cat-spine .cat__fur, .cat.cat-spine .cat__white { stroke: var(--cat-line); stroke-width: 1.9; }
-.cat.cat-spine .cat__white { stroke-width: 1.2; }
-.cat.cat-spine .cat__fl { stroke-width: 1.6; }
-.cat.cat-spine .cs-tail { stroke-width: 7; filter: drop-shadow(0 0 .8px var(--cat-line)) drop-shadow(0 0 .8px var(--cat-line)); }
 .cat.cat-spine svg { filter: drop-shadow(0 2px 3px var(--shade-1)); }
+.cat.cat-spine .cat__fur { stroke-width: 1.4; }
+.cat.cat-spine .cat__fl { stroke-width: 1.4; }
+.cat.cat-spine .cs-tail { filter: drop-shadow(0 0 .5px var(--cat-line)) drop-shadow(0 0 .5px var(--cat-line)); }
+.cat-spine .cs-cover { fill: var(--blossom); stroke: var(--cat-line); stroke-width: .8; stroke-linejoin: round; }
+.cat-spine .cs-page { stroke: var(--gilt-soft); stroke-width: .6; }
+.cat-spine .cs-lines { stroke: var(--sky); stroke-width: .6; opacity: .8; }
+.cat-spine .cs-toe { fill: none; stroke: var(--cat-line); stroke-width: .6; opacity: .7; }
+.cat-spine .cs-head { transform-box: view-box; transform-origin: 60px 58px; }
+@keyframes cs-read { 0%, 40%, 100% { rotate: 0deg; } 50%, 62% { rotate: 5deg; } 75% { rotate: -3deg; } }
+@keyframes cs-tail { 0%, 100% { rotate: 0deg; } 50% { rotate: -10deg; } }
