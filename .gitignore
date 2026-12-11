@@ -7,3 +7,5 @@ some doc.txt
 *.psd
 .DS_Store
 Thumbs.db
+pr-body.md
+__pycache__/

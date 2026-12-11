@@ -1,0 +1,51 @@
+# Every Monday: look for new papers on ORCID and open a pull request with the new entries.
+# Nothing goes live until the pull request is merged.
+name: ORCID sync
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: orcid-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_BODY: /tmp/pr-body.md
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wait if last week's pull request is still open
+        id: open
+        run: |
+          if [ -n "$(gh pr list --head orcid-sync --state open --json number -q '.[].number')" ]; then
+            echo "An ORCID pull request is still open; review it first."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.open.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Look for new papers
+        if: steps.open.outputs.skip != 'true'
+        run: python scripts/orcid_sync.py
+
+      - name: Open a pull request
+        if: steps.open.outputs.skip != 'true'
+        run: |
+          if git diff --quiet; then echo "No new papers."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C orcid-sync
+          git commit -am "ORCID sync: papers to review"
+          git push --force origin orcid-sync
+          gh pr create --head orcid-sync --base main --title "ORCID sync: papers to review" --body-file "$PR_BODY"
