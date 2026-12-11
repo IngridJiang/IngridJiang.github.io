@@ -542,7 +542,7 @@
   /* ───────── go ───────── */
   buildHalo(document.getElementById("halo"));
   buildPosterArt(document.getElementById("poster-art"));
-  buildMedallion(document.getElementById("medallion-ring"), document.querySelector(".medallion__btn"));
+  buildMedallion(document.getElementById("medallion-ring"), null);
   buildArc();
   buildNews();
   buildSeal(document.getElementById("seal"));

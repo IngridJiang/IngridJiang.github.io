@@ -253,7 +253,7 @@ window.PUBLICATIONS = [
     authors: ["Weixing Zhang", "Bowen Jiang", "Yuhong Fu", "Haowei Cheng", "Mario Herb", "Anne Koziolek"],
     venue: "IEEE International Conference on Software Maintenance and Evolution, Registered Reports Track",
     venueShort: "ICSME 2026 RR",
-    note: "Registered report; the study protocol is on arXiv",
+    note: "Registered report, Stage 1 accepted and presented at ICSME 2026 in Benevento; the full study goes to Empirical Software Engineering",
     year: 2026,
     type: "conference",
     summary:
@@ -266,7 +266,7 @@ window.PUBLICATIONS = [
     authors: ["Yuhong Fu", "Weixing Zhang", "Bowen Jiang", "Haowei Cheng", "Georg Grossmann", "Karamjit Kaur", "Matt Selway", "Markus Stumptner"],
     venue: "IEEE International Conference on Software Maintenance and Evolution, Registered Reports Track",
     venueShort: "ICSME 2026 RR",
-    note: "Registered report; the study protocol is on arXiv",
+    note: "Registered report, Stage 1 accepted and presented at ICSME 2026 in Benevento; the full study goes to Empirical Software Engineering",
     year: 2026,
     type: "conference",
     summary:
@@ -283,4 +283,5 @@ window.NEWS = [
   { date: "Sep 2026", html: "Requirements After the First Edit, a study of late requirements in coding-agent sessions, is <a href=\"https://arxiv.org/abs/2609.03028\">on arXiv</a>." },
   { date: "Jul 2026", html: "LLM4MTLs receives the <strong>Best Paper Award</strong> at ECMFA 2026 in Rennes." },
   { date: "Jul 2026", html: "Journal papers in <a href=\"https://doi.org/10.1007/s10664-026-10921-4\">Empirical Software Engineering</a> and <a href=\"https://doi.org/10.1007/s10270-026-01402-9\">Software and Systems Modeling</a>, and a vision paper at <a href=\"https://doi.org/10.1145/3803437.3805566\">ESEC/FSE 2026</a>." },
+  { date: "Jun 2026", html: "Two registered reports accepted at ICSME 2026: <a href=\"https://arxiv.org/abs/2606.23984\">domain-driven design in open-source practice</a> and <a href=\"https://arxiv.org/abs/2606.24721\">two-level versus multi-level modelling</a>." },
 ];

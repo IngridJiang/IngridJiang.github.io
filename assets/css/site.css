@@ -181,13 +181,10 @@ button { font: inherit; color: inherit; }
 
 .cut--photo { left: 64%; top: 3%; width: clamp(190px, 20vw, 260px); z-index: 4; margin: 0; transform: rotate(3.5deg); }
 .tape--a { top: 8%; right: -10%; transform: rotate(38deg); }
-.medallion__btn { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
+.medallion__btn { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; background: none; border-radius: 50%; }
 .medallion__ring { position: absolute; inset: -16%; width: 132%; height: 132%; max-width: none; overflow: visible; }
 .medallion__img { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 6px var(--paper-hi), 0 18px 30px -14px var(--shade-2); }
 .medallion__img picture, .medallion__img img { width: 100%; height: 100%; object-fit: cover; }
-.medallion__img .colour { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s var(--ease); }
-.medallion__btn:hover .colour, .medallion__btn:focus-visible .colour, .medallion__btn[aria-pressed="true"] .colour { opacity: 1; }
-.medallion__btn:focus-visible { outline-offset: 14px; border-radius: 50%; }
 .m-ring { fill: none; stroke: var(--gilt); stroke-width: 1.6; }
 .m-ring.soft { stroke: var(--gilt-soft); stroke-width: 1; }
 .m-bead { fill: var(--gilt); }
