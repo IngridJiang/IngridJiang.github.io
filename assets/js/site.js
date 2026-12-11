@@ -736,3 +736,10 @@
   renderYears();
   if (location.hash === "#by-year") setView("years");
 })();
+
+/* email links: the address is put together only when used, so it never sits in the page source */
+document.querySelectorAll("a.js-mail").forEach(function (a) {
+  function arm() { a.href = "mai" + "lto:" + a.dataset.u + "\u0040" + a.dataset.d; }
+  a.addEventListener("pointerdown", arm); a.addEventListener("focus", arm);
+  a.addEventListener("click", function () { arm(); });
+});
