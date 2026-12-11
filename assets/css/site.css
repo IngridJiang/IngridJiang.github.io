@@ -1098,3 +1098,6 @@ button { font: inherit; color: inherit; }
 .rose__lines i { text-align: center; }
 .rose__lines span { overflow: hidden; text-overflow: ellipsis; }
 .rose__lines b { justify-self: end; text-align: center; min-width: 1.6rem; }
+.rose__lines { max-width: 340px; }
+.rose__lines a { white-space: normal; }
+.rose__lines span { overflow: visible; text-overflow: clip; }

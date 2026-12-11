@@ -524,7 +524,7 @@
     var ul = document.createElement("ul");
     ul.className = "rose__lines"; ul.setAttribute("aria-label", "Research lines");
     ul.innerHTML = lines.map(function (l) {
-      return '<li><a href="#publications" data-open-album="' + l.id + '" style="--line-colour: var(--l-' + l.id + ')"><i>' + l.numeral + "</i><span>" + esc(l.short) + "</span><b>" + pubsOf(l.id).length + "</b></a></li>";
+      return '<li><a href="#publications" data-open-album="' + l.id + '" style="--line-colour: var(--l-' + l.id + ')"><i>' + l.numeral + "</i><span>" + esc(l.title) + "</span><b>" + pubsOf(l.id).length + "</b></a></li>";
     }).join("");
     hint.parentNode.insertBefore(ul, hint);
   })();
