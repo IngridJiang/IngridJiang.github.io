@@ -1134,3 +1134,14 @@ button { font: inherit; color: inherit; }
 .spill--tl { left: -7%; top: -8%; width: 40%; }
 .letter strong, .interests strong { font-weight: 500; color: var(--ink); }
 
+/* phones: all four sections stay in the top nav (they turn the book's pages) */
+@media (max-width: 620px) {
+  .masthead nav a[href="#news"], .masthead nav a[href="#service"] { display: inline; }
+  .masthead nav { gap: .75rem; }
+  .masthead nav a { font-size: .84rem; }
+}
+@media (max-width: 400px) {
+  .masthead .wordmark { display: none; }
+  .masthead nav { gap: .6rem; margin-inline: auto; }
+  .masthead nav a { font-size: .8rem; }
+}
