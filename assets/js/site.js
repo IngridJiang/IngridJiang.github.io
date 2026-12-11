@@ -672,6 +672,11 @@
   linePointer();
   buildRose();
   buildGarland(document.getElementById("garland"));
+  (function latest() {
+    var ol = document.getElementById("latest"), news = window.NEWS || [];
+    if (!ol) return;
+    ol.innerHTML = news.slice(0, 2).map(function (n) { return '<li><span class="latest__date">' + esc(n.date) + "</span><span>" + n.html + "</span></li>"; }).join("");
+  })();
   (function petals() {
     var box = document.createElement("div"); box.className = "petals"; box.setAttribute("aria-hidden", "true");
     var h = "";

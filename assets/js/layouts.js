@@ -65,41 +65,114 @@
     var cat = document.createElement("button");
     cat.type = "button"; cat.className = "cat"; cat.setAttribute("aria-label", "Pet the cat");
     cat.innerHTML = '<span class="cat__say" aria-live="polite"></span>' +
-      '<svg viewBox="0 0 120 120" aria-hidden="true">' +
-        '<g class="cat__tail"><path class="cat__tail-o" d="M44 106 C 24 112, 8 104, 10 88 C 12 74, 26 72, 22 60"/><path class="cat__tail-i" d="M44 106 C 24 112, 8 104, 10 88 C 12 74, 26 72, 22 60"/></g>' +
-        '<path class="cat__fur" d="M38 112 C 30 84, 40 62, 60 60 C 80 62, 90 84, 82 112 Z"/>' +
-        '<path class="cat__belly" d="M50 112 C 48 94, 52 80, 60 78 C 68 80, 72 94, 70 112 Z"/>' +
-        '<ellipse class="cat__fur" cx="50" cy="112" rx="8" ry="4.5"/>' +
-        '<g class="cat__paw"><ellipse class="cat__fur" cx="70" cy="112" rx="8" ry="4.5"/></g>' +
-        '<g class="cat__head">' +
-          '<path class="cat__fur cat__ear cat__ear--l" d="M38 44 L 40 16 L 56 32 Z"/><path class="cat__inner" d="M41 38 L 42 23 L 51 32 Z"/>' +
-          '<path class="cat__fur cat__ear cat__ear--r" d="M82 44 L 80 16 L 64 32 Z"/><path class="cat__inner" d="M79 38 L 78 23 L 69 32 Z"/>' +
-          '<ellipse class="cat__fur" cx="60" cy="44" rx="25" ry="21"/>' +
-          '<ellipse class="cat__blush" cx="45" cy="52" rx="4.5" ry="2.6"/><ellipse class="cat__blush" cx="75" cy="52" rx="4.5" ry="2.6"/>' +
-          '<g class="cat__eyes"><ellipse cx="51" cy="43" rx="3.2" ry="3.8"/><ellipse cx="69" cy="43" rx="3.2" ry="3.8"/>' +
-            '<circle class="cat__glint" cx="52.2" cy="41.6" r="1.1"/><circle class="cat__glint" cx="70.2" cy="41.6" r="1.1"/></g>' +
-          '<path class="cat__nose" d="M57.6 49 L 62.4 49 L 60 51.8 Z"/>' +
-          '<path class="cat__line" d="M56 54 Q 58 56.5 60 54 Q 62 56.5 64 54"/>' +
-          '<path class="cat__whisk" d="M40 50 L 30 48 M40 53 L 30 55 M80 50 L 90 48 M80 53 L 90 55"/>' +
-          '<path class="cat__bow" d="M60 25 L 52 20 L 53 30 Z M60 25 L 68 20 L 67 30 Z"/><circle class="cat__bowknot" cx="60" cy="25" r="2.2"/>' +
-        "</g>" +
-        '<path class="cat__collar" d="M44 62 Q 60 70 76 62"/><circle class="cat__bell" cx="60" cy="67.5" r="3"/>' +
-      "</svg>";
+      '<svg viewBox="0 0 120 120" aria-hidden="true"><g data-part="belly"><path class="cat__fur" d="M60 50 C 40 50, 31 72, 32 94 C 33 108, 40 116, 50 116 L 72 116 C 84 116, 90 106, 88 92 C 87 72, 80 50, 60 50 Z"/><path class="cat__white" d="M60 62 C 52 64, 49 78, 53 92 C 55 99, 65 99, 67 92 C 71 78, 68 64, 60 62 Z"/></g><g data-part="paw"><ellipse class="cat__white cat__toes" cx="52" cy="114" rx="6.5" ry="3.6"/></g><g class="cat__paw" data-part="paw"><ellipse class="cat__white cat__toes" cx="67" cy="114" rx="6.5" ry="3.6"/></g><g class="cat__tail" data-part="tail"><path class="cat__tailpath" d="M86 100 C 100 100, 104 112, 92 115 C 80 117, 60 117, 44 116"/><path class="cat__tailtip" d="M50 116 C 46 116, 42 116, 40 115"/></g><g class="cat__head" data-part="head"><g class="cat__ear cat__ear--l" data-part="ear"><path class="cat__fur" d="M40 34 C 39 24, 41 15, 44 11 C 50 14, 55 20, 57 25 Z"/><path class="cat__inner" d="M43 29 C 43 23, 44 18, 46 16 C 49 18, 52 21, 53 24 Z"/></g><g class="cat__ear cat__ear--r" data-part="ear"><path class="cat__fur" d="M80 34 C 81 24, 79 15, 76 11 C 70 14, 65 20, 63 25 Z"/><path class="cat__inner" d="M77 29 C 77 23, 76 18, 74 16 C 71 18, 68 21, 67 24 Z"/></g><ellipse class="cat__fur" cx="60" cy="38" rx="23" ry="18.5"/><path class="cat__stripe" d="M55 22 C 55 25, 56 27, 57 28 M60 21 L 60 27 M65 22 C 65 25, 64 27, 63 28"/><ellipse class="cat__white" cx="60" cy="46" rx="9" ry="6"/><ellipse class="cat__blush" cx="47" cy="44" rx="3.6" ry="2"/><ellipse class="cat__blush" cx="73" cy="44" rx="3.6" ry="2"/><g class="cat__eyes"><ellipse class="cat__eye" cx="51" cy="37" rx="2.7" ry="3.3"/><ellipse class="cat__eye" cx="69" cy="37" rx="2.7" ry="3.3"/><circle class="cat__glint" cx="51.9" cy="35.9" r=".95"/><circle class="cat__glint" cx="69.9" cy="35.9" r=".95"/></g><g data-part="nose"><path class="cat__nose" d="M58.2 43.2 L 61.8 43.2 L 60 45.4 Z"/><path class="cat__line" d="M57.4 47.6 Q 58.7 49.2 60 47.6 Q 61.3 49.2 62.6 47.6"/></g><path class="cat__whisk" d="M49 45 L 37 43.5 M49 47.5 L 37 49 M71 45 L 83 43.5 M71 47.5 L 83 49"/></g><path class="cat__collar" d="M46 58 Q 60 64 74 58"/><circle class="cat__bell" cx="60" cy="62.4" r="2.8"/></svg>';
     book.appendChild(cat);
-    var lines = ["mrrp!", "meow ✿", "purr…", "nya~", "*stretches*", "read on!"];
-    var sayT, n0 = 0;
+    var lines = ["mrrp!", "meow", "purr…", "nya~", "*stretches*", "prrt?"];
+    var pageLine = { about: "mew!", news: "*sniff sniff*", publications: "*yawn*", service: "prrt~" };
+    var spot = { about: .62, news: .34, publications: .12, service: .5 };
+    var sayT, n0 = 0, cx = null, walkT, held = null;
+    function room() { return Math.max(0, book.querySelector(".book__pages").clientWidth - cat.offsetWidth); }
+    /* a spot on the top edge, nearest to the wish, where the cat covers nothing of the hero */
+    function freeX(want) {
+      var br = book.getBoundingClientRect(), w = cat.offsetWidth, h = cat.offsetHeight, top = br.top + cat.offsetTop;
+      var rects = [].map.call(document.querySelectorAll(".collage > *, .layout-switch"), function (el) { return el.getBoundingClientRect(); })
+        .filter(function (r) { return r.width && r.bottom > top && r.top < top + h; });
+      function clear(x) { var l = br.left + x, r = l + w; return rects.every(function (q) { return q.right < l - 6 || q.left > r + 6; }); }
+      var max = room(), best = null;
+      for (var d = 0; d <= max; d += 8) {
+        if (want + d <= max && clear(want + d)) { best = want + d; break; }
+        if (want - d >= 0 && clear(want - d)) { best = want - d; break; }
+      }
+      if (best === null) { /* nowhere clear: give the cat its own shelf */
+        var low = Math.max.apply(null, rects.map(function (q) { return q.bottom; }));
+        book.style.marginTop = (parseFloat(getComputedStyle(book).marginTop) + (low - top) + 8) + "px";
+        best = want;
+      }
+      return best;
+    }
+    function place(x, walk) {
+      x = Math.max(0, Math.min(room(), x));
+      var d = cx === null ? 0 : x - cx;
+      if (Math.abs(d) > 2) cat.classList.toggle("is-left", d < 0);
+      var ms = reduce || !walk ? 0 : Math.min(2200, 260 + Math.abs(d) * 4.2);
+      cat.style.transitionDuration = ms + "ms";
+      cat.style.setProperty("--cx", x + "px");
+      cx = x;
+      if (ms) { cat.classList.add("is-walking"); clearTimeout(walkT); walkT = setTimeout(function () { cat.classList.remove("is-walking"); arrive(); }, ms); }
+      return ms;
+    }
+    var onArrive = null;
+    function arrive() { if (onArrive) { var f = onArrive; onArrive = null; f(); } }
     function say(t) {
       var b = cat.querySelector(".cat__say");
       b.textContent = t; cat.classList.add("is-talking");
-      clearTimeout(sayT); sayT = setTimeout(function () { cat.classList.remove("is-talking"); }, 1600);
+      clearTimeout(sayT); sayT = setTimeout(function () { cat.classList.remove("is-talking"); }, 1700);
     }
     function poke(cls, t) {
       cat.classList.remove("is-pounce", "is-pat"); void cat.offsetWidth; cat.classList.add(cls);
       setTimeout(function () { cat.classList.remove(cls); }, 900);
       if (t) say(t);
     }
-    cat.addEventListener("click", function () { poke("is-pat", lines[n0++ % lines.length]); });
-    book.addEventListener("pageturn", function () { poke("is-pounce", Math.random() < .5 ? "!" : "mrrp?"); });
+    function hearts(k) {
+      if (reduce) return;
+      for (var i = 0; i < (k || 3); i++) {
+        var h = document.createElement("span"); h.className = "cat__heart"; h.setAttribute("aria-hidden", "true"); h.textContent = i % 2 ? "✿" : "♥";
+        h.style.setProperty("--hx", (i - 1) * 16 + "px"); h.style.animationDelay = i * 120 + "ms";
+        cat.appendChild(h); setTimeout(function (el) { el.remove(); }.bind(null, h), 1500 + i * 120);
+      }
+    }
+    /* page turns: a pounce, then a little walk to its spot on the new page, then a hello */
+    book.addEventListener("pageturn", function (e) {
+      var id = current;
+      poke("is-pounce", Math.random() < .5 ? "!" : "mrrp?");
+      setTimeout(function () {
+        onArrive = function () { say(pageLine[id] || "mrrp!"); hearts(3); };
+        if (!place(freeX(room() * (spot[id] || .5)), true)) arrive();
+      }, reduce ? 0 : 650);
+    });
+    /* drag it along the top edge; a plain click is a pat */
+    var lastPart = null;
+    var REACT = {
+      head: ["is-pat", ["purr…", "prrrr ♥", "nya~", "*leans in*"], 3],
+      ear: ["is-ear", ["mrr!", "*flick*", "*twitch*"], 0],
+      nose: ["is-boop", ["mew?", "*achoo*", "*sniff sniff*"], 1],
+      belly: ["is-trap", ["hssss~", "*grabs*", "*bunny kicks*"], 0],
+      paw: ["is-paw", ["*pat*", "mrrp", "*kneads*"], 2],
+      tail: ["is-tail", ["MRROW!", "*floof*", "*swish swish*"], 0],
+      crown: ["is-glow", ["*sneezes at flower*", "nya ✿", "*preens*"], 4],
+      halo: ["is-glow", ["*stares at nothing*", "prrt ✦"], 3]
+    };
+    cat.addEventListener("pointerdown", function (e) {
+      var p = e.target.closest && e.target.closest("[data-part]"); lastPart = p ? p.getAttribute("data-part") : null;
+      held = { x0: e.clientX, c0: cx || 0, moved: false };
+      cat.setPointerCapture(e.pointerId);
+    });
+    cat.addEventListener("pointermove", function (e) {
+      if (!held) return;
+      var dx = e.clientX - held.x0;
+      if (!held.moved && Math.abs(dx) > 5) { held.moved = true; cat.classList.add("is-held"); say("MEW?!"); }
+      if (held.moved) place(held.c0 + dx, false);
+    });
+    function drop() {
+      if (!held) return;
+      var was = held.moved; held = null;
+      if (was) { cat.classList.remove("is-held"); poke("is-pounce", "*shakes fur*"); }
+      cat.dataset.dragged = was ? "1" : "";
+    }
+    cat.addEventListener("pointerup", drop);
+    cat.addEventListener("pointercancel", drop);
+    cat.addEventListener("click", function () {
+      if (cat.dataset.dragged === "1") { cat.dataset.dragged = ""; return; }
+      var part = lastPart || "head"; lastPart = null;
+      var r = REACT[part] || REACT.head;
+      poke(r[0], typeof r[1] === "string" ? r[1] : r[1][n0++ % r[1].length]);
+      if (r[2]) hearts(r[2]);
+    });
+    cat.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); place((cx || 0) + (e.key === "ArrowLeft" ? -60 : 60), true); }
+    });
+    cat.setAttribute("aria-label", "Cat: click to pet, drag or use arrow keys to move it");
+    window.addEventListener("resize", function () { place(freeX(cx || 0), false); });
 
     var current = null;
     function show(id, scroll) {
@@ -129,6 +202,7 @@
     }, true);
     var h = location.hash.slice(1), start = h && document.getElementById(h) && document.getElementById(h).closest(".book__page");
     show(start ? start.dataset.page : "about", false);
+    requestAnimationFrame(function () { place(freeX(room() * spot[current]), false); });
   }
 
   if (mode === "frames") {
