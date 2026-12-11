@@ -413,18 +413,17 @@
 
 @media print { .toy { display: none !important; } }
 
-/* petals that settle on the open page, and slide off when it turns */
-.layout-book .page-petal { position: absolute; z-index: 2; width: var(--s, 11px); height: calc(var(--s, 11px) * .8); pointer-events: none;
-  border-radius: 100% 0 100% 0; background: linear-gradient(135deg, var(--blossom-hi), var(--blossom)); opacity: .85; rotate: var(--r, 0deg);
+/* petals that settle on the book's top edge (the cat's ledge), and are shaken off when the page turns */
+.layout-book .ledge-petal { position: absolute; z-index: 3; width: var(--s, 11px); height: calc(var(--s, 11px) * .8); pointer-events: none;
+  border-radius: 100% 0 100% 0; background: linear-gradient(135deg, var(--blossom-hi), var(--blossom)); opacity: .9; rotate: var(--r, 0deg);
   animation: petal-land 2.8s cubic-bezier(.25, .6, .35, 1) both; }
-.layout-book .page-petal.soft { background: linear-gradient(135deg, #fff, var(--blossom-hi)); }
-.layout-book .page-petal.is-shed { animation: petal-shed .6s ease-in both; }
+.layout-book .ledge-petal.soft { background: linear-gradient(135deg, #fff, var(--blossom-hi)); }
+.layout-book .ledge-petal.is-shed { animation: petal-shed .9s ease-in both; }
 @keyframes petal-land {
   0% { opacity: 0; translate: var(--sx) calc(var(--fall) * -1); rotate: 0deg; }
-  15% { opacity: .85; }
-  55% { translate: calc(var(--sx) * -.4) calc(var(--fall) * -.35); }
-  100% { opacity: .85; translate: 0 0; rotate: var(--r, 0deg); }
+  15% { opacity: .9; }
+  55% { translate: calc(var(--sx) * -.4) calc(var(--fall) * -.35); rotate: 160deg; }
+  100% { opacity: .9; translate: 0 0; rotate: var(--r, 0deg); }
 }
-@keyframes petal-shed { to { opacity: 0; translate: 30px 180px; rotate: calc(var(--r, 0deg) + 120deg); } }
-@media (prefers-reduced-motion: reduce) { .layout-book .page-petal { display: none; } }
-
+@keyframes petal-shed { 0% { opacity: .9; translate: 0 0; } 25% { translate: 6px -10px; } 100% { opacity: 0; translate: 26px 150px; rotate: calc(var(--r, 0deg) + 140deg); } }
+@media (prefers-reduced-motion: reduce) { .layout-book .ledge-petal { display: none; } }

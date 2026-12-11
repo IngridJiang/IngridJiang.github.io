@@ -496,7 +496,6 @@
     function leaf(prev, dir) {
       var was = pages.querySelector(".book__leaf"); if (was) was.remove();
       var l = prev.cloneNode(true);
-      [].forEach.call(l.querySelectorAll(".page-petal"), function (q) { q.classList.add("is-shed"); });
       l.classList.remove("turn-fwd", "turn-back"); l.classList.add("book__leaf", "leaf-" + dir);
       l.removeAttribute("role"); l.setAttribute("aria-hidden", "true"); l.inert = true;
       l.style.height = prev.offsetHeight + "px";
@@ -523,7 +522,7 @@
       var prev = current && pages.querySelector('.book__page[data-page="' + current + '"]');
       if (prev && scroll && !reduce) leaf(prev, dir);
       book.dataset.dir = dir;
-      if (prev) [].forEach.call(prev.querySelectorAll(".page-petal"), function (q) { q.remove(); });
+      if (prev && scroll) shedPetals();
       current = id;
       pages.querySelectorAll(".book__page:not(.book__leaf)").forEach(function (p) {
         var on = p.dataset.page === id;
@@ -538,21 +537,31 @@
       var arc = document.getElementById("arc"); if (id === "about" && arc) arc.classList.add("is-grown");
       if (after) after();
     }
-    /* now and then a petal drifts down and settles on the open page; a page holds a dozen at most */
+    /* now and then a petal drifts down and settles on the book's top edge, where the cat sits; a dozen at most.
+       Turning the page shakes them off. */
     function dropPetal() {
-      var pg = current && pages.querySelector('.book__page[data-page="' + current + '"]');
-      if (!pg || document.hidden || pg.querySelectorAll(".page-petal").length >= 12) return;
-      var k = zoom(), r = pg.getBoundingClientRect(), top = Math.max(0, -r.top / k), bottom = Math.min(pg.offsetHeight, (innerHeight - r.top) / k);
-      if (bottom - top < 120) return;
-      var q = document.createElement("i"); q.className = "page-petal"; q.setAttribute("aria-hidden", "true");
-      var y = top + 30 + Math.random() * (bottom - top - 60), fall = 90 + Math.random() * 120;
-      q.style.left = (4 + Math.random() * 90).toFixed(1) + "%"; q.style.top = y.toFixed(0) + "px";
-      q.style.setProperty("--fall", fall.toFixed(0) + "px");
+      if (document.hidden) return;
+      var lying = book.querySelectorAll(".ledge-petal:not(.is-shed)");
+      if (lying.length >= 12) return;
+      var r = book.getBoundingClientRect();
+      if (r.top < 40 || r.top > innerHeight - 40) return;
+      var top = pages.offsetTop, w = pages.clientWidth;
+      var q = document.createElement("i"); q.className = "ledge-petal"; q.setAttribute("aria-hidden", "true");
+      var size = 9 + Math.random() * 5;
+      q.style.left = (12 + Math.random() * (w - 40)).toFixed(0) + "px";
+      q.style.top = (top - size * .8 + 2).toFixed(1) + "px";
+      q.style.setProperty("--s", size.toFixed(1) + "px");
+      q.style.setProperty("--fall", (120 + Math.random() * 120).toFixed(0) + "px");
       q.style.setProperty("--sx", ((Math.random() < .5 ? -1 : 1) * (20 + Math.random() * 40)).toFixed(0) + "px");
-      q.style.setProperty("--r", (Math.random() * 300 - 150).toFixed(0) + "deg");
-      q.style.setProperty("--s", (9 + Math.random() * 5).toFixed(1) + "px");
+      q.style.setProperty("--r", (Math.random() * 40 - 20).toFixed(0) + "deg");
       if (Math.random() < .3) q.classList.add("soft");
-      pg.appendChild(q);
+      book.appendChild(q);
+    }
+    function shedPetals() {
+      [].forEach.call(book.querySelectorAll(".ledge-petal:not(.is-shed)"), function (q, i) {
+        q.style.animationDelay = (i * .04).toFixed(2) + "s"; q.classList.add("is-shed");
+        setTimeout(function () { q.remove(); }, 1400);
+      });
     }
     if (!reduce) (function tick() { setTimeout(function () { dropPetal(); tick(); }, 2200 + Math.random() * 2600); })();
     tabs.addEventListener("click", function (e) { var t = e.target.closest(".book__tab"); if (t) show(t.dataset.page, true); });
