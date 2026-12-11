@@ -1038,3 +1038,7 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: no-preference) {
   .flourish .f-stem, .flourish .f-hair { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 2.4s var(--ease) .4s forwards; }
 }
+/* petals drift behind the content, never over text */
+.petals { z-index: 0; }
+#main, .colophon { position: relative; z-index: 1; }
+.layout-book .book { z-index: 2; }
