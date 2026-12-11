@@ -1,7 +1,7 @@
 /* The book layout (set on <html> by layouts.js). Loaded after site.css. */
 
 /* ───────── 1 · the tabbed book ───────── */
-.layout-book .book { position: relative; max-width: calc(var(--wide) - 2rem); margin: clamp(1.5rem, 3vw, 2.5rem) auto 3rem; padding-right: 2.6rem; scroll-margin-top: 4.5rem; }
+.layout-book .book { position: relative; max-width: calc(var(--wide) - 2rem); margin: clamp(1.5rem, calc(3 * var(--vw)), 2.5rem) auto 3rem; padding-right: 2.6rem; scroll-margin-top: 4.5rem; }
 .layout-book .book__pages { position: relative; perspective: 2200px; }
 .layout-book .book__pages::before, .layout-book .book__pages::after { /* the page block under the open page */
   content: ""; position: absolute; inset: 6px -6px -6px 6px; background: var(--paper); border-radius: 4px 10px 10px 4px; box-shadow: 0 1px 0 var(--gilt-soft); z-index: 0; }
@@ -11,7 +11,7 @@
   transform-origin: left center; backface-visibility: hidden; }
 .layout-book .book__page::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--night); border-radius: 4px 0 0 4px; }
 .layout-book .book__page[hidden] { display: none; }
-.layout-book .book__page > section { padding-top: clamp(1.4rem, 3vw, 2.2rem); padding-bottom: 1rem; }
+.layout-book .book__page > section { padding-top: clamp(1.4rem, calc(3 * var(--vw)), 2.2rem); padding-bottom: 1rem; }
 .layout-book .book__page .ribbon { margin: 0 var(--gutter); border: 1px solid var(--gilt-soft); }
 .layout-book .book__folio { margin: .5rem 0 0; text-align: center; font-size: .78rem; font-style: italic; color: var(--gilt); }
 .layout-book .turn-fwd { animation: turn-fwd .7s var(--ease); }

@@ -63,11 +63,15 @@
     var pageLine = { about: "mew!", news: "*sniff sniff*", publications: "*yawn*", service: "prrt~" };
     var spot = { about: .62, news: .34, publications: .12, service: .5 };
     var sayT, n0 = 0, cx = null, walkT, held = null;
+    /* the page may be scaled up on large screens: screen pixels / zoom = CSS pixels */
+    function zoom() { return parseFloat(getComputedStyle(document.documentElement).zoom) || 1; }
     function room() { return Math.max(0, book.querySelector(".book__pages").clientWidth - cat.offsetWidth); }
     /* a spot on the top edge, nearest to the wish, where the cat covers nothing of the hero */
     function freeX(want) {
-      var br = book.getBoundingClientRect(), w = cat.offsetWidth, h = cat.offsetHeight, top = br.top + cat.offsetTop;
-      var rects = [].map.call(document.querySelectorAll(".collage > *"), function (el) { return el.getBoundingClientRect(); })
+      var k = zoom();
+      function css(r) { return { left: r.left / k, right: r.right / k, top: r.top / k, bottom: r.bottom / k, width: r.width / k }; }
+      var br = css(book.getBoundingClientRect()), w = cat.offsetWidth, h = cat.offsetHeight, top = br.top + cat.offsetTop;
+      var rects = [].map.call(document.querySelectorAll(".collage > *"), function (el) { return css(el.getBoundingClientRect()); })
         .filter(function (r) { return r.width && r.bottom > top && r.top < top + h; });
       function clear(x) { var l = br.left + x, r = l + w; return rects.every(function (q) { return q.right < l - 6 || q.left > r + 6; }); }
       var max = room(), best = null;
@@ -158,7 +162,7 @@
     });
     cat.addEventListener("pointermove", function (e) {
       if (!held) return;
-      var dx = e.clientX - held.x0, dy = e.clientY - held.y0;
+      var k = zoom(), dx = (e.clientX - held.x0) / k, dy = (e.clientY - held.y0) / k;
       if (!held.moved && Math.hypot(dx, dy) > 5) { held.moved = true; cat.classList.add("is-held"); say("MEW?!"); }
       if (!held.moved) return;
       if (!held.off && dy > 22) { /* pulled off the ledge: panic */

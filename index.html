@@ -13,6 +13,16 @@
   <meta name="theme-color" content="#eef5fb">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/cinzeldecorative-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* large screens: scale the whole page so it looks like a 1280 x 640 window, only bigger */
+    (function () {
+      function fit() {
+        var z = Math.max(1, Math.min(innerWidth / 1280, innerHeight / 640));
+        document.documentElement.style.setProperty("--z", z.toFixed(3));
+      }
+      fit(); addEventListener("resize", fit);
+    })();
+  </script>
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/layouts.css">
