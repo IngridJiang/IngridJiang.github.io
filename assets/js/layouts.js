@@ -40,7 +40,7 @@
       if (ids[i] === "service" && award) s.insertBefore(award, s.querySelector(".service__grid"));
       var f = document.createElement("nav"); f.className = "book__turn"; f.setAttribute("aria-label", "Turn the page");
       f.innerHTML = (i > 0 ? '<a class="book__prev" href="#' + ids[i - 1] + '"><span aria-hidden="true">←</span> ' + names[i - 1] + "</a>" : "<span></span>") +
-        '<span class="book__folio">— ' + (i + 1) + " —</span>" +
+        '<span class="book__folio">— ' + names[i] + " —</span>" +
         (i < ids.length - 1 ? '<a class="book__next" href="#' + ids[i + 1] + '">' + names[i + 1] + ' <span aria-hidden="true">→</span></a>' : "<span></span>");
       p.appendChild(f);
       p.insertAdjacentHTML("afterbegin", flourish("tr") + flourish("bl"));
