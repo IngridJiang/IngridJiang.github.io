@@ -18,14 +18,25 @@
   function lf(x, y, deg, len) { return '<path class="f-leaf" transform="translate(' + x + " " + y + ") rotate(" + deg + ')" d="M0 0 C ' + len * .3 + " -" + len * .28 + ", " + len * .75 + " -" + len * .22 + ", " + len + " 0 C " + len * .75 + " " + len * .22 + ", " + len * .3 + " " + len * .28 + ', 0 0Z"/>'; }
   /* a Mucha corner: whiplash vine from the corner, blossoms and pearls */
   function flourish(pos) {
-    return '<svg class="flourish flourish--' + pos + '" viewBox="0 0 160 160" aria-hidden="true">' +
+    return '<svg class="flourish flourish--' + pos + '" viewBox="0 0 320 320" aria-hidden="true">' +
+      /* longer vines: one along the top edge, one down the side */
+      '<path class="f-stem f-long" d="M316 6 C 262 2, 232 16, 196 12 S 126 4, 88 14 S 34 22, 14 12 C 6 8, 10 0, 18 4"/>' +
+      '<path class="f-stem f-long" d="M314 8 C 318 60, 300 90, 306 130 S 320 200, 300 236 S 288 290, 304 314 C 310 322, 318 314, 312 308"/>' +
+      '<path class="f-hair f-long" d="M290 14 C 250 24, 210 26, 170 20"/><path class="f-hair f-long" d="M304 40 C 296 90, 298 140, 310 180"/>' +
+      lf(232, 10, 200, 16) + lf(160, 8, 160, 15) + lf(112, 9, 210, 14) + lf(56, 18, 150, 14) +
+      lf(306, 92, 100, 16) + lf(306, 170, 60, 15) + lf(296, 252, 120, 15) + lf(310, 60, 20, 13) +
+      bloom(196, 12, 8, true) + bloom(88, 14, 9) + bloom(18, 4, 7, true) + bloom(140, 6, 6) +
+      bloom(306, 130, 9) + bloom(300, 236, 8, true) + bloom(312, 308, 7) + bloom(304, 200, 6) +
+      '<circle class="f-pearl" cx="252" cy="8" r="2"/><circle class="f-pearl" cx="62" cy="16" r="1.8"/><circle class="f-pearl" cx="312" cy="268" r="2"/>' +
+      /* the original corner spray */
+      '<g transform="translate(160 0)">' +
       '<path class="f-stem" d="M156 4 C 120 6, 98 30, 110 54 S 150 74, 128 100 C 112 120, 80 108, 86 88 C 90 76, 104 80, 102 90"/>' +
       '<path class="f-stem" d="M156 4 C 112 2, 74 16, 44 10 C 26 6, 16 16, 24 24 C 30 30, 38 24, 34 18"/>' +
       '<path class="f-hair" d="M150 14 C 130 30, 132 60, 146 80"/><path class="f-hair" d="M140 8 C 110 16, 90 22, 70 22"/>' +
       lf(110, 54, 160, 18) + lf(128, 100, 30, 16) + lf(74, 14, 200, 16) + lf(124, 24, 120, 14) +
       bloom(102, 90, 11) + bloom(34, 18, 8, true) + bloom(146, 82, 7, true) + bloom(156, 4, 9) +
       '<circle class="f-pearl" cx="62" cy="20" r="2.4"/><circle class="f-pearl" cx="118" cy="72" r="2.2"/><circle class="f-pearl" cx="92" cy="40" r="1.8"/>' +
-      "</svg>";
+      "</g></svg>";
   }
 
   {

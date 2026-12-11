@@ -353,20 +353,66 @@
       el.innerHTML = '<circle class="b-halo" cx="52" cy="52" r="50" style="fill: var(--paper-hi); stroke: none"/>' + inner;
     });
   }
-  /* a Mucha arch: smooth round top, torn paper bottom (measured in px, redrawn on resize) */
+  /* the poster as an arched window: round top, a cream frame with a keystone, and a sill (redrawn on resize) */
   function archTear(el, rnd) {
+    for (var i = 0; i <= 44; i++) rnd(); /* keep the other torn edges as they were */
+    var sheet = el.parentNode, NS = "http://www.w3.org/2000/svg";
+    var frame = document.createElementNS(NS, "svg");
+    frame.setAttribute("class", "window-frame"); frame.setAttribute("aria-hidden", "true");
+    sheet.appendChild(frame);
     function draw() {
-      var w = el.offsetWidth, h = el.offsetHeight, rv = Math.min(w * .5, h * .28), pts = [], i, n = 48, amp = 6;
+      var w = sheet.offsetWidth, h = sheet.offsetHeight;
       if (!w || !h) return;
-      pts.push("0px " + h * .98 + "px");
-      for (i = 0; i <= n; i++) { var t = Math.PI - (i / n) * Math.PI; pts.push(f(w / 2 + (w / 2) * Math.cos(t)) + "px " + f(rv - rv * Math.sin(t)) + "px"); }
-      var bottom = [];
-      for (i = 44; i >= 0; i--) bottom.push(f((i / 44) * w) + "px " + f(h - (el._tb ? el._tb[i] : 0)) + "px");
-      el.style.clipPath = "polygon(" + pts.concat(bottom).join(",") + ")";
+      var H = h - 10, R = Math.min(w / 2, H * .6), rx = w / 2, c = w / 2;
+      function arch(i) { return "M" + f(i) + " " + f(H) + " L" + f(i) + " " + f(R) + " A" + f(rx - i) + " " + f(R - i) + " 0 0 1 " + f(w - i) + " " + f(R) + " L" + f(w - i) + " " + f(H); }
+      el.style.clipPath = "path('M0 " + f(H) + " L0 " + f(R) + " A" + f(rx) + " " + f(R) + " 0 0 1 " + f(w) + " " + f(R) + " L" + f(w) + " " + f(H) + " Z')";
+      frame.setAttribute("viewBox", "0 0 " + f(w) + " " + f(h));
+      /* the old poster's band of alternating beads, now on the front of the sill */
+      var tiles = "";
+      for (var x = -6, j = 0; x < w + 10; x += 20, j++) tiles += '<circle class="pa-tile' + (j % 3 === 1 ? " sky" : j % 3 === 2 ? " rose" : "") + '" cx="' + f(x) + '" cy="' + f(H + 11) + '" r="3.4"/>';
+      frame.innerHTML =
+        '<path class="wf-wood" d="' + arch(0) + '"/>' +
+        '<path class="wf-gilt" d="' + arch(9) + '"/><path class="wf-gilt soft" d="' + arch(-8) + '"/>' +
+        '<path class="wf-key" d="M' + f(c - 16) + " -12 L" + f(c + 16) + " -12 L" + f(c + 11) + " 18 L" + f(c - 11) + ' 18 Z"/>' +
+        '<path class="wf-star" d="' + star(c, 3, 7, 2.1, 4) + '"/>' +
+        '<rect class="wf-shade" x="-12" y="' + f(H + 18) + '" width="' + f(w + 24) + '" height="8" rx="4"/>' +
+        '<rect class="pa-band" x="-16" y="' + f(H + 2) + '" width="' + f(w + 32) + '" height="18" rx="2"/>' + tiles +
+        '<rect class="wf-sill" x="-20" y="' + f(H - 6) + '" width="' + f(w + 40) + '" height="9" rx="3"/>' +
+        '<path class="wf-gilt" d="M-18 ' + f(H - 3) + " H" + f(w + 18) + '"/>';
     }
-    el._tb = []; for (var i = 0; i <= 44; i++) el._tb.push(rnd() * 6);
     draw();
     window.addEventListener("resize", draw);
+  }
+
+  /* more leaves and blossoms along the poster's gilt vines; everything then grows in from the ground up */
+  function growVines() {
+    [].forEach.call(document.querySelectorAll(".poster-art, .spill"), function (svg) {
+      var vb = svg.viewBox && svg.viewBox.baseVal, H = vb && vb.height ? vb.height : 760, n = 0, spill = svg.classList.contains("spill");
+      [].forEach.call(svg.querySelectorAll(".pa-stem, .pa-hair, .pa-whip"), function (p) {
+        var len = p.getTotalLength(), dur = 3 + len / 700, d0 = .2 + (n++ % 4) * .18;
+        p.style.setProperty("--len", f(len)); p.style.setProperty("--dur", f(dur) + "s"); p.style.setProperty("--d", f(d0) + "s");
+        p.classList.add("gx-stem");
+        if (!p.classList.contains("pa-stem") || p.classList.contains("sky") || spill) return;
+        var out = "", side = 1;
+        for (var at = 30; at < len - 20; at += 34) {
+          var a = p.getPointAtLength(at), b = p.getPointAtLength(Math.min(len, at + 2));
+          var ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI, d = d0 + (at / len) * dur, k = Math.round(at / 34);
+          side = -side;
+          out += '<g transform="translate(' + f(a.x) + " " + f(a.y) + ") rotate(" + f(ang + side * 55) + ')"><path class="pa-leaf' + (side > 0 ? " light" : "") + ' gx-leaf" style="--d:' + f(d) + 's" d="M0 0 C6 -6,15 -6,21 0 C15 6,6 6,0 0Z"/></g>';
+          if (k % 3 === 0) {
+            var rad = ang * Math.PI / 180, nx = -Math.sin(rad) * side * 13, ny = Math.cos(rad) * side * 13;
+            out += '<g transform="translate(' + f(a.x + nx) + " " + f(a.y + ny) + ')"><g class="gx-bloom" style="--d:' + f(d + .35) + 's">' +
+              blossom(0, 0, 6 + (Math.round(at) % 5), "pa-petal" + (k % 2 ? " soft" : ""), "pa-heart") + "</g></g>";
+          }
+        }
+        p.insertAdjacentHTML("afterend", out);
+      });
+      [].forEach.call(svg.querySelectorAll(".gb, .gl"), function (g) {
+        var bb = g.getBBox(), t = Math.max(0, 1 - (bb.y + bb.height / 2) / H), bl = g.classList.contains("gb");
+        g.style.setProperty("--d", f(.4 + t * 4 + (bl ? .35 : 0)) + "s");
+      });
+    });
+    document.documentElement.classList.add("gx-on");
   }
 
   /* vines that grow out past the poster's edge */
@@ -381,10 +427,6 @@
       '<path class="pa-hair" d="M10 214 C 60 214, 90 196, 110 170 S 160 150, 190 160"/>' +
       L(50, 126, -150, 26, "pa-leaf") + L(62, 92, -30, 22, "pa-leaf light") + L(96, 62, -100, 22, "pa-leaf") + L(150, 158, -20, 20, "pa-leaf light") + L(34, 178, 30, 22, "pa-leaf") +
       B(136, 94, 12) + B(190, 160, 9, "soft") + B(84, 66, 7, "soft") + "</svg>";
-    var left = '<svg class="spill spill--l" viewBox="0 0 200 200" aria-hidden="true">' +
-      '<path class="pa-stem" d="M196 30 C 150 40, 120 20, 90 44 S 40 90, 30 140 C 26 160, 40 172, 52 164"/>' +
-      L(120, 34, 200, 22, "pa-leaf") + L(78, 64, 150, 24, "pa-leaf light") + L(44, 104, 210, 22, "pa-leaf") + L(36, 150, 120, 18, "pa-leaf light") +
-      B(52, 164, 10, "soft") + B(100, 42, 7) + "</svg>";
     var tl = '<svg class="spill spill--tl" viewBox="0 0 200 240" aria-hidden="true">' +
       '<path class="pa-stem" d="M132 240 C 128 214, 112 186, 96 160 C 82 136, 64 112, 46 94 C 30 78, 16 62, 22 48 C 27 37, 42 38, 40 50"/>' +
       '<path class="pa-stem" d="M78 128 C 92 100, 118 78, 150 66 C 170 59, 186 60, 190 70"/>' +
@@ -393,7 +435,14 @@
       B(40, 50, 10) + B(190, 70, 8, "soft") + B(66, 136, 6, "soft") +
       '<path class="pa-spark" d="' + star(14, 22, 5, 1.5, 4) + '"/><path class="pa-spark" d="' + star(74, 30, 6, 1.7, 4) + '"/><path class="pa-spark" d="' + star(118, 40, 3.5, 1, 4) + '"/>' +
       "</svg>";
-    sheet.insertAdjacentHTML("beforeend", right + left + tl);
+    /* a long vine that reaches from the window towards the cards on the right, slipping behind them */
+    var reach = '<svg class="spill spill--reach" viewBox="0 0 320 200" aria-hidden="true">' +
+      '<path class="pa-stem" d="M0 132 C 36 112, 58 72, 104 78 S 170 122, 214 96 S 268 36, 312 46 C 324 49, 322 66, 308 64"/>' +
+      '<path class="pa-hair" d="M10 146 C 60 150, 110 132, 150 118 S 220 116, 262 132"/>' +
+      L(30, 118, -40, 20, "pa-leaf") + L(70, 84, -150, 22, "pa-leaf light") + L(122, 84, 20, 20, "pa-leaf") + L(168, 112, -130, 20, "pa-leaf light") +
+      L(214, 96, -60, 20, "pa-leaf") + L(256, 54, -170, 18, "pa-leaf light") + L(290, 42, -20, 16, "pa-leaf") + L(236, 128, 30, 16, "pa-leaf light") +
+      B(104, 78, 9) + B(190, 110, 7, "soft") + B(250, 62, 8) + B(308, 64, 10) + B(150, 118, 6, "soft") + B(262, 132, 7, "soft") + "</svg>";
+    sheet.insertAdjacentHTML("beforeend", right + tl + reach);
   }
 
   function tear() {
@@ -721,6 +770,7 @@
   buildRose();
   buildGarland(document.getElementById("garland"));
   buildSpill();
+  growVines();
   (function latest() {
     var ol = document.getElementById("latest"), news = window.NEWS || [];
     if (!ol) return;
