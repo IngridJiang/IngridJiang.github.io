@@ -1133,3 +1133,11 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: no-preference) { .spill .pa-spark { transform-box: fill-box; transform-origin: center; animation: twinkle 2.8s ease-in-out infinite; } }
 .spill--tl { left: -7%; top: -8%; width: 40%; }
 .letter strong, .interests strong { font-weight: 500; color: var(--ink); }
+
+/* education: two tiny house seals, in the site's own style (not the universities' logos) */
+.edu li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .65rem; align-items: start; }
+.edu__seal { width: 26px; height: 26px; margin-top: .1rem; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--font-display); font-size: .52rem; letter-spacing: .04em; color: var(--night);
+  box-shadow: 0 0 0 1px var(--gilt), 0 0 0 3px var(--paper-hi), 0 0 0 4px color-mix(in srgb, var(--gilt) 55%, transparent); }
+.edu__seal--kit { background: radial-gradient(circle at 35% 30%, #fff, var(--sky) 85%); }
+.edu__seal--waseda { background: radial-gradient(circle at 35% 30%, #fff, var(--blossom) 85%); font-size: .7rem; }
