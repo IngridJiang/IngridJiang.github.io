@@ -1,12 +1,4 @@
-/* Layout previews (book · frames). Loaded after site.css. */
-
-/* preview switcher */
-.layout-switch { position: fixed; left: 1rem; bottom: 1rem; z-index: 60; display: flex; align-items: center; gap: .2rem; padding: .3rem; border-radius: 999px;
-  background: var(--paper-hi); box-shadow: 0 0 0 1px var(--gilt-soft), 0 10px 24px -12px var(--shade-2); font-size: .78rem; }
-.layout-switch span { padding: 0 .5rem; color: var(--ink-soft); font-style: italic; }
-.layout-switch a { padding: .25rem .7rem; border-radius: 999px; color: var(--ink); text-decoration: none; }
-.layout-switch a[aria-current] { background: var(--night); color: var(--paper-hi); }
-@media print { .layout-switch { display: none; } }
+/* The book layout (set on <html> by layouts.js). Loaded after site.css. */
 
 /* ───────── 1 · the tabbed book ───────── */
 .layout-book .book { position: relative; max-width: calc(var(--wide) - 2rem); margin: clamp(1.5rem, 3vw, 2.5rem) auto 3rem; padding-right: 2.6rem; scroll-margin-top: 4.5rem; }
@@ -46,33 +38,6 @@
   .layout-book .book__tab:hover { translate: 0 3px; }
   .layout-book .book__tab[aria-selected="true"] { translate: 0 0; }
   .layout-book .book__pages::after { display: none; }
-}
-
-/* ───────── 2 · framed plates ───────── */
-.layout-frames .plate { position: relative; max-width: calc(var(--wide) - 1rem); margin: clamp(1.6rem, 3vw, 2.6rem) auto; padding: .6rem .4rem 1.6rem;
-  background: color-mix(in srgb, var(--paper-hi) 75%, transparent);
-  border: 1px solid var(--gilt); outline: 1px solid var(--gilt-soft); outline-offset: 6px;
-  border-radius: 140px 140px 6px 6px / 46px 46px 6px 6px;
-  box-shadow: 0 30px 50px -36px var(--shade-2); }
-.layout-frames .plate:nth-of-type(even) { background: color-mix(in srgb, var(--sky-soft) 22%, var(--paper-hi)); }
-.layout-frames .plate > section { padding-top: clamp(1.4rem, 3vw, 2rem); padding-bottom: .6rem; }
-.layout-frames .plate .heading { margin-inline: auto; }
-.layout-frames .plate__corner { position: absolute; width: 26px; height: 26px; background: var(--blossom);
-  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><g fill='black'><circle cx='10' cy='4.2' r='3.6'/><circle cx='15.5' cy='8.2' r='3.6'/><circle cx='13.4' cy='14.6' r='3.6'/><circle cx='6.6' cy='14.6' r='3.6'/><circle cx='4.5' cy='8.2' r='3.6'/></g></svg>") no-repeat center / contain;
-          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><g fill='black'><circle cx='10' cy='4.2' r='3.6'/><circle cx='15.5' cy='8.2' r='3.6'/><circle cx='13.4' cy='14.6' r='3.6'/><circle cx='6.6' cy='14.6' r='3.6'/><circle cx='4.5' cy='8.2' r='3.6'/></g></svg>") no-repeat center / contain; }
-.layout-frames .plate__corner--tl { top: 24px; left: 30px; } .layout-frames .plate__corner--tr { top: 24px; right: 30px; }
-.layout-frames .plate__corner--bl { bottom: -14px; left: 22px; background: var(--gilt); width: 20px; height: 20px; }
-.layout-frames .plate__corner--br { bottom: -14px; right: 22px; background: var(--gilt); width: 20px; height: 20px; }
-.layout-frames .plate__folio { position: absolute; left: 50%; bottom: -.8rem; translate: -50% 0; margin: 0; padding: .1rem .8rem; background: var(--paper);
-  font-size: .78rem; font-style: italic; color: var(--gilt); }
-.layout-frames .plate .ribbon, .layout-frames #award { border-radius: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .layout-frames .plate { transform-origin: 50% 0; transition: transform .9s var(--ease), opacity .9s var(--ease); }
-  .layout-frames .plate:not(.is-in) { transform: perspective(1600px) rotateX(-9deg) translateY(30px); opacity: 0; }
-}
-@media (max-width: 620px) {
-  .layout-frames .plate { margin-inline: .5rem; border-radius: 60px 60px 6px 6px / 26px 26px 6px 6px; }
-  .layout-frames .plate__corner--tl, .layout-frames .plate__corner--tr { top: 14px; width: 18px; height: 18px; }
 }
 
 /* ── book, round 2: tabs that are hard to miss ── */
@@ -324,3 +289,34 @@
 @keyframes cat-tremble { 0%, 100% { translate: 0 0; } 25% { translate: -1px 0; } 75% { translate: 1px 0; } }
 @keyframes cat-kick { 0%, 100% { translate: 0 0; } 50% { translate: 0 4px; } }
 @keyframes cat-land { 0% { scale: 1.1 .85; } 100% { scale: 1; } }
+
+/* walking: the cat turns side-on and actually steps */
+.cat .cat__walker { display: none; }
+.layout-book .cat svg { position: absolute; inset: 0; }
+.cat.is-walking .cat__sitter, .cat.is-running .cat__sitter { display: none; }
+.cat.is-walking .cat__walker, .cat.is-running .cat__walker { display: block; }
+.cat__wbody { fill: var(--cat); stroke: var(--cat-line); stroke-width: 1; }
+.cat__leg { fill: var(--cat); stroke: var(--cat-line); stroke-width: 1; }
+.cat__leg.far { fill: #e9edf2; }
+.cat__wtailpath { fill: none; stroke: var(--cat); stroke-width: 7; stroke-linecap: round; }
+.cat__wtail { filter: drop-shadow(0 0 .5px var(--cat-line)) drop-shadow(0 0 .5px var(--cat-line)); transform-box: fill-box; transform-origin: 100% 100%; }
+.cat__walker .leg { transform-box: fill-box; transform-origin: 50% 0; }
+.cat__whead { transform-box: fill-box; transform-origin: 0% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .cat.is-walking .leg.a { animation: step .52s ease-in-out infinite; }
+  .cat.is-walking .leg.b { animation: step .52s ease-in-out infinite reverse; }
+  .cat.is-running .leg.a { animation: step .26s ease-in-out infinite; }
+  .cat.is-running .leg.b { animation: step .26s ease-in-out infinite reverse; }
+  .cat.is-walking .cat__wtail { animation: wtail 1.04s ease-in-out infinite; }
+  .cat.is-running .cat__wtail { animation: wtail .52s ease-in-out infinite; }
+  .cat.is-walking .cat__whead { animation: whead .52s ease-in-out infinite; }
+  .cat.is-walking .cat__walker { animation: wbob .26s ease-in-out infinite alternate; }
+  .cat.is-running .cat__walker { animation: wbob .13s ease-in-out infinite alternate; }
+}
+@keyframes step { 0% { rotate: 24deg; } 50% { rotate: -20deg; } 100% { rotate: 24deg; } }
+@keyframes wtail { 0%, 100% { rotate: 0deg; } 50% { rotate: 8deg; } }
+@keyframes whead { 0%, 100% { translate: 0 0; } 50% { translate: 0 1px; } }
+@keyframes wbob { from { translate: 0 0; } to { translate: 0 -2px; } }
+.layout-book .cat .cat__walker { display: none; }
+.layout-book .cat.is-walking .cat__walker, .layout-book .cat.is-running .cat__walker { display: block; }
+.layout-book .cat.is-walking .cat__sitter, .layout-book .cat.is-running .cat__sitter { display: none; }

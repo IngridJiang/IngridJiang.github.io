@@ -1,17 +1,9 @@
-/* Layout preview: ?layout=book (tabbed book) or ?layout=frames (framed plates). Default: the long scroll. */
+/* The book: the sections become pages of a tabbed book, with a cat on its edge. Without JavaScript the page stays one long scroll. */
 (function () {
   "use strict";
-  var mode = (new URLSearchParams(location.search).get("layout") || "scroll").toLowerCase();
   var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* a small switcher so the three can be compared (preview only) */
-  var sw = document.createElement("nav");
-  sw.className = "layout-switch"; sw.setAttribute("aria-label", "Layout preview");
-  sw.innerHTML = '<span>Layout</span>' + [["scroll", "Scroll"], ["book", "Book"], ["frames", "Frames"]].map(function (p) {
-    return '<a href="?layout=' + p[0] + '"' + (p[0] === mode ? ' aria-current="true"' : "") + ">" + p[1] + "</a>";
-  }).join("");
-  document.body.appendChild(sw);
 
   var main = document.getElementById("main");
   var ids = ["about", "news", "publications", "service"];
@@ -36,7 +28,7 @@
       "</svg>";
   }
 
-  if (mode === "book") {
+  {
     root.classList.add("layout-book");
     var award = document.getElementById("award");
     var book = document.createElement("div"); book.className = "book"; book.id = "book";
@@ -65,7 +57,7 @@
     var cat = document.createElement("button");
     cat.type = "button"; cat.className = "cat"; cat.setAttribute("aria-label", "Pet the cat");
     cat.innerHTML = '<span class="cat__say" aria-live="polite"></span>' +
-      '<svg viewBox="0 0 120 120" aria-hidden="true"><g data-part="belly"><path class="cat__fur" d="M60 50 C 40 50, 31 72, 32 94 C 33 108, 40 116, 50 116 L 72 116 C 84 116, 90 106, 88 92 C 87 72, 80 50, 60 50 Z"/><path class="cat__white" d="M60 62 C 52 64, 49 78, 53 92 C 55 99, 65 99, 67 92 C 71 78, 68 64, 60 62 Z"/></g><g data-part="paw"><ellipse class="cat__white cat__toes" cx="52" cy="114" rx="6.5" ry="3.6"/></g><g class="cat__paw" data-part="paw"><ellipse class="cat__white cat__toes" cx="67" cy="114" rx="6.5" ry="3.6"/></g><g class="cat__tail" data-part="tail"><path class="cat__tailpath" d="M86 100 C 100 100, 104 112, 92 115 C 80 117, 60 117, 44 116"/><path class="cat__tailtip" d="M50 116 C 46 116, 42 116, 40 115"/></g><g class="cat__head" data-part="head"><g class="cat__ear cat__ear--l" data-part="ear"><path class="cat__fur" d="M40 34 C 39 24, 41 15, 44 11 C 50 14, 55 20, 57 25 Z"/><path class="cat__inner" d="M43 29 C 43 23, 44 18, 46 16 C 49 18, 52 21, 53 24 Z"/></g><g class="cat__ear cat__ear--r" data-part="ear"><path class="cat__fur" d="M80 34 C 81 24, 79 15, 76 11 C 70 14, 65 20, 63 25 Z"/><path class="cat__inner" d="M77 29 C 77 23, 76 18, 74 16 C 71 18, 68 21, 67 24 Z"/></g><ellipse class="cat__fur" cx="60" cy="38" rx="23" ry="18.5"/><path class="cat__stripe" d="M55 22 C 55 25, 56 27, 57 28 M60 21 L 60 27 M65 22 C 65 25, 64 27, 63 28"/><ellipse class="cat__white" cx="60" cy="46" rx="9" ry="6"/><ellipse class="cat__blush" cx="47" cy="44" rx="3.6" ry="2"/><ellipse class="cat__blush" cx="73" cy="44" rx="3.6" ry="2"/><g class="cat__eyes"><ellipse class="cat__eye" cx="51" cy="37" rx="2.7" ry="3.3"/><ellipse class="cat__eye" cx="69" cy="37" rx="2.7" ry="3.3"/><circle class="cat__glint" cx="51.9" cy="35.9" r=".95"/><circle class="cat__glint" cx="69.9" cy="35.9" r=".95"/></g><g data-part="nose"><path class="cat__nose" d="M58.2 43.2 L 61.8 43.2 L 60 45.4 Z"/><path class="cat__line" d="M57.4 47.6 Q 58.7 49.2 60 47.6 Q 61.3 49.2 62.6 47.6"/></g><path class="cat__whisk" d="M49 45 L 37 43.5 M49 47.5 L 37 49 M71 45 L 83 43.5 M71 47.5 L 83 49"/></g><path class="cat__collar" d="M46 58 Q 60 64 74 58"/><circle class="cat__bell" cx="60" cy="62.4" r="2.8"/></svg>';
+      '<svg class="cat__sitter" viewBox="0 0 120 120" aria-hidden="true"><g data-part="belly"><path class="cat__fur" d="M60 50 C 40 50, 31 72, 32 94 C 33 108, 40 116, 50 116 L 72 116 C 84 116, 90 106, 88 92 C 87 72, 80 50, 60 50 Z"/><path class="cat__white" d="M60 62 C 52 64, 49 78, 53 92 C 55 99, 65 99, 67 92 C 71 78, 68 64, 60 62 Z"/></g><g data-part="paw"><ellipse class="cat__white cat__toes" cx="52" cy="114" rx="6.5" ry="3.6"/></g><g class="cat__paw" data-part="paw"><ellipse class="cat__white cat__toes" cx="67" cy="114" rx="6.5" ry="3.6"/></g><g class="cat__tail" data-part="tail"><path class="cat__tailpath" d="M86 100 C 100 100, 104 112, 92 115 C 80 117, 60 117, 44 116"/><path class="cat__tailtip" d="M50 116 C 46 116, 42 116, 40 115"/></g><g class="cat__head" data-part="head"><g class="cat__ear cat__ear--l" data-part="ear"><path class="cat__fur" d="M40 34 C 39 24, 41 15, 44 11 C 50 14, 55 20, 57 25 Z"/><path class="cat__inner" d="M43 29 C 43 23, 44 18, 46 16 C 49 18, 52 21, 53 24 Z"/></g><g class="cat__ear cat__ear--r" data-part="ear"><path class="cat__fur" d="M80 34 C 81 24, 79 15, 76 11 C 70 14, 65 20, 63 25 Z"/><path class="cat__inner" d="M77 29 C 77 23, 76 18, 74 16 C 71 18, 68 21, 67 24 Z"/></g><ellipse class="cat__fur" cx="60" cy="38" rx="23" ry="18.5"/><path class="cat__stripe" d="M55 22 C 55 25, 56 27, 57 28 M60 21 L 60 27 M65 22 C 65 25, 64 27, 63 28"/><ellipse class="cat__white" cx="60" cy="46" rx="9" ry="6"/><ellipse class="cat__blush" cx="47" cy="44" rx="3.6" ry="2"/><ellipse class="cat__blush" cx="73" cy="44" rx="3.6" ry="2"/><g class="cat__eyes"><ellipse class="cat__eye" cx="51" cy="37" rx="2.7" ry="3.3"/><ellipse class="cat__eye" cx="69" cy="37" rx="2.7" ry="3.3"/><circle class="cat__glint" cx="51.9" cy="35.9" r=".95"/><circle class="cat__glint" cx="69.9" cy="35.9" r=".95"/></g><g data-part="nose"><path class="cat__nose" d="M58.2 43.2 L 61.8 43.2 L 60 45.4 Z"/><path class="cat__line" d="M57.4 47.6 Q 58.7 49.2 60 47.6 Q 61.3 49.2 62.6 47.6"/></g><path class="cat__whisk" d="M49 45 L 37 43.5 M49 47.5 L 37 49 M71 45 L 83 43.5 M71 47.5 L 83 49"/></g><path class="cat__collar" d="M46 58 Q 60 64 74 58"/><circle class="cat__bell" cx="60" cy="62.4" r="2.8"/></svg><svg class="cat__walker" viewBox="0 0 120 120" aria-hidden="true"><g class="leg b"><rect class="cat__leg far" x="38.2" y="78" width="7.5" height="35" rx="3.75"/><ellipse class="cat__leg far" cx="43.0" cy="113" rx="5" ry="3"/></g><g class="leg a"><rect class="cat__leg far" x="78.2" y="78" width="7.5" height="35" rx="3.75"/><ellipse class="cat__leg far" cx="83.0" cy="113" rx="5" ry="3"/></g><g class="cat__wtail"><path class="cat__wtailpath" d="M34 76 C 20 72, 14 58, 20 46 C 24 39, 30 41, 28 48"/></g><ellipse class="cat__wbody" cx="62" cy="80" rx="31" ry="15"/><g class="leg a"><rect class="cat__leg" x="32.2" y="78" width="7.5" height="35" rx="3.75"/><ellipse class="cat__leg" cx="37.0" cy="113" rx="5" ry="3"/></g><g class="leg b"><rect class="cat__leg" x="72.2" y="78" width="7.5" height="35" rx="3.75"/><ellipse class="cat__leg" cx="77.0" cy="113" rx="5" ry="3"/></g><g class="cat__whead"><path class="cat__wbody" d="M84 54 L 86 36 L 95 47 Z"/><path class="cat__inner" d="M86.5 50 L 87.5 41 L 92.5 47 Z"/><path class="cat__wbody" d="M96 47 L 104 36 L 106 54 Z"/><path class="cat__inner" d="M98.5 47 L 103 41 L 104 50 Z"/><ellipse class="cat__wbody" cx="96" cy="60" rx="15" ry="13"/><ellipse class="cat__eye" cx="101" cy="58" rx="2.2" ry="2.8"/><circle class="cat__glint" cx="101.7" cy="57.1" r=".8"/><ellipse class="cat__blush" cx="101" cy="65" rx="3" ry="1.7"/><path class="cat__nose" d="M109.5 61.5 L 111.4 63 L 109.5 64.2 Z"/><path class="cat__whisk" d="M106 66 L 117 64 M106 68 L 117 70"/></g><path class="cat__collar" d="M84 66 Q 86 74 92 76"/></svg>';
     book.appendChild(cat);
     var lines = ["mrrp!", "meow", "purr…", "nya~", "*stretches*", "prrt?"];
     var pageLine = { about: "mew!", news: "*sniff sniff*", publications: "*yawn*", service: "prrt~" };
@@ -75,7 +67,7 @@
     /* a spot on the top edge, nearest to the wish, where the cat covers nothing of the hero */
     function freeX(want) {
       var br = book.getBoundingClientRect(), w = cat.offsetWidth, h = cat.offsetHeight, top = br.top + cat.offsetTop;
-      var rects = [].map.call(document.querySelectorAll(".collage > *, .layout-switch"), function (el) { return el.getBoundingClientRect(); })
+      var rects = [].map.call(document.querySelectorAll(".collage > *"), function (el) { return el.getBoundingClientRect(); })
         .filter(function (r) { return r.width && r.bottom > top && r.top < top + h; });
       function clear(x) { var l = br.left + x, r = l + w; return rects.every(function (q) { return q.right < l - 6 || q.left > r + 6; }); }
       var max = room(), best = null;
@@ -247,17 +239,4 @@
     requestAnimationFrame(function () { place(freeX(room() * spot[current]), false); });
   }
 
-  if (mode === "frames") {
-    root.classList.add("layout-frames");
-    secs.forEach(function (s, i) {
-      var f = document.createElement("div"); f.className = "plate"; f.style.setProperty("--k", i);
-      s.parentNode.insertBefore(f, s); f.appendChild(s);
-      ["tl", "tr", "bl", "br"].forEach(function (c) { var o = document.createElement("span"); o.className = "plate__corner plate__corner--" + c; o.setAttribute("aria-hidden", "true"); f.appendChild(o); });
-      var n = document.createElement("p"); n.className = "plate__folio"; n.textContent = "— " + (i + 1) + " —"; f.appendChild(n);
-    });
-    if ("IntersectionObserver" in window && !reduce) {
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }); }, { threshold: .08 });
-      document.querySelectorAll(".plate").forEach(function (p) { io.observe(p); });
-    } else document.querySelectorAll(".plate").forEach(function (p) { p.classList.add("is-in"); });
-  }
 })();
