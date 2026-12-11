@@ -420,13 +420,7 @@
 @keyframes cs-tail { 0%, 100% { rotate: 0deg; } 50% { rotate: 16deg; } }
 @keyframes cs-read { 0%, 40%, 100% { rotate: 0deg; } 50%, 60% { rotate: 6deg; } }
 
-/* ── the cat lounging on the footer's scalloped edge ── */
-.layout-book .cat.cat-spine.cat--foot { position: absolute; z-index: 2; top: auto; bottom: calc(100% + 11px); left: auto; right: 10%; width: 54px; height: 32px; translate: 0 8px;
-  transition: opacity .3s var(--ease), translate .4s cubic-bezier(.3, 1.6, .5, 1); }
-.layout-book .cat.cat-spine.cat--foot.is-here { translate: 0 0; }
-.layout-book .cat.cat--foot .cat__say { top: -60%; left: auto; right: 70%; }
-@media (max-width: 760px) { .layout-book .cat.cat-spine.cat--foot { right: 6%; } }
-@media print { .toy, .cat-spine, .cat--foot { display: none !important; } }
+@media print { .toy, .cat-spine { display: none !important; } }
 .cat.cat-spine .cat__fur, .cat.cat-spine .cat__white { stroke: var(--cat-line); stroke-width: 1.9; }
 .cat.cat-spine .cat__white { stroke-width: 1.2; }
 .cat.cat-spine .cat__fl { stroke-width: 1.6; }

@@ -59,8 +59,8 @@
     cat.innerHTML = '<span class="cat__say" aria-live="polite"></span>' +
       '<svg class="cat__sitter" viewBox="0 0 120 120" aria-hidden="true"><g data-part="belly"><path class="cat__fur" d="M60 50 C 40 50, 31 72, 32 94 C 33 108, 40 116, 50 116 L 72 116 C 84 116, 90 106, 88 92 C 87 72, 80 50, 60 50 Z"/><path class="cat__white" d="M60 62 C 52 64, 49 78, 53 92 C 55 99, 65 99, 67 92 C 71 78, 68 64, 60 62 Z"/></g><g data-part="paw"><ellipse class="cat__white cat__toes" cx="52" cy="114" rx="6.5" ry="3.6"/></g><g class="cat__paw" data-part="paw"><ellipse class="cat__white cat__toes" cx="67" cy="114" rx="6.5" ry="3.6"/></g><g class="cat__tail" data-part="tail"><path class="cat__tailpath" d="M86 100 C 100 100, 104 112, 92 115 C 80 117, 60 117, 44 116"/><path class="cat__tailtip" d="M50 116 C 46 116, 42 116, 40 115"/></g><g class="cat__head" data-part="head"><g class="cat__ear cat__ear--l" data-part="ear"><path class="cat__fur" d="M40 34 C 39 24, 41 15, 44 11 C 50 14, 55 20, 57 25 Z"/><path class="cat__inner" d="M43 29 C 43 23, 44 18, 46 16 C 49 18, 52 21, 53 24 Z"/></g><g class="cat__ear cat__ear--r" data-part="ear"><path class="cat__fur" d="M80 34 C 81 24, 79 15, 76 11 C 70 14, 65 20, 63 25 Z"/><path class="cat__inner" d="M77 29 C 77 23, 76 18, 74 16 C 71 18, 68 21, 67 24 Z"/></g><ellipse class="cat__fur" cx="60" cy="38" rx="23" ry="18.5"/><path class="cat__stripe" d="M55 22 C 55 25, 56 27, 57 28 M60 21 L 60 27 M65 22 C 65 25, 64 27, 63 28"/><ellipse class="cat__white" cx="60" cy="46" rx="9" ry="6"/><ellipse class="cat__blush" cx="47" cy="44" rx="3.6" ry="2"/><ellipse class="cat__blush" cx="73" cy="44" rx="3.6" ry="2"/><g class="cat__eyes"><ellipse class="cat__eye" cx="51" cy="37" rx="2.7" ry="3.3"/><ellipse class="cat__eye" cx="69" cy="37" rx="2.7" ry="3.3"/><circle class="cat__glint" cx="51.9" cy="35.9" r=".95"/><circle class="cat__glint" cx="69.9" cy="35.9" r=".95"/></g><g data-part="nose"><path class="cat__nose" d="M58.2 43.2 L 61.8 43.2 L 60 45.4 Z"/><path class="cat__line" d="M57.4 47.6 Q 58.7 49.2 60 47.6 Q 61.3 49.2 62.6 47.6"/></g><path class="cat__whisk" d="M49 45 L 37 43.5 M49 47.5 L 37 49 M71 45 L 83 43.5 M71 47.5 L 83 49"/></g><path class="cat__collar" d="M46 58 Q 60 64 74 58"/><circle class="cat__bell" cx="60" cy="62.4" r="2.8"/></svg>';
     book.appendChild(cat);
-    var lines = ["mrrp!", "meow", "purr…", "nya~", "*stretches*", "prrt?"];
-    var pageLine = { about: "mew!", news: "*sniff sniff*", publications: "*yawn*", service: "prrt~" };
+    var lines = ["mrrp!", "meow", "purr…", "nya~", "mrrrow~", "prrt?"];
+    var pageLine = { about: "mew!", news: "mew?", publications: "nyaa…", service: "prrt~" };
     var spot = { about: .62, news: .34, publications: .12, service: .5 };
     var sayT, n0 = 0, cx = null, walkT, held = null;
     /* the page may be scaled up on large screens: screen pixels / zoom = CSS pixels */
@@ -125,7 +125,7 @@
       cat.appendChild(p); setTimeout(function () { p.remove(); }, 1900);
       cat.classList.remove("is-toot"); void cat.offsetWidth; cat.classList.add("is-toot"); mood("smug", 1600);
       setTimeout(function () { cat.classList.remove("is-toot"); }, 1600);
-      if (!quiet) say(["*pfft*", "*prrrp*", "…mew?"][Math.floor(Math.random() * 3)]);
+      if (!quiet) say(["…mew?", "prrp!", "…mew?"][Math.floor(Math.random() * 3)]);
     }
     /* faces: drawn over the head, one shown at a time through data-mood */
     var EYE = "#2b3442";
@@ -154,8 +154,8 @@
     function wake(cross) {
       if (!napping) return;
       napping = false; clearTimeout(napT); cat.classList.remove("is-napping");
-      if (cross) { mood("angry", 1700); poke("is-pounce", pick(["hmph!", "MRAOW.", "*grumpy*", "five more minutes…"])); }
-      else { mood("yawn", 1300); say("*stretches*"); }
+      if (cross) { mood("angry", 1700); poke("is-pounce", pick(["hmph!", "MRAOW.", "grr.", "five more minutes…"])); }
+      else { mood("yawn", 1300); say("mrrrow~"); }
     }
     /* cats push things off ledges: a ball of yarn appears, gets a look, then goes over the edge */
     function knock() { if (toy && !toy.hidden && !toyBusy) fetchToy(); else knockTemp(); }
@@ -165,12 +165,12 @@
       setTimeout(function () { say("…"); }, 500);
       setTimeout(function () {
         poke("is-pounce"); y.classList.add("is-falling");
-        say(pick(["oops.", "*innocent*", "…wasn't me", "*pushes it off*"]));
+        say(pick(["oops.", "…wasn't me", "mrrp?"]));
       }, 1500);
       setTimeout(function () { y.remove(); mood(null); }, 3300);
     }
     function scratch() {
-      mood("angry", 1900); poke("is-trap", pick(["*scritch scritch*", "*sharpens claws*"]));
+      mood("angry", 1900); poke("is-trap", pick(["mine!", "hehe."]));
       var s = document.createElement("span"); s.className = "cat__scratch"; s.setAttribute("aria-hidden", "true"); s.innerHTML = "<i></i><i></i><i></i>";
       cat.appendChild(s); setTimeout(function () { s.remove(); }, 3200);
     }
@@ -182,22 +182,22 @@
       var tx = (hr.left + hr.width * .55 - br.left) / k - cat.offsetWidth / 2;
       mood("smug");
       onArrive = function () {
-        poke("is-pounce", pick(["*bonk*", "*bap*", "tilted. better."]));
+        poke("is-pounce", pick(["boop!", "hehe.", "tilted. better."]));
         hd.classList.remove("is-bonked"); void hd.offsetWidth; hd.classList.add("is-bonked");
         setTimeout(function () { hd.classList.remove("is-bonked"); mood(null); }, 1400);
       };
       if (!place(freeX(tx), true)) arrive();
     }
     var MIS = {
-      nap: function () { napping = true; mood("sleepy"); cat.classList.add("is-napping"); say("*curls up*"); napT = setTimeout(function () { wake(false); }, 10000); },
-      yawn: function () { mood("yawn", 1500); say("*yaaawn*"); },
+      nap: function () { napping = true; mood("sleepy"); cat.classList.add("is-napping"); say("nap time…"); napT = setTimeout(function () { wake(false); }, 10000); },
+      yawn: function () { mood("yawn", 1500); say("nyaaa…"); },
       blep: function () { mood("blep", 3500); },
-      stare: function () { mood("smug", 2600); say(pick(["…", "*judges you*"])); },
+      stare: function () { mood("smug", 2600); say(pick(["…", "hmm."])); },
       knock: knock, knock2: knock,
       scratch: scratch,
       bonk: bonk,
       toot: function () { toot(false); },
-      groom: function () { mood("happy", 1600); poke("is-paw", "*licks paw*"); },
+      groom: function () { mood("happy", 1600); poke("is-paw", "mrrp."); },
       shove: function () { shove(); },
       tabsit: function () { tabsit(); }
     };
@@ -236,7 +236,7 @@
       crouching = true; cat.classList.toggle("is-left", dx < 0); cat.classList.add("is-crouch"); say("!");
       setTimeout(function () {
         cat.classList.remove("is-crouch"); crouching = false;
-        onArrive = function () { poke("is-pounce", pick(["*misses*", "got it!", "mrrp!", "where'd it go?"])); mood("happy", 1400); };
+        onArrive = function () { poke("is-pounce", pick(["aw…", "got it!", "mrrp!", "where'd it go?"])); mood("happy", 1400); };
         if (!place(freeX((cx || 0) + dx), true)) arrive();
       }, 650);
     }
@@ -248,7 +248,7 @@
       lastWhoa = Date.now();
       if (napping) { wake(true); return; }
       mood("shock", 1100); cat.classList.remove("is-whoa"); void cat.offsetWidth; cat.classList.add("is-whoa");
-      say(pick(["whoa!", "*clings on*", "slow down!"]));
+      say(pick(["whoa!", "eek!", "slow down!"]));
       setTimeout(function () { cat.classList.remove("is-whoa"); }, 900);
     }, { passive: true });
     /* selected text is something shiny */
@@ -256,7 +256,7 @@
     document.addEventListener("selectionchange", function () {
       var t = String(window.getSelection()); if (t.length < 3 || held || napping || !onScreen() || Date.now() - lastSel < 15000) return;
       lastSel = Date.now(); mood("shock", 700);
-      setTimeout(function () { mood("happy", 1300); say(pick(["ooh, shiny ✿", "*paws at it*"])); }, 700);
+      setTimeout(function () { mood("happy", 1300); say(pick(["ooh, shiny ✿", "ooh!"])); }, 700);
     });
     /* ── a toy on the ledge: drag it next to the cat (or press it) and the cat pushes it off ── */
     var toy = document.createElement("button");
@@ -286,7 +286,7 @@
         cat.classList.toggle("is-left", !right); mood("smug"); say("…");
         setTimeout(function () {
           poke("is-pounce"); toy.style.setProperty("--fx", (right ? 18 : -18) + "px"); toy.classList.add("is-falling");
-          say(pick(["oops.", "*innocent*", "…wasn't me", "*pushes it off*", "gravity works."]));
+          say(pick(["oops.", "…wasn't me", "gravity works.", "mrrp?"]));
           setTimeout(function () { toy.hidden = true; mood(null); setTimeout(spawnToy, 6000); }, 1500);
         }, reduce ? 300 : 900);
       };
@@ -334,7 +334,7 @@
       mood("smug");
       onArrive = function () {
         cat.classList.toggle("is-left", !fromLeft);
-        poke("is-paw", pick(["*push*", "*nudge nudge*", "crooked. better.", "*boops the card*"]));
+        poke("is-paw", pick(["crooked. better.", "hmm.", "oops."]));
         var el = best.el, sgn = fromLeft ? 1 : -1;
         el.style.animation = "none";
         el.style.transition = "rotate .45s cubic-bezier(.3,1.5,.5,1), translate .45s cubic-bezier(.3,1.5,.5,1)";
@@ -362,10 +362,10 @@
       if (r.top < 70 || r.top > innerHeight - 20) return knock();
       var w = cat.offsetWidth, h = cat.offsetHeight;
       var x = ((r.left + r.right) / 2 - br.left) / k - w / 2, y = (r.top - br.top) / k + 9 - cat.offsetTop - h;
-      sitting = t; mood("happy"); say(pick(["*hop*", "mrrp!"]));
+      sitting = t; mood("happy"); say(pick(["up!", "mrrp!"]));
       jumpTo(x, y, reduce ? 0 : 650, function () {
         if (sitting !== t) return;
-        t.classList.add("is-sat"); mood("smug", 2000); poke("is-pounce", pick(["*sits*", "my tab.", "comfy.", "this one's mine"]));
+        t.classList.add("is-sat"); mood("smug", 2000); poke("is-pounce", pick(["comfy.", "my tab.", "comfy.", "this one's mine"]));
       });
       sitT = setTimeout(function () { hopOff(); }, 7000);
     }
@@ -377,7 +377,7 @@
       jumpTo(x, 0, reduce ? 0 : 650, function () { mood(null); });
     }
 
-    /* ── where the cat is as you scroll: on the ledge, lying on the book's spine, or on the footer ── */
+    /* ── where the cat is as you scroll: on the ledge, or lying on the book's spine ── */
     function sayOn(el, t) {
       var b = el.querySelector(".cat__say"); b.textContent = t; el.classList.add("is-talking");
       clearTimeout(el._sayT); el._sayT = setTimeout(function () { el.classList.remove("is-talking"); }, 1700);
@@ -402,45 +402,30 @@
     document.body.appendChild(spineCat);
     spineCat.addEventListener("click", function () {
       wiggle(spineCat);
-      sayOn(spineCat, spineCat.dataset.page === "publications" ? pick(["shh, reading", "*turns page*", "good paper.", "*cites you*"]) : pick(["mrrp?", "*tail flick*", "prrt", "still here ♥"]));
+      sayOn(spineCat, spineCat.dataset.page === "publications" ? pick(["shh, reading", "one more page…", "good paper.", "nice paper ♥"]) : pick(["mrrp?", "mrrp.", "prrt", "still here ♥"]));
     });
-    var foot = document.querySelector(".colophon"), footCat = null;
-    if (foot) {
-      footCat = document.createElement("button");
-      footCat.type = "button"; footCat.className = "cat cat-spine cat--foot";
-      footCat.setAttribute("aria-label", "The cat, lounging on the footer");
-      footCat.innerHTML = spineCat.innerHTML;
-      foot.appendChild(footCat);
-      footCat.addEventListener("click", function () {
-        wiggle(footCat);
-        sayOn(footCat, pick(["the end ✿", "thanks for reading!", "prrt~", "back to top? ↑"]));
-      });
-    }
     var pose = "", poseRAF = 0;
     function spineSpot() {
       var k = zoom(), br = book.getBoundingClientRect(), sec = book.querySelector(".book__page:not([hidden]) > section");
       if (!sec) return null;
       var bl = br.left / k, left = Math.max(2, bl - 26), contentL = sec.getBoundingClientRect().left / k + parseFloat(getComputedStyle(sec).paddingLeft);
-      return left + spineCat.offsetWidth + 2 <= contentL ? left : null;
+      return left + spineCat.offsetWidth <= contentL + 8 ? left : null;
     }
     function updatePose() {
       poseRAF = 0;
       var cr = cat.getBoundingClientRect(), br = book.getBoundingClientRect();
       var ledge = cr.bottom > 0 && cr.top < innerHeight, p = "", sl = null;
       if (!ledge && !held && !sitting) {
-        if (foot && foot.getBoundingClientRect().top < innerHeight - 30) p = "foot";
-        else if (br.top < 0 && br.bottom > innerHeight * .55 && innerWidth > 760 && (sl = spineSpot()) !== null) p = "spine";
+        if (br.top < 0 && br.bottom > innerHeight * .4 && innerWidth > 760 && (sl = spineSpot()) !== null) p = "spine";
       }
       if (p === "spine") { spineCat.style.left = sl + "px"; spineCat.dataset.page = current; }
       if (p === pose) return;
       pose = p;
       spineCat.classList.toggle("is-here", p === "spine");
-      if (footCat) footCat.classList.toggle("is-here", p === "foot");
-      if (p === "spine") setTimeout(function () { if (pose === "spine") sayOn(spineCat, current === "publications" ? "*reading*" : "*watches you scroll*"); }, 700);
-      if (p === "foot" && footCat) setTimeout(function () { if (pose === "foot") sayOn(footCat, pick(["*hops down*", "mrrp~", "made it!"])); }, 500);
+      if (p === "spine") setTimeout(function () { if (pose === "spine") sayOn(spineCat, current === "publications" ? "reading…" : "hi ♥"); }, 700);
       if (ledge) hello();
     }
-    function askPose() { if (!poseRAF) poseRAF = requestAnimationFrame(updatePose); }
+    function askPose() { if (!poseRAF) poseRAF = setTimeout(updatePose, 60); }
     addEventListener("scroll", askPose, { passive: true });
     addEventListener("resize", askPose);
     book.addEventListener("pageturn", function () { setTimeout(askPose, 700); });
@@ -469,14 +454,14 @@
     /* drag it along the top edge; a plain click is a pat */
     var lastPart = null;
     var REACT = {
-      head: ["is-pat", ["purr…", "prrrr ♥", "nya~", "*leans in*"], 3, false, "happy"],
-      ear: ["is-ear", ["mrr!", "*flick*", "*twitch*"], 0, false, "angry"],
-      nose: ["is-boop", ["mew?", "*achoo*", "*sniff sniff*"], 1, false, "blep"],
-      belly: ["is-trap", ["hssss~", "*grabs*", "*bunny kicks*"], 0, false, "angry"],
-      paw: ["is-paw", ["*pat*", "mrrp", "*kneads*"], 2, false, "love"],
-      tail: ["is-tail", ["*pfft*", "*prrrp*", "…mew?"], 0, true],
-      crown: ["is-glow", ["*sneezes at flower*", "nya ✿", "*preens*"], 4],
-      halo: ["is-glow", ["*stares at nothing*", "prrt ✦"], 3]
+      head: ["is-pat", ["purr…", "prrrr ♥", "nya~", "more pets!"], 3, false, "happy"],
+      ear: ["is-ear", ["mrr!", "hey!", "mrr?"], 0, false, "angry"],
+      nose: ["is-boop", ["mew?", "achoo!", "mew?"], 1, false, "blep"],
+      belly: ["is-trap", ["hssss~", "gotcha!", "nope!"], 0, false, "angry"],
+      paw: ["is-paw", ["hi!", "mrrp", "prrr…"], 2, false, "love"],
+      tail: ["is-tail", ["…mew?", "prrp!", "…mew?"], 0, true],
+      crown: ["is-glow", ["achoo!", "nya ✿", "pretty?"], 4],
+      halo: ["is-glow", ["…?", "prrt ✦"], 3]
     };
     var cy = 0, runT;
     function setY(y) { cy = y; cat.style.setProperty("--cy", y + "px"); }
@@ -509,7 +494,7 @@
       cat.classList.remove("is-held");
       cat.dataset.dragged = was ? "1" : "";
       if (!was) return;
-      if (!off) { mood("smug", 1400); poke("is-pounce", "*shakes fur*"); return; }
+      if (!off) { mood("smug", 1400); poke("is-pounce", "phew."); return; }
       /* let go: land, then scramble back up to the ledge */
       cat.classList.add("is-landed"); mood("dizzy");
       setTimeout(function () {
@@ -523,7 +508,7 @@
         runT = setTimeout(function () {
           cat.classList.remove("is-running", "is-scared");
           mood(pick(["angry", "smug", "dizzy"]), 1500);
-          poke("is-pounce", ["*shakes fur*", "hmph.", "*licks paw*"][Math.floor(Math.random() * 3)]);
+          poke("is-pounce", ["phew.", "hmph.", "mrrp."][Math.floor(Math.random() * 3)]);
         }, ms + 30);
       }, reduce ? 0 : 260);
     }
