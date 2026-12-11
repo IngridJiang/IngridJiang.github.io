@@ -141,7 +141,7 @@
 
   /* ───────── Plate I: a gilt pointer walks the research lines ───────── */
   function linePointer() {
-    var ol = document.querySelector(".leaf__lines ol"), ptr = ol && ol.querySelector(".lines__pointer");
+    var ol = document.querySelector(".lines-card__list"), ptr = ol && ol.querySelector(".lines__pointer");
     if (!ptr) return;
     var links = [].slice.call(ol.querySelectorAll("a")), i = 0, held = false;
     function point(k) {
@@ -161,51 +161,42 @@
     if (!reduceMotion) setInterval(function () { if (!held && !document.hidden) point((i + 1) % links.length); }, 2600);
   }
 
-  /* ───────── Plate I: the spread is drawn as you scroll ───────── */
-  function spread() {
-    var sec = document.querySelector(".screen"), fold = document.getElementById("fold");
-    if (!sec || !fold) return;
-    var wide = window.matchMedia("(min-width: 821px)");
-    var pins = [].slice.call(sec.querySelectorAll(".pin"));
-    var sides = [].slice.call(sec.querySelectorAll(".leaf--l, .leaf--r"));
-    var ticking = false;
-    function clamp(x) { return Math.max(0, Math.min(1, x)); }
-    function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-    function on() { return wide.matches && !reduceMotion; }
-    function update() {
-      ticking = false;
-      document.documentElement.classList.toggle("js-pin", on());
-      if (!on()) {
-        sec.style.setProperty("--s", 0); sec.style.setProperty("--f", 0); sec.style.setProperty("--cue", 0);
-        sides.forEach(function (l) { l.classList.add("is-open"); });
-        pins.forEach(function (el) { el.style.setProperty("--o", 1); });
-        return;
-      }
-      var span = sec.offsetHeight - window.innerHeight;
-      var p = span > 0 ? clamp(-sec.getBoundingClientRect().top / span) : 1;
-      sec.style.setProperty("--s", f(1 - ease(clamp(p / .34))));
-      var flip = 180 * (1 - ease(clamp((p - .16) / .38)));
-      sec.style.setProperty("--f", f(flip));
-      sides.forEach(function (l) { l.classList.toggle("is-open", flip < 40); });
-      sec.style.setProperty("--cue", f(clamp(1 - p * 6)));
-      pins.forEach(function (el) {
-        var d = parseFloat(el.style.getPropertyValue("--d")) || 0;
-        el.style.setProperty("--o", f(1 - Math.pow(1 - clamp((p - .58 - d) / .14), 3)));
-      });
-    }
-    function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-    window.addEventListener("scroll", req, { passive: true });
-    window.addEventListener("resize", req);
-    update();
-    if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
-      sec.addEventListener("pointermove", function (e) {
-        if (!on()) return;
-        var x = e.clientX / window.innerWidth - .5, y = e.clientY / window.innerHeight - .5;
-        fold.style.setProperty("--ty", f(x * 6) + "deg");
-        fold.style.setProperty("--tx", f(-y * 4) + "deg");
-      });
-      sec.addEventListener("pointerleave", function () { fold.style.setProperty("--ty", "0deg"); fold.style.setProperty("--tx", "0deg"); });
-    }
+  /* ───────── Plate I: a modern Mucha poster — flat blooms, leaves and two whiplash stems ───────── */
+  function geoBloom(x, y, r, tone, i) {
+    return '<g class="gb" style="--i:' + i + '"><circle class="gb-disc ' + tone + '" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '"/>' +
+      '<path class="gb-half" d="M' + f(x - r * .62) + " " + f(y) + " A" + f(r * .62) + " " + f(r * .62) + " 0 0 1 " + f(x + r * .62) + " " + f(y) + 'Z"/>' +
+      '<circle class="gb-dot" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r * .2) + '"/></g>';
+  }
+  function geoStar(x, y, r, i) { // a five-petal blossom of overlapping discs
+    var o = '<g class="gb" style="--i:' + i + '">';
+    for (var k = 0; k < 5; k++) { var p = pt(x, y, r * .58, k * 72 - 90); o += '<circle class="gb-petal" cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="' + f(r * .5) + '"/>'; }
+    return o + '<circle class="gb-dot" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r * .26) + '"/></g>';
+  }
+  function geoLeaf(x, y, deg, rx, i, tone) {
+    return '<g class="gl" style="--i:' + i + '" transform="translate(' + f(x) + " " + f(y) + ") rotate(" + deg + ')"><ellipse class="gb-leaf' + (tone ? " " + tone : "") + '" cx="' + f(rx) + '" cy="0" rx="' + f(rx) + '" ry="' + f(rx * .38) + '"/></g>';
+  }
+  function buildPosterArt(svg) {
+    if (!svg) return;
+    var W = 720, o = [], side = [];
+    o.push('<path class="pa-arch-fill" d="M70 760 V 330 A 290 270 0 0 1 650 330 V 760 Z"/>');
+    o.push('<path class="pa-frame" d="M70 760 V 330 A 290 270 0 0 1 650 330 V 760"/>');
+    o.push('<circle class="pa-sun" cx="360" cy="330" r="250"/><circle class="pa-sun" cx="360" cy="330" r="272"/>');
+    side.push('<path class="pa-whip" d="M118 760 C 96 650, 190 600, 150 500 S 60 360, 120 280 C 140 252, 176 262, 168 290 C 162 310, 140 306, 142 292"/>');
+    side.push('<path class="pa-whip thin" d="M176 760 C 168 690, 226 650, 206 590"/>');
+    side.push('<path class="pa-whip thin" d="M40 760 C 50 690, 20 640, 44 560 S 92 470, 70 410 C 62 390, 44 396, 48 410"/>');
+    side.push('<path class="pa-whip hair" d="M250 760 C 220 680, 280 640, 244 570 S 196 470, 236 420"/>');
+    [[132, 560, -38, 24], [100, 430, 210, 22], [196, 640, -60, 19], [150, 470, -20, 20], [86, 520, 200, 18], [122, 360, -50, 17],
+     [60, 470, -150, 16], [176, 520, 30, 15], [44, 600, -30, 18], [224, 700, -80, 16]].forEach(function (l, k) {
+      side.push(geoLeaf(l[0], l[1], l[2], l[3], k, k % 3 === 2 ? "light" : ""));
+    });
+    side.push(geoBloom(142, 292, 20, "rose", 0) + geoBloom(206, 590, 15, "rose", 2) + geoBloom(96, 668, 24, "pale", 4) +
+      geoBloom(150, 712, 12, "rose", 6) + geoStar(48, 410, 13, 1) + geoStar(236, 420, 10, 3) + geoStar(70, 560, 9, 5) +
+      geoStar(186, 450, 8, 7) + geoBloom(30, 720, 14, "rose", 8));
+    var sd = side.join("");
+    o.push('<g class="bloom">' + sd + '</g><g class="bloom" transform="matrix(-1 0 0 1 ' + W + ' 0)">' + sd + "</g>");
+    o.push('<rect class="pa-band" x="0" y="736" width="720" height="24"/>');
+    for (var x = 12, j = 0; x < W; x += 20, j++) o.push('<circle class="pa-tile' + (j % 3 === 1 ? " sky" : j % 3 === 2 ? " rose" : "") + '" cx="' + x + '" cy="748" r="3.4"/>');
+    svg.innerHTML = o.join("");
   }
 
   /* ───────── Plate I: the jewelled medallion ───────── */
@@ -631,6 +622,7 @@
 
   /* ───────── go ───────── */
   buildHalo(document.getElementById("halo"));
+  buildPosterArt(document.getElementById("poster-art"));
   buildLeafArt();
   buildCardBacks();
   buildMedallion(document.getElementById("medallion-ring"), null);
@@ -640,7 +632,6 @@
   buildStamp(document.getElementById("stamp"));
   buildStickers();
   tear();
-  spread();
   linePointer();
   buildRose();
   openLine(lines[0] && lines[0].id);
