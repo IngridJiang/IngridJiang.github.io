@@ -15,7 +15,26 @@
 
   var main = document.getElementById("main");
   var ids = ["about", "news", "publications", "service"];
+  var names = ["About", "News", "Publications", "Service"];
   var secs = ids.map(function (id) { return document.getElementById(id); });
+
+  function bloom(x, y, r, soft) {
+    var o = "";
+    for (var k = 0; k < 5; k++) { var a = k * 72 * Math.PI / 180; o += '<circle class="f-petal' + (soft ? " soft" : "") + '" cx="' + (x + Math.sin(a) * r * .62).toFixed(1) + '" cy="' + (y - Math.cos(a) * r * .62).toFixed(1) + '" r="' + (r * .5).toFixed(1) + '"/>'; }
+    return o + '<circle class="f-heart" cx="' + x + '" cy="' + y + '" r="' + (r * .3).toFixed(1) + '"/>';
+  }
+  function lf(x, y, deg, len) { return '<path class="f-leaf" transform="translate(' + x + " " + y + ") rotate(" + deg + ')" d="M0 0 C ' + len * .3 + " -" + len * .28 + ", " + len * .75 + " -" + len * .22 + ", " + len + " 0 C " + len * .75 + " " + len * .22 + ", " + len * .3 + " " + len * .28 + ', 0 0Z"/>'; }
+  /* a Mucha corner: whiplash vine from the corner, blossoms and pearls */
+  function flourish(pos) {
+    return '<svg class="flourish flourish--' + pos + '" viewBox="0 0 160 160" aria-hidden="true">' +
+      '<path class="f-stem" d="M156 4 C 120 6, 98 30, 110 54 S 150 74, 128 100 C 112 120, 80 108, 86 88 C 90 76, 104 80, 102 90"/>' +
+      '<path class="f-stem" d="M156 4 C 112 2, 74 16, 44 10 C 26 6, 16 16, 24 24 C 30 30, 38 24, 34 18"/>' +
+      '<path class="f-hair" d="M150 14 C 130 30, 132 60, 146 80"/><path class="f-hair" d="M140 8 C 110 16, 90 22, 70 22"/>' +
+      lf(110, 54, 160, 18) + lf(128, 100, 30, 16) + lf(74, 14, 200, 16) + lf(124, 24, 120, 14) +
+      bloom(102, 90, 11) + bloom(34, 18, 8, true) + bloom(146, 82, 7, true) + bloom(156, 4, 9) +
+      '<circle class="f-pearl" cx="62" cy="20" r="2.4"/><circle class="f-pearl" cx="118" cy="72" r="2.2"/><circle class="f-pearl" cx="92" cy="40" r="1.8"/>' +
+      "</svg>";
+  }
 
   if (mode === "book") {
     root.classList.add("layout-book");
@@ -23,15 +42,20 @@
     var book = document.createElement("div"); book.className = "book"; book.id = "book";
     var tabs = document.createElement("div"); tabs.className = "book__tabs"; tabs.setAttribute("role", "tablist");
     var pages = document.createElement("div"); pages.className = "book__pages";
-    var names = ["About", "News", "Publications", "Service"];
     secs.forEach(function (s, i) {
       var p = document.createElement("div"); p.className = "book__page"; p.setAttribute("role", "tabpanel"); p.dataset.page = ids[i];
       p.appendChild(s);
-      if (ids[i] === "news" && award) p.appendChild(award);
-      var f = document.createElement("p"); f.className = "book__folio"; f.textContent = "— " + (i + 1) + " —"; p.appendChild(f);
+      if (ids[i] === "service" && award) s.insertBefore(award, s.querySelector(".service__grid"));
+      var f = document.createElement("nav"); f.className = "book__turn"; f.setAttribute("aria-label", "Turn the page");
+      f.innerHTML = (i > 0 ? '<a class="book__prev" href="#' + ids[i - 1] + '"><span aria-hidden="true">←</span> ' + names[i - 1] + "</a>" : "<span></span>") +
+        '<span class="book__folio">— ' + (i + 1) + " —</span>" +
+        (i < ids.length - 1 ? '<a class="book__next" href="#' + ids[i + 1] + '">' + names[i + 1] + ' <span aria-hidden="true">→</span></a>' : "<span></span>");
+      p.appendChild(f);
+      p.insertAdjacentHTML("afterbegin", flourish("tr") + flourish("bl"));
       pages.appendChild(p);
       var t = document.createElement("button"); t.type = "button"; t.className = "book__tab"; t.setAttribute("role", "tab");
-      t.dataset.page = ids[i]; t.style.setProperty("--k", i); t.textContent = names[i];
+      t.dataset.page = ids[i]; t.style.setProperty("--k", i);
+      t.innerHTML = '<span class="book__tab-flower" aria-hidden="true"></span>' + names[i];
       tabs.appendChild(t);
     });
     book.appendChild(tabs); book.appendChild(pages);
@@ -49,6 +73,7 @@
         if (on && !reduce) { void p.offsetWidth; p.classList.add("turn-" + dir); }
       });
       tabs.querySelectorAll(".book__tab").forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.page === id)); });
+      document.querySelectorAll(".masthead nav a").forEach(function (a) { a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + id); });
       if (scroll) book.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
       var arc = document.getElementById("arc"); if (id === "about" && arc) arc.classList.add("is-grown");
     }
