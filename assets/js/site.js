@@ -91,16 +91,13 @@
     svg.innerHTML = o.join("");
   }
 
-  /* ───────── Plate I: vines, blossoms and whiplash lines, mirrored ───────── */
-  function buildPosterArt(svg) {
-    if (!svg) return;
+  /* ───────── Plate I: vines, blossoms and whiplash lines for each card ───────── */
+  function vineSide() {
     var side = [];
     side.push('<path class="pa-stem" d="M60 800 C 52 700, 140 650, 112 548 S 52 392, 128 312 S 236 196, 196 122 C 178 88, 128 96, 138 130 C 144 150, 170 146, 168 132"/>');
     side.push('<path class="pa-stem sky" d="M116 800 C 126 716, 206 690, 196 600 S 156 470, 226 420 C 266 392, 298 420, 283 446 C 272 464, 250 454, 256 440"/>');
     side.push('<path class="pa-stem" d="M24 800 C 36 702, 14 642, 52 560 S 104 452, 66 380 C 50 350, 20 360, 28 384"/>');
     side.push('<path class="pa-hair" d="M330 800 C 292 700, 372 640, 322 560 S 244 430, 306 356 C 330 330, 360 348, 350 372"/>');
-    side.push('<path class="pa-hair" d="M372 800 C 344 722, 414 664, 376 592 C 360 562, 390 540, 404 556"/>');
-    side.push('<path class="pa-hair" d="M286 800 C 250 742, 300 690, 262 640"/>');
     [
       [100, 600, -130, 34, "pa-leaf"], [124, 520, -40, 30, "pa-leaf"], [84, 450, -150, 30, "pa-leaf light"],
       [150, 330, -30, 28, "pa-leaf"], [200, 206, -62, 26, "pa-leaf light"], [190, 640, -30, 30, "pa-leaf light"],
@@ -108,14 +105,107 @@
     ].forEach(function (l) { side.push(leaf(l[0], l[1], l[2], l[3], l[4])); });
     side.push('<g class="bloom">' +
       blossom(168, 132, 11, "pa-petal", "pa-heart") + blossom(256, 440, 9, "pa-petal", "pa-heart") +
-      blossom(28, 384, 8, "pa-petal", "pa-heart") + blossom(112, 548, 6, "pa-petal", "pa-heart") +
-      blossom(350, 372, 6, "pa-petal", "pa-heart") + "</g>");
-    var s = side.join("");
-    svg.innerHTML =
-      '<path class="pa-ground" d="M0 800 V 748 Q 600 690 1200 748 V 800 Z"/>' +
-      '<path class="pa-arch" d="M140 800 A 460 460 0 0 1 1060 800"/>' +
-      '<path class="pa-arch" d="M180 800 A 420 420 0 0 1 1020 800"/>' +
-      "<g>" + s + '</g><g transform="matrix(-1 0 0 1 1200 0)">' + s + "</g>";
+      blossom(28, 384, 8, "pa-petal", "pa-heart") + blossom(112, 548, 6, "pa-petal", "pa-heart") + "</g>");
+    return side.join("");
+  }
+  function buildLeafArt() {
+    var s = vineSide();
+    [].forEach.call(document.querySelectorAll("[data-leaf-art]"), function (svg) {
+      svg.innerHTML =
+        '<path class="pa-ground" d="M0 1000 V 930 Q 200 880 400 930 V 1000 Z"/>' +
+        '<g transform="translate(-8 560) scale(.55)">' + s + "</g>" +
+        '<g transform="translate(408 560) scale(-.55 .55)">' + s + "</g>";
+    });
+  }
+
+  /* ───────── Plate I: the back of a card, a gilt rose on night blue ───────── */
+  function buildCardBacks() {
+    var o = [], c = [150, 260];
+    o.push('<rect class="cb-line" x="14" y="14" width="272" height="492" rx="6"/>');
+    o.push('<rect class="cb-soft" x="22" y="22" width="256" height="476" rx="4"/>');
+    for (var y = 40; y < 500; y += 26) for (var x = 40; x < 280; x += 26) {
+      if (Math.hypot(x - c[0], y - c[1]) > 118) o.push('<path class="cb-star" d="' + star(x + ((y / 26) % 2 ? 13 : 0), y, 2.6, 1, 4) + '"/>');
+    }
+    o.push('<circle class="cb-line" cx="150" cy="260" r="112"/><circle class="cb-soft" cx="150" cy="260" r="104"/>');
+    for (var k = 0; k < 12; k++) {
+      var ang = k * 30 - 90, t = pt(150, 260, 96, ang), l = pt(150, 260, 30, ang - 13), r = pt(150, 260, 30, ang + 13);
+      var c1 = pt(150, 260, 84, ang - 12), c2 = pt(150, 260, 84, ang + 12);
+      o.push('<path class="cb-glass" d="M' + P(l) + " Q" + P(c1) + " " + P(t) + " Q" + P(c2) + " " + P(r) + ' Z"/>');
+    }
+    o.push('<circle class="cb-sky" cx="150" cy="260" r="26"/><circle class="cb-line" cx="150" cy="260" r="26"/>');
+    o.push('<path class="cb-star" d="' + star(150, 260, 14, 5, 8) + '"/>');
+    o.push('<path class="cb-line" d="M150 40 V 134 M150 386 V 480"/><path class="cb-star" d="' + star(150, 40, 6, 2, 4) + '"/><path class="cb-star" d="' + star(150, 480, 6, 2, 4) + '"/>');
+    var html = o.join("");
+    [].forEach.call(document.querySelectorAll("[data-card-back]"), function (svg) { svg.innerHTML = html; });
+  }
+
+  /* ───────── Plate I: a gilt pointer walks the research lines ───────── */
+  function linePointer() {
+    var ol = document.querySelector(".leaf__lines ol"), ptr = ol && ol.querySelector(".lines__pointer");
+    if (!ptr) return;
+    var links = [].slice.call(ol.querySelectorAll("a")), i = 0, held = false;
+    function point(k) {
+      i = k;
+      var a = links[k];
+      ptr.style.setProperty("--py", f(a.offsetTop + a.offsetHeight / 2 - ptr.offsetHeight / 2) + "px");
+      links.forEach(function (l, j) { l.classList.toggle("is-pointed", j === k); });
+    }
+    links.forEach(function (a, k) {
+      a.addEventListener("pointerenter", function () { held = true; point(k); });
+      a.addEventListener("focus", function () { held = true; point(k); });
+      a.addEventListener("pointerleave", function () { held = false; });
+      a.addEventListener("blur", function () { held = false; });
+    });
+    point(0);
+    window.addEventListener("resize", function () { point(i); });
+    if (!reduceMotion) setInterval(function () { if (!held && !document.hidden) point((i + 1) % links.length); }, 2600);
+  }
+
+  /* ───────── Plate I: the spread is drawn as you scroll ───────── */
+  function spread() {
+    var sec = document.querySelector(".screen"), fold = document.getElementById("fold");
+    if (!sec || !fold) return;
+    var wide = window.matchMedia("(min-width: 821px)");
+    var pins = [].slice.call(sec.querySelectorAll(".pin"));
+    var sides = [].slice.call(sec.querySelectorAll(".leaf--l, .leaf--r"));
+    var ticking = false;
+    function clamp(x) { return Math.max(0, Math.min(1, x)); }
+    function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    function on() { return wide.matches && !reduceMotion; }
+    function update() {
+      ticking = false;
+      document.documentElement.classList.toggle("js-pin", on());
+      if (!on()) {
+        sec.style.setProperty("--s", 0); sec.style.setProperty("--f", 0); sec.style.setProperty("--cue", 0);
+        sides.forEach(function (l) { l.classList.add("is-open"); });
+        pins.forEach(function (el) { el.style.setProperty("--o", 1); });
+        return;
+      }
+      var span = sec.offsetHeight - window.innerHeight;
+      var p = span > 0 ? clamp(-sec.getBoundingClientRect().top / span) : 1;
+      sec.style.setProperty("--s", f(1 - ease(clamp(p / .34))));
+      var flip = 180 * (1 - ease(clamp((p - .16) / .38)));
+      sec.style.setProperty("--f", f(flip));
+      sides.forEach(function (l) { l.classList.toggle("is-open", flip < 40); });
+      sec.style.setProperty("--cue", f(clamp(1 - p * 6)));
+      pins.forEach(function (el) {
+        var d = parseFloat(el.style.getPropertyValue("--d")) || 0;
+        el.style.setProperty("--o", f(1 - Math.pow(1 - clamp((p - .58 - d) / .14), 3)));
+      });
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", req);
+    update();
+    if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+      sec.addEventListener("pointermove", function (e) {
+        if (!on()) return;
+        var x = e.clientX / window.innerWidth - .5, y = e.clientY / window.innerHeight - .5;
+        fold.style.setProperty("--ty", f(x * 6) + "deg");
+        fold.style.setProperty("--tx", f(-y * 4) + "deg");
+      });
+      sec.addEventListener("pointerleave", function () { fold.style.setProperty("--ty", "0deg"); fold.style.setProperty("--tx", "0deg"); });
+    }
   }
 
   /* ───────── Plate I: the jewelled medallion ───────── */
@@ -541,7 +631,8 @@
 
   /* ───────── go ───────── */
   buildHalo(document.getElementById("halo"));
-  buildPosterArt(document.getElementById("poster-art"));
+  buildLeafArt();
+  buildCardBacks();
   buildMedallion(document.getElementById("medallion-ring"), null);
   buildArc();
   buildNews();
@@ -549,6 +640,8 @@
   buildStamp(document.getElementById("stamp"));
   buildStickers();
   tear();
+  spread();
+  linePointer();
   buildRose();
   openLine(lines[0] && lines[0].id);
   renderFilters();

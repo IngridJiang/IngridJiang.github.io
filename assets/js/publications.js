@@ -35,10 +35,10 @@ window.ALBUMS = [
   {
     id: "models-code",
     numeral: "IV",
-    title: "Models and Code",
-    short: "Models and code",
+    title: "Modelling in Practice",
+    short: "Modelling in practice",
     blurb:
-      "Keeping domain models and code in sync through round-trip engineering, and empirical studies of domain-driven design and multi-level modelling in practice.",
+      "How modelling is used and maintained in real projects: round-trip engineering between domain models and code, domain-driven design in open-source repositories, and the maintenance cost of two-level and multi-level modelling.",
   },
 ];
 
@@ -222,7 +222,7 @@ window.PUBLICATIONS = [
     links: { doi: "https://doi.org/10.1109/MODELS-C68889.2025.00115" },
   },
 
-  /* ── IV · Models and Code ────────────────────────────────────── */
+  /* ── IV · Modelling in Practice ────────────────────────────────────── */
   {
     album: "models-code",
     title: "Round-trip Engineering for Tactical DDD: A Constraint-Based Vision for the Masses",
