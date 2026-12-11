@@ -377,70 +377,6 @@
       jumpTo(x, 0, reduce ? 0 : 650, function () { mood(null); });
     }
 
-    /* ── where the cat is as you scroll: on the ledge, or lying on the book's spine ── */
-    function sayOn(el, t) {
-      var b = el.querySelector(".cat__say"); b.textContent = t; el.classList.add("is-talking");
-      clearTimeout(el._sayT); el._sayT = setTimeout(function () { el.classList.remove("is-talking"); }, 1700);
-    }
-    function wiggle(el) { el.classList.remove("is-pat"); void el.offsetWidth; el.classList.add("is-pat"); setTimeout(function () { el.classList.remove("is-pat"); }, 700); }
-    var spineCat = document.createElement("button");
-    spineCat.type = "button"; spineCat.className = "cat cat-spine";
-    spineCat.setAttribute("aria-label", "The cat, lying on the book's spine");
-    spineCat.innerHTML = '<span class="cat__say" aria-live="polite"></span><svg viewBox="0 0 120 96" aria-hidden="true">' +
-      '<g class="cs-tail"><path class="cat__tailpath" d="M94 84 C 110 84, 114 70, 106 62"/><path class="cat__tailtip" d="M107.5 65 C 107 63.6, 106.6 62.8, 106 62"/></g>' +
-      '<path class="cat__fur" d="M22 88 C 18 68, 32 52, 60 52 C 88 52, 102 68, 98 88 Z"/>' +
-      '<path class="cat__white" d="M60 60 C 50 62, 46 72, 48 86 L 72 86 C 74 72, 70 62, 60 60 Z"/>' +
-      '<g class="cs-head"><g class="cat__ear cat__ear--l"><path class="cat__fur" d="M40 36 C 39 26, 41 17, 44 13 C 50 16, 55 22, 57 27 Z"/><path class="cat__inner" d="M43 31 C 43 25, 44 20, 46 18 C 49 20, 52 23, 53 26 Z"/></g>' +
-      '<g class="cat__ear cat__ear--r"><path class="cat__fur" d="M80 36 C 81 26, 79 17, 76 13 C 70 16, 65 22, 63 27 Z"/><path class="cat__inner" d="M77 31 C 77 25, 76 20, 74 18 C 71 20, 68 23, 67 26 Z"/></g>' +
-      '<ellipse class="cat__fur" cx="60" cy="40" rx="23" ry="18.5"/><ellipse class="cat__white" cx="60" cy="48" rx="9" ry="6"/>' +
-      '<ellipse class="cat__blush" cx="47" cy="46" rx="3.6" ry="2"/><ellipse class="cat__blush" cx="73" cy="46" rx="3.6" ry="2"/>' +
-      '<path class="cat__fl cs-down" d="M47.6 39.4 Q51 42.4 54.4 39.4 M65.6 39.4 Q69 42.4 72.4 39.4"/>' +
-      '<g class="cs-open"><ellipse class="cat__eye" cx="51" cy="39" rx="2.7" ry="3.3"/><ellipse class="cat__eye" cx="69" cy="39" rx="2.7" ry="3.3"/><circle class="cat__glint" cx="51.9" cy="37.9" r=".95"/><circle class="cat__glint" cx="69.9" cy="37.9" r=".95"/></g>' +
-      '<path class="cat__nose" d="M58.2 45.2 L 61.8 45.2 L 60 47.4 Z"/><path class="cat__line" d="M57.4 49.6 Q 58.7 51.2 60 49.6 Q 61.3 51.2 62.6 49.6"/>' +
-      '<path class="cat__whisk" d="M49 47 L 37 45.5 M49 49.5 L 37 51 M71 47 L 83 45.5 M71 49.5 L 83 51"/></g>' +
-      '<path class="cat__collar" d="M47 58.6 Q 60 64.4 73 58.6"/><circle class="cat__bell" cx="60" cy="62.8" r="2.6"/>' +
-      '<g class="cs-book"><path class="cs-cover" d="M60 72 C 50 68, 40 68, 32 70.5 L 34.5 89 C 44 87, 53 87, 60 90 C 67 87, 76 87, 85.5 89 L 88 70.5 C 80 68, 70 68, 60 72 Z"/>' +
-      '<path class="cs-page" d="M60 72.5 C 52 69.5, 43 69.5, 36 71.5 L 38 86.5 C 45 85, 53 85, 60 87.5 Z"/><path class="cs-page" d="M60 72.5 C 68 69.5, 77 69.5, 84 71.5 L 82 86.5 C 75 85, 67 85, 60 87.5 Z"/>' +
-      '<path class="cs-lines" d="M41 75 C 46 74, 51 74, 56 75.4 M41.5 78.4 C 46 77.4, 51 77.4, 56 78.8 M42 81.8 C 46 80.8, 50 80.8, 54 82 M64 75.4 C 69 74, 74 74, 79 75 M64 78.8 C 69 77.4, 74 77.4, 78.5 78.4 M66 82 C 70 80.8, 74 80.8, 78 81.8"/></g>' +
-      '<ellipse class="cat__white cat__toes" cx="40" cy="88.5" rx="7" ry="4"/><ellipse class="cat__white cat__toes" cx="80" cy="88.5" rx="7" ry="4"/>' +
-      '<path class="cs-toe" d="M38 87.2 L 38 89.6 M42 87.2 L 42 89.6 M78 87.2 L 78 89.6 M82 87.2 L 82 89.6"/></svg>';
-    document.body.appendChild(spineCat);
-    spineCat.addEventListener("click", function () {
-      wiggle(spineCat);
-      sayOn(spineCat, spineCat.dataset.page === "publications" ? pick(["shh, reading", "one more page…", "good paper.", "nice paper ♥"]) : pick(["mrrp?", "mrrp.", "prrt", "still here ♥"]));
-    });
-    var pose = "", poseRAF = 0;
-    /* lie on the spine if the left margin has room; else in the strip beside the tabs; else nowhere (never over text) */
-    function spineSpot() {
-      var k = zoom(), br = book.getBoundingClientRect(), sec = book.querySelector(".book__page:not([hidden]) > section");
-      if (!sec) return null;
-      var bl = br.left / k, left = Math.max(2, bl - 26), contentL = sec.getBoundingClientRect().left / k + parseFloat(getComputedStyle(sec).paddingLeft);
-      var w = Math.min(58, contentL + 8 - left);
-      if (w >= 42) return { left: left, w: w };
-      var pr = book.querySelector(".book__pages").getBoundingClientRect().right / k, gut = br.right / k - pr, tb = tabs.getBoundingClientRect().bottom / k;
-      w = Math.min(58, gut + 10);
-      if (w >= 42 && tb < innerHeight / k - 18 - w * .8 - 10) return { left: pr + (gut - w) / 2, w: w };
-      return null;
-    }
-    function updatePose() {
-      poseRAF = 0;
-      var cr = cat.getBoundingClientRect(), br = book.getBoundingClientRect();
-      var ledge = cr.bottom > 0 && cr.top < innerHeight, p = "", sl = null;
-      if (!ledge && !held && !sitting) {
-        if (br.top < 0 && br.bottom > innerHeight * .4 && innerWidth > 760 && (sl = spineSpot()) !== null) p = "spine";
-      }
-      if (p === "spine") { spineCat.style.left = sl.left + "px"; spineCat.style.width = sl.w + "px"; spineCat.style.height = sl.w * .8 + "px"; spineCat.dataset.page = current; }
-      if (p === pose) return;
-      pose = p;
-      spineCat.classList.toggle("is-here", p === "spine");
-      if (p === "spine") setTimeout(function () { if (pose === "spine") sayOn(spineCat, current === "publications" ? "reading…" : "hi ♥"); }, 700);
-      if (ledge) hello();
-    }
-    function askPose() { if (!poseRAF) poseRAF = setTimeout(updatePose, 60); }
-    addEventListener("scroll", askPose, { passive: true });
-    addEventListener("resize", askPose);
-    book.addEventListener("pageturn", function () { setTimeout(askPose, 700); });
-
     /* ── remembers a returning visitor (stored only in the visitor's own browser) ── */
     var visits = 0;
     try { visits = +localStorage.getItem("cat-visits") || 0; localStorage.setItem("cat-visits", String(visits + 1)); } catch (e) {}
@@ -450,7 +386,8 @@
       helloPending = false;
       setTimeout(function () { mood("love", 2400); say(visits > 3 ? pick(["you again! ♥", "missed you ♥", "my favourite human!"]) : "you're back!"); hearts(4); }, 900);
     }
-    setTimeout(function () { hello(); spawnToy(); askPose(); }, 1600);
+    setTimeout(function () { hello(); spawnToy(); }, 1600);
+    addEventListener("scroll", function () { if (helloPending) hello(); }, { passive: true });
 
     /* page turns: a pounce, then a little walk to its spot on the new page, then a hello */
     book.addEventListener("pageturn", function (e) {
