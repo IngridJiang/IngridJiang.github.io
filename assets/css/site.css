@@ -1092,3 +1092,9 @@ button { font: inherit; color: inherit; }
 .colophon__ties a { padding: .18rem .75rem; font-size: .76rem; }
 .colophon__top { margin: 0; }
 .colophon .mosaic { height: 12px; }
+/* line index: one row per line, columns aligned, no wrapping */
+.rose__lines { grid-template-columns: minmax(0, 1fr); gap: .3rem; max-width: 300px; }
+.rose__lines a { grid-template-columns: 1.6rem minmax(0, 1fr) 2rem; padding: .4rem .7rem; white-space: nowrap; }
+.rose__lines i { text-align: center; }
+.rose__lines span { overflow: hidden; text-overflow: ellipsis; }
+.rose__lines b { justify-self: end; text-align: center; min-width: 1.6rem; }
