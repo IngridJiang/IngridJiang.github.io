@@ -279,3 +279,27 @@
 .layout-book .cat.is-left .cat__say { left: auto; right: 92%; }
 .cat .cat__white { fill: #f7f9fc; }
 @media (max-width: 760px) { .layout-book .cat { width: 62px; height: 62px; top: -60px; } }
+/* a white cat */
+.cat .cat__white { fill: #f1f3f6; }
+.cat .cat__stripe { display: none; }
+.cat__tailtip { stroke: var(--blossom-hi); opacity: .9; }
+.cat .cat__inner { fill: var(--blossom-hi); }
+
+/* the toot */
+.cat__puff { position: absolute; left: 6%; bottom: 4%; width: 0; height: 0; pointer-events: none; }
+.cat.is-left .cat__puff { left: auto; right: 6%; }
+.cat__puff i { position: absolute; width: 14px; height: 14px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, color-mix(in srgb, var(--sage) 45%, #fff) 70%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sage) 35%, transparent); opacity: 0; animation: puff 1.6s var(--ease) forwards; }
+.cat__puff i:nth-child(2) { width: 10px; height: 10px; animation-delay: .12s; --py: -8px; }
+.cat__puff i:nth-child(3) { width: 7px; height: 7px; animation-delay: .24s; --py: 6px; }
+@keyframes puff { 0% { opacity: 0; transform: translate(0, 0) scale(.3); } 20% { opacity: .95; }
+  100% { opacity: 0; transform: translate(-34px, calc(-14px + var(--py, 0px))) scale(1.6); } }
+.cat.is-left .cat__puff i { animation-name: puff-r; }
+@keyframes puff-r { 0% { opacity: 0; transform: translate(0, 0) scale(.3); } 20% { opacity: .95; }
+  100% { opacity: 0; transform: translate(34px, calc(-14px + var(--py, 0px))) scale(1.6); } }
+.cat.is-toot .cat__blush { opacity: .9; }
+.cat.is-toot .cat__eyes { scale: 1 .35; }
+@media (prefers-reduced-motion: no-preference) { .cat.is-toot svg { animation: cat-hop .5s var(--ease); } }
+.cat__tail { filter: drop-shadow(0 0 .5px var(--cat-line)) drop-shadow(0 0 .5px var(--cat-line)); }
+.cat .cat__white { fill: #f5f7fa; }

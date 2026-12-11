@@ -121,6 +121,19 @@
         cat.appendChild(h); setTimeout(function (el) { el.remove(); }.bind(null, h), 1500 + i * 120);
       }
     }
+    /* every so often, a small toot: a puff behind, a blush, a look of innocence */
+    function toot(quiet) {
+      if (held) return;
+      var p = document.createElement("span"); p.className = "cat__puff"; p.setAttribute("aria-hidden", "true");
+      p.innerHTML = "<i></i><i></i><i></i>";
+      cat.appendChild(p); setTimeout(function () { p.remove(); }, 1900);
+      cat.classList.remove("is-toot"); void cat.offsetWidth; cat.classList.add("is-toot");
+      setTimeout(function () { cat.classList.remove("is-toot"); }, 1600);
+      if (!quiet) say(["*pfft*", "*prrrp*", "…mew?"][Math.floor(Math.random() * 3)]);
+    }
+    (function idleToot() {
+      setTimeout(function () { if (!document.hidden && !reduce) toot(false); idleToot(); }, 35000 + Math.random() * 40000);
+    })();
     /* page turns: a pounce, then a little walk to its spot on the new page, then a hello */
     book.addEventListener("pageturn", function (e) {
       var id = current;
@@ -138,7 +151,7 @@
       nose: ["is-boop", ["mew?", "*achoo*", "*sniff sniff*"], 1],
       belly: ["is-trap", ["hssss~", "*grabs*", "*bunny kicks*"], 0],
       paw: ["is-paw", ["*pat*", "mrrp", "*kneads*"], 2],
-      tail: ["is-tail", ["MRROW!", "*floof*", "*swish swish*"], 0],
+      tail: ["is-tail", ["*pfft*", "*prrrp*", "…mew?"], 0, true],
       crown: ["is-glow", ["*sneezes at flower*", "nya ✿", "*preens*"], 4],
       halo: ["is-glow", ["*stares at nothing*", "prrt ✦"], 3]
     };
@@ -167,6 +180,7 @@
       var r = REACT[part] || REACT.head;
       poke(r[0], typeof r[1] === "string" ? r[1] : r[1][n0++ % r[1].length]);
       if (r[2]) hearts(r[2]);
+      if (r[3]) toot(true);
     });
     cat.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); place((cx || 0) + (e.key === "ArrowLeft" ? -60 : 60), true); }
