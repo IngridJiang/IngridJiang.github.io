@@ -290,33 +290,11 @@
 @keyframes cat-kick { 0%, 100% { translate: 0 0; } 50% { translate: 0 4px; } }
 @keyframes cat-land { 0% { scale: 1.1 .85; } 100% { scale: 1; } }
 
-/* walking: the cat turns side-on and actually steps */
-.cat .cat__walker { display: none; }
-.layout-book .cat svg { position: absolute; inset: 0; }
-.cat.is-walking .cat__sitter, .cat.is-running .cat__sitter { display: none; }
-.cat.is-walking .cat__walker, .cat.is-running .cat__walker { display: block; }
-.cat__wbody { fill: var(--cat); stroke: var(--cat-line); stroke-width: 1; }
-.cat__leg { fill: var(--cat); stroke: var(--cat-line); stroke-width: 1; }
-.cat__leg.far { fill: #e9edf2; }
-.cat__wtailpath { fill: none; stroke: var(--cat); stroke-width: 7; stroke-linecap: round; }
-.cat__wtail { filter: drop-shadow(0 0 .5px var(--cat-line)) drop-shadow(0 0 .5px var(--cat-line)); transform-box: fill-box; transform-origin: 100% 100%; }
-.cat__walker .leg { transform-box: fill-box; transform-origin: 50% 0; }
-.cat__whead { transform-box: fill-box; transform-origin: 0% 100%; }
+
+
+/* moving = little hops, facing us; no side view */
 @media (prefers-reduced-motion: no-preference) {
-  .cat.is-walking .leg.a { animation: step .52s ease-in-out infinite; }
-  .cat.is-walking .leg.b { animation: step .52s ease-in-out infinite reverse; }
-  .cat.is-running .leg.a { animation: step .26s ease-in-out infinite; }
-  .cat.is-running .leg.b { animation: step .26s ease-in-out infinite reverse; }
-  .cat.is-walking .cat__wtail { animation: wtail 1.04s ease-in-out infinite; }
-  .cat.is-running .cat__wtail { animation: wtail .52s ease-in-out infinite; }
-  .cat.is-walking .cat__whead { animation: whead .52s ease-in-out infinite; }
-  .cat.is-walking .cat__walker { animation: wbob .26s ease-in-out infinite alternate; }
-  .cat.is-running .cat__walker { animation: wbob .13s ease-in-out infinite alternate; }
+  .layout-book .cat.is-walking svg, .layout-book .cat.is-running svg { animation: cat-hops .3s cubic-bezier(.3, 0, .5, 1) infinite; transform-origin: 50% 100%; }
+  .layout-book .cat.is-running svg { animation-duration: .22s; }
 }
-@keyframes step { 0% { rotate: 24deg; } 50% { rotate: -20deg; } 100% { rotate: 24deg; } }
-@keyframes wtail { 0%, 100% { rotate: 0deg; } 50% { rotate: 8deg; } }
-@keyframes whead { 0%, 100% { translate: 0 0; } 50% { translate: 0 1px; } }
-@keyframes wbob { from { translate: 0 0; } to { translate: 0 -2px; } }
-.layout-book .cat .cat__walker { display: none; }
-.layout-book .cat.is-walking .cat__walker, .layout-book .cat.is-running .cat__walker { display: block; }
-.layout-book .cat.is-walking .cat__sitter, .layout-book .cat.is-running .cat__sitter { display: none; }
+@keyframes cat-hops { 0%, 100% { translate: 0 0; } 45% { translate: 0 -7px; } }
