@@ -205,6 +205,23 @@
     svg.innerHTML = o.join("");
   }
 
+  function buildGarland(svg) {
+    if (!svg) return;
+    var o = [], half = [], n = 0;
+    function L(x, y, d, l, c) { return '<g class="gl" style="--i:' + (n++ % 9) + '">' + leaf(x, y, d, l, c) + "</g>"; }
+    function B(x, y, r, t) { return '<g class="gb" style="--i:' + (n++ % 9) + '">' + blossom(x, y, r, "pa-petal" + (t ? " " + t : ""), "pa-heart") + "</g>"; }
+    half.push('<path class="pa-stem" d="M450 52 C 400 30, 360 70, 300 56 S 200 24, 140 48 S 60 70, 20 40"/>');
+    half.push('<path class="pa-hair" d="M430 60 C 390 78, 330 76, 290 64"/>');
+    half.push(L(390, 44, -150, 18, "pa-leaf") + L(330, 64, 30, 16, "pa-leaf light") + L(262, 44, -160, 18, "pa-leaf") +
+      L(200, 34, 20, 15, "pa-leaf light") + L(120, 54, -150, 16, "pa-leaf") + L(70, 60, 40, 14, "pa-leaf light"));
+    half.push(B(352, 50, 8) + B(232, 38, 7, "soft") + B(160, 44, 6) + B(96, 58, 7, "soft") + B(22, 40, 6));
+    var h = half.join("");
+    o.push('<g>' + h + '</g><g transform="matrix(-1 0 0 1 900 0)">' + h + "</g>");
+    o.push(B(450, 48, 12));
+    o.push('<path class="pa-spark" style="--i:1" d="' + star(450, 18, 6, 1.7, 4) + '"/>');
+    svg.innerHTML = o.join("");
+  }
+
   /* ───────── Plate I: the jewelled medallion ───────── */
   function buildMedallion(svg, btn) {
     if (svg) {
@@ -641,6 +658,7 @@
   tear();
   linePointer();
   buildRose();
+  buildGarland(document.getElementById("garland"));
   openLine(lines[0] && lines[0].id);
   renderFilters();
   renderYears();

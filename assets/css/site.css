@@ -949,3 +949,31 @@ button { font: inherit; color: inherit; }
   .about .letter .tarot { flex-wrap: nowrap; }
   .about .letter .tcard { --w: 84px; }
 }
+
+/* ── footer: a garland over a quiet night plate ── */
+.colophon { position: relative; text-align: center; margin-top: clamp(2rem, 4vw, 3rem);
+  background: radial-gradient(80% 120% at 50% 0%, var(--night-2) 0%, var(--night) 70%); }
+.colophon::before { /* scalloped top edge */
+  content: ""; position: absolute; left: 0; right: 0; top: -13px; height: 14px;
+  background: radial-gradient(circle at 12px 14px, var(--night-2) 11.5px, transparent 12.5px) 0 0 / 24px 14px repeat-x;
+}
+.garland { display: block; width: min(560px, 88%); height: auto; margin: 0 auto; padding-top: 1.1rem; overflow: visible; }
+.garland .pa-stem { fill: none; stroke: var(--gilt); stroke-width: 1.4; }
+.garland .pa-hair { fill: none; stroke: color-mix(in srgb, var(--gilt) 55%, transparent); stroke-width: .8; }
+.colophon__inner { display: flex; flex-direction: column; align-items: center; gap: .55rem; padding: .4rem var(--gutter) 1.8rem; max-width: var(--wide); }
+.colophon__name { margin: 0; font-family: var(--font-text); font-style: italic; font-weight: 300; font-size: clamp(1.3rem, 1.1rem + .8vw, 1.7rem); color: var(--paper-hi); letter-spacing: .01em; }
+.colophon__where { margin: 0; font-size: .86rem; color: var(--sky-soft); }
+.colophon__ties { list-style: none; margin: .35rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+.colophon__ties a { display: inline-block; padding: .28rem .9rem; border: 1px solid color-mix(in srgb, var(--gilt) 55%, transparent); border-radius: 999px;
+  font-size: .82rem; color: var(--vellum); text-decoration: none; white-space: nowrap; transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease); }
+.colophon__ties a:hover { background: var(--blossom); border-color: var(--blossom); color: var(--night); }
+.colophon__top { margin-top: .5rem; font-size: .78rem; font-style: italic; color: var(--gilt-hi); text-decoration: none; }
+.colophon__top span { display: inline-block; transition: translate .3s var(--ease); }
+.colophon__top:hover span { translate: 0 -3px; }
+.colophon .mosaic { height: 18px; border-top: 1px solid color-mix(in srgb, var(--gilt) 40%, transparent); border-bottom: 0;
+  background: radial-gradient(circle, var(--gilt) 0 1.6px, transparent 2.2px) 0 0 / 18px 18px, radial-gradient(circle, var(--blossom) 0 2.2px, transparent 2.8px) 9px 9px / 18px 18px, var(--night); }
+@media (prefers-reduced-motion: no-preference) {
+  .garland .pa-stem, .garland .pa-hair { stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 2.6s var(--ease) .3s forwards; }
+  .garland .pa-spark { transform-box: fill-box; transform-origin: center; animation: twinkle 2.6s ease-in-out infinite; }
+}
+@media print { .garland, .colophon::before, .colophon__top { display: none; } }
