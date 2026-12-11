@@ -1132,3 +1132,4 @@ button { font: inherit; color: inherit; }
 .spill .pa-spark { fill: var(--gilt); }
 @media (prefers-reduced-motion: no-preference) { .spill .pa-spark { transform-box: fill-box; transform-origin: center; animation: twinkle 2.8s ease-in-out infinite; } }
 .spill--tl { left: -7%; top: -8%; width: 40%; }
+.letter strong, .interests strong { font-weight: 500; color: var(--ink); }
