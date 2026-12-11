@@ -12,7 +12,7 @@ window.ALBUMS = [
     id: "agents",
     numeral: "I",
     title: "AI Coding Agents",
-    short: "Coding agents",
+    short: "AI coding agents",
     blurb:
       "How developers work with AI coding agents: requirements that appear after the agent has started coding, changes in open-source contributor communities, and multi-agent systems for requirements engineering.",
   },
