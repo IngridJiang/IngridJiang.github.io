@@ -177,21 +177,27 @@
   }
   function buildPosterArt(svg) {
     if (!svg) return;
-    var W = 720, o = [], side = [];
+    var W = 720, o = [], side = [], n = 0;
+    function L(x, y, deg, len, cls) { return '<g class="gl" style="--i:' + (n++ % 9) + '">' + leaf(x, y, deg, len, cls) + "</g>"; }
+    function B(x, y, r, tone) { return '<g class="gb" style="--i:' + (n++ % 9) + '">' + blossom(x, y, r, "pa-petal" + (tone ? " " + tone : ""), "pa-heart") + "</g>"; }
+    function Bud(x, y, deg) { return '<g class="gb" style="--i:' + (n++ % 9) + '"><path class="pa-bud" transform="translate(' + x + " " + y + ") rotate(" + deg + ')" d="M0 0 C -7 -6, -6 -16, 0 -22 C 6 -16, 7 -6, 0 0Z"/></g>'; }
+    function Spark(x, y, r) { return '<path class="pa-spark" style="--i:' + (n++ % 7) + '" d="' + star(x, y, r, r * .28, 4) + '"/>'; }
     o.push('<path class="pa-arch-fill" d="M70 760 V 330 A 290 270 0 0 1 650 330 V 760 Z"/>');
     o.push('<path class="pa-frame" d="M70 760 V 330 A 290 270 0 0 1 650 330 V 760"/>');
     o.push('<circle class="pa-sun" cx="360" cy="330" r="250"/><circle class="pa-sun" cx="360" cy="330" r="272"/>');
-    side.push('<path class="pa-whip" d="M118 760 C 96 650, 190 600, 150 500 S 60 360, 120 280 C 140 252, 176 262, 168 290 C 162 310, 140 306, 142 292"/>');
-    side.push('<path class="pa-whip thin" d="M176 760 C 168 690, 226 650, 206 590"/>');
-    side.push('<path class="pa-whip thin" d="M40 760 C 50 690, 20 640, 44 560 S 92 470, 70 410 C 62 390, 44 396, 48 410"/>');
-    side.push('<path class="pa-whip hair" d="M250 760 C 220 680, 280 640, 244 570 S 196 470, 236 420"/>');
-    [[132, 560, -38, 24], [100, 430, 210, 22], [196, 640, -60, 19], [150, 470, -20, 20], [86, 520, 200, 18], [122, 360, -50, 17],
-     [60, 470, -150, 16], [176, 520, 30, 15], [44, 600, -30, 18], [224, 700, -80, 16]].forEach(function (l, k) {
-      side.push(geoLeaf(l[0], l[1], l[2], l[3], k, k % 3 === 2 ? "light" : ""));
-    });
-    side.push(geoBloom(142, 292, 20, "rose", 0) + geoBloom(206, 590, 15, "rose", 2) + geoBloom(96, 668, 24, "pale", 4) +
-      geoBloom(150, 712, 12, "rose", 6) + geoStar(48, 410, 13, 1) + geoStar(236, 420, 10, 3) + geoStar(70, 560, 9, 5) +
-      geoStar(186, 450, 8, 7) + geoBloom(30, 720, 14, "rose", 8));
+    side.push('<path class="pa-stem" d="M118 760 C 96 650, 190 600, 150 500 S 60 360, 120 280 C 140 252, 176 262, 168 290 C 162 310, 140 306, 142 292"/>');
+    side.push('<path class="pa-stem sky" d="M176 760 C 168 690, 226 650, 206 590 C 196 560, 222 540, 236 556"/>');
+    side.push('<path class="pa-stem" d="M40 760 C 50 690, 20 640, 44 560 S 92 470, 70 410 C 62 390, 44 396, 48 410"/>');
+    side.push('<path class="pa-hair" d="M250 760 C 220 680, 280 640, 244 570 S 196 470, 236 420"/>');
+    side.push('<path class="pa-hair" d="M290 760 C 270 710, 306 676, 286 630"/>');
+    side.push(L(138, 560, -130, 34, "pa-leaf") + L(150, 500, -40, 30, "pa-leaf") + L(112, 430, -150, 30, "pa-leaf light") +
+      L(122, 360, -30, 28, "pa-leaf") + L(160, 470, -10, 24, "pa-leaf light") + L(90, 520, -160, 26, "pa-leaf") +
+      L(196, 640, -60, 28, "pa-leaf") + L(60, 470, -30, 24, "pa-leaf light") + L(44, 620, -150, 28, "pa-leaf") +
+      L(220, 700, -100, 24, "pa-leaf light") + L(100, 660, -20, 26, "pa-leaf") + L(150, 300, -80, 22, "pa-leaf light"));
+    side.push(B(142, 292, 14) + B(236, 556, 11, "soft") + B(48, 410, 10, "soft") + B(150, 500, 8) + B(96, 668, 13) +
+      B(206, 600, 9, "soft") + B(70, 560, 7) + B(236, 420, 8) + B(170, 710, 10, "soft") + B(30, 720, 11) +
+      Bud(118, 352, -20) + Bud(188, 540, 25) + Bud(60, 500, -35) + Bud(260, 650, 15));
+    side.push(Spark(110, 240, 7) + Spark(250, 330, 5) + Spark(60, 330, 4) + Spark(280, 520, 4));
     var sd = side.join("");
     o.push('<g class="bloom">' + sd + '</g><g class="bloom" transform="matrix(-1 0 0 1 ' + W + ' 0)">' + sd + "</g>");
     o.push('<rect class="pa-band" x="0" y="736" width="720" height="24"/>');
@@ -277,7 +283,8 @@
     var ol = document.getElementById("news-list");
     if (!ol) return;
     ol.innerHTML = (window.NEWS || []).map(function (n) {
-      return '<li><span class="news__date">' + esc(n.date) + '</span><p style="margin:0">' + n.html + "</p></li>";
+      var d = String(n.date).split(" ");
+      return '<li><span class="news__date" aria-label="' + esc(n.date) + '"><b>' + esc(d[0]) + "</b>" + esc(d[1] || "") + '</span><p>' + n.html + "</p></li>";
     }).join("");
   }
 

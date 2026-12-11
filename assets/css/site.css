@@ -21,6 +21,7 @@
   --gilt-hi: #ead9ae;
   --sage: #93b29e;
   --blossom: #e6b0be;
+  --blossom-hi: #f4d3dc;
   --line: #cfe0ee;
   --focus: #285a8a;
   --shade: rgba(21, 48, 74, .28);
@@ -45,7 +46,7 @@
   --gutter: clamp(1rem, 4vw, 3rem);
   --plate: clamp(3.5rem, 7vw, 6rem);
   --measure: 64ch;
-  --wide: 1200px;
+  --wide: 1280px;
   --halo: min(560px, 60svh, 84vw);
 
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -740,4 +741,211 @@ button { font: inherit; color: inherit; }
   .sheet--note { width: min(100%, 420px); margin-top: 2rem; transform: rotate(-1deg); }
   .sheet--lines { width: min(100%, 420px); margin-top: 2rem; transform: rotate(1deg); }
   .cut--stamp { width: 112px; align-self: flex-end; margin: 1rem .75rem 0 0; }
+}
+
+/* ── About: letter · tarot hand · card, in one compact row ── */
+.about { padding: calc(var(--plate) * .55) var(--gutter) calc(var(--plate) * .35); }
+.heading { margin-bottom: clamp(1.75rem, 3.5vw, 2.6rem); }
+.about__grid { grid-template-columns: minmax(0, 4.7fr) minmax(0, 4.1fr) minmax(0, 3.1fr); gap: clamp(1.25rem, 2.6vw, 2.5rem); align-items: center; }
+.about__grid .arc { margin: 0; align-self: center; }
+.sheet--card { margin-top: 0; }
+.tarot { flex-wrap: nowrap; gap: 0; perspective: 1400px; padding: 1rem 0; }
+.tcard { --w: clamp(112px, 10vw, 134px); position: relative; transition: translate .35s var(--ease); }
+.tcard + .tcard { margin-left: calc(var(--w) * -.06); }
+.tcard:nth-child(1) { rotate: -6deg; translate: 0 12px; z-index: 1; }
+.tcard:nth-child(2) { z-index: 2; }
+.tcard:nth-child(3) { rotate: 6deg; translate: 0 12px; z-index: 1; }
+.tcard:hover { z-index: 3; }
+.tcard:nth-child(2):hover { translate: 0 -10px; }
+.tcard:nth-child(1):hover, .tcard:nth-child(3):hover { translate: 0 2px; }
+.leaf__face, .leaf__back { border-radius: 10px; }
+.tcard__face { padding: 10% 7% 0; gap: .15rem; border-width: 4px; }
+.tcard__num { font-size: .66rem; }
+.tcard .arc__bloom { width: 52%; margin: 8% 0 4%; }
+.tcard .arc__when { font-size: .66rem; line-height: 1.2; }
+.tcard .arc__what { font-size: .72rem; line-height: 1.25; max-width: 13ch; }
+.leaf__back { border-width: 4px; }
+.news { padding: calc(var(--plate) * .4) var(--gutter) calc(var(--plate) * .6); }
+.pubs { padding: calc(var(--plate) * .6) var(--gutter); }
+.service { padding: calc(var(--plate) * .4) var(--gutter) calc(var(--plate) * .8); }
+@media (max-width: 1040px) {
+  .about__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .about__grid .sheet--letter { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+  .about__grid { grid-template-columns: minmax(0, 1fr); }
+  .tarot { justify-content: center; }
+  .tcard { --w: 112px; }
+}
+
+/* ── the award as a quiet ribbon ── */
+.ribbon { border-block: 1px solid var(--gilt-soft); background: var(--paper-hi); }
+.ribbon__inner { max-width: 920px; margin: 0 auto; padding: 1rem var(--gutter); display: flex; align-items: center; gap: 1.1rem; }
+.ribbon .seal { width: 64px; height: 64px; flex: none; background: var(--night); border-radius: 50%; padding: 3px; box-shadow: 0 0 0 1px var(--gilt-soft); }
+.ribbon__text { margin: 0; font-size: .95rem; line-height: 1.45; }
+.ribbon__kicker { display: block; font-style: italic; color: var(--gilt); font-size: .85rem; }
+.ribbon__text a { color: var(--ink); text-decoration-color: var(--gilt-soft); }
+.ribbon__text a:hover { color: var(--sky-deep); }
+
+/* ── publications: how to use the window ── */
+.rose__hint { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: 0 auto .9rem; max-width: 36ch; font-size: .86rem; font-style: italic; color: var(--ink-soft); text-align: left; }
+.rose__hint svg { width: 30px; height: 18px; flex: none; overflow: visible; }
+.rose__hint path { fill: none; stroke: var(--gilt); stroke-width: 1.3; stroke-linecap: round; }
+.rose__hint .tip { fill: var(--gilt); stroke: none; }
+@media (prefers-reduced-motion: no-preference) { .rose__hint svg { animation: nudge 1.6s ease-in-out infinite; } }
+
+/* ── less empty space on the left ── */
+.letter { padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1.3rem, 2.8vw, 2.2rem); font-size: 1rem; line-height: 1.7; }
+.about__grid { grid-template-columns: minmax(0, 5.4fr) minmax(0, 4fr) minmax(0, 3.1fr); }
+
+/* ── About, redesigned: letter + card, then the spread on a night runner ── */
+.about__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: stretch; gap: clamp(1.25rem, 3vw, 2.5rem); }
+.about__grid > .sheet { display: flex; }
+.about__grid > .sheet > .paper { flex: 1; }
+.sheet--card { transform: rotate(1.2deg); }
+.about .arc {
+  margin-top: clamp(2rem, 4vw, 3rem); padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 3.5vw, 3rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.5rem 3rem;
+  background: radial-gradient(120% 140% at 80% 50%, var(--night-2) 0%, var(--night) 70%);
+  border-radius: 12px; box-shadow: inset 0 0 0 6px var(--night), inset 0 0 0 7px var(--gilt), 0 24px 40px -28px var(--shade);
+}
+.arc__title { margin: 0 0 .5rem; font-family: var(--font-display); color: var(--gilt-hi); font-size: clamp(1.05rem, .95rem + .5vw, 1.35rem); letter-spacing: .04em; }
+.arc__sub { margin: 0; color: var(--sky-soft); font-style: italic; font-size: .92rem; max-width: 26ch; }
+.about .tarot { flex-wrap: nowrap; align-items: center; gap: .4rem; padding: .5rem 0; }
+.about .tcard { --w: clamp(128px, 11.5vw, 152px); rotate: none; translate: 0 0; margin: 0; }
+.about .tcard + .tcard, .about .arc__link + .tcard { margin-left: 0; }
+.about .tcard:hover { translate: 0 -8px; }
+.about .tcard .leaf__face { box-shadow: 0 0 0 1px var(--gilt-soft), inset 0 0 0 1px var(--gilt), 0 18px 26px -14px rgba(0, 0, 0, .45); }
+.arc__link { width: clamp(40px, 4vw, 60px); flex: none; }
+.arc__link svg { width: 100%; height: auto; display: block; overflow: visible; }
+.arc__link path { fill: none; stroke: var(--gilt); stroke-width: 1.4; stroke-dasharray: 3 5; stroke-linecap: round; }
+.arc__link .tip { fill: var(--gilt); stroke: none; stroke-dasharray: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .about .arc__link { opacity: 0; transition: opacity .6s var(--ease) 1.2s; }
+  .about .arc.is-grown .arc__link { opacity: 1; }
+  .about .arc.is-grown .arc__link:nth-of-type(4) { transition-delay: 1.6s; }
+}
+@media (max-width: 1040px) {
+  .about .arc { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .arc__sub { margin-inline: auto; }
+  .about .tarot { justify-content: center; }
+  .about__grid .sheet--letter { grid-column: auto; }
+}
+@media (max-width: 820px) { .about__grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .about .tarot { flex-wrap: wrap; gap: 1rem; }
+  .arc__link { display: none; }
+  .about .tcard { --w: 120px; }
+}
+
+/* ── News: postmarked cards across the full width ── */
+.news { max-width: var(--wide); padding: calc(var(--plate) * .4) var(--gutter) calc(var(--plate) * .55); }
+.news__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 1.4rem 1.25rem; }
+.news__list li {
+  position: relative; display: block; border: 0; margin: 0;
+  padding: 1.1rem 1.2rem 1.15rem; padding-right: 4.4rem; min-height: 6.5rem;
+  background: var(--paper-hi); font-size: .92rem; line-height: 1.5;
+  box-shadow: 0 1px 1px var(--shade-1), 0 12px 20px -14px var(--shade-2);
+  transform: rotate(var(--r, 0deg)); transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.news__list li:nth-child(4n+1) { --r: -.8deg; }
+.news__list li:nth-child(4n+2) { --r: .6deg; }
+.news__list li:nth-child(4n+3) { --r: -.3deg; }
+.news__list li:nth-child(4n) { --r: .9deg; }
+.news__list li:hover { transform: rotate(0deg) translateY(-3px); box-shadow: 0 1px 1px var(--shade-1), 0 18px 26px -14px var(--shade-2); }
+.news__list li:first-child { background: color-mix(in srgb, var(--sky-soft) 45%, var(--paper-hi)); }
+.news__list p { margin: 0; }
+.news__date { /* a postmark */
+  position: absolute; top: .8rem; right: .8rem; width: 3.1rem; height: 3.1rem; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0;
+  border: 1px dashed var(--gilt); box-shadow: 0 0 0 3px var(--paper-hi), 0 0 0 4px var(--gilt-soft);
+  font-family: var(--font-text); font-size: .66rem; color: var(--ink-soft); line-height: 1.1; rotate: 8deg;
+}
+.news__date b { font-family: var(--font-display); font-weight: 400; color: var(--gilt); font-size: .82rem; letter-spacing: .04em; }
+.news__list li:first-child .news__date { box-shadow: 0 0 0 3px color-mix(in srgb, var(--sky-soft) 45%, var(--paper-hi)), 0 0 0 4px var(--gilt-soft); }
+@media (max-width: 620px) { .news__list li { grid-template-columns: none; } }
+.letter { max-width: none; }
+
+/* ── retro vines and blossoms, a little sweeter ── */
+.poster-art .pa-stem { stroke-width: 1.6; }
+.poster-art .pa-leaf { fill: var(--sage); opacity: .9; }
+.poster-art .pa-leaf.light { fill: var(--vellum); opacity: .75; }
+.poster-art .pa-petal { fill: var(--blossom); }
+.poster-art .pa-petal.soft { fill: var(--blossom-hi); }
+.poster-art .pa-heart { fill: var(--gilt); }
+.pa-bud { fill: var(--blossom); stroke: var(--gilt); stroke-width: .8; }
+.pa-spark { fill: var(--vellum); }
+@media (prefers-reduced-motion: no-preference) {
+  .poster-art .pa-stem, .poster-art .pa-hair { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 3s var(--ease) .2s forwards; }
+  .poster-art .pa-spark { transform-box: fill-box; transform-origin: center; animation: twinkle 2.6s ease-in-out calc(var(--i) * -.45s) infinite; }
+}
+.news__list li:first-child { grid-column: span 2; }
+@media (max-width: 620px) { .news__list li:first-child { grid-column: auto; } }
+
+/* ── the tarot hand, tucked into the letter ── */
+.letter { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 2rem; align-items: center; }
+.letter__text p:last-child { margin-bottom: 0; }
+.about .letter .arc { margin: 0; padding: 0; background: none; box-shadow: none; display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+.about .letter .arc__label { text-align: center; }
+.about .letter .arc__title { font-size: .78rem; color: var(--gilt); margin: 0; letter-spacing: .08em; }
+.about .letter .tarot { gap: 0; padding: .3rem .6rem .8rem; }
+.about .letter .tcard { --w: 96px; }
+.about .letter .tcard + .tcard { margin-left: -14px; }
+.about .letter .tcard:nth-child(1) { rotate: -8deg; translate: 0 8px; z-index: 1; }
+.about .letter .tcard:nth-child(2) { rotate: none; z-index: 2; }
+.about .letter .tcard:nth-child(3) { rotate: 8deg; translate: 0 8px; z-index: 1; }
+.about .letter .tcard:hover { z-index: 3; translate: 0 -6px; }
+.about .letter .tcard__face { padding: 12% 6% 0; gap: .1rem; border-width: 3px; }
+.about .letter .leaf__back { border-width: 3px; }
+.about .letter .tcard__num { font-size: .58rem; }
+.about .letter .arc__bloom { width: 54%; margin: 10% 0 6%; }
+.about .letter .arc__what { font-size: .64rem; line-height: 1.2; max-width: 10ch; }
+.about .letter .leaf__face::before { inset: 4% 6% 13%; }
+@media (max-width: 1040px) { .letter { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── section titles as washi-tape labels (no big numerals) ── */
+.heading {
+  display: flex; flex-direction: row; align-items: center; gap: .55rem; width: fit-content;
+  margin: 0 0 clamp(1.4rem, 3vw, 2rem); padding: .42rem 1.5rem .46rem 1.05rem;
+  font-family: var(--font-text); font-style: italic; font-weight: 400; font-size: clamp(1.08rem, 1rem + .35vw, 1.3rem); letter-spacing: .01em; line-height: 1.2; color: var(--night);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, color-mix(in srgb, var(--vellum) 35%, transparent) 7px 9px),
+    color-mix(in srgb, var(--blossom) 62%, var(--paper-hi));
+  clip-path: polygon(0 0, 100% 0, 98.5% 20%, 100% 40%, 98.5% 60%, 100% 80%, 98.5% 100%, 0 100%, 1.5% 80%, 0 60%, 1.5% 40%, 0 20%);
+  rotate: -1.4deg; text-align: left;
+}
+.heading::before {
+  content: ""; width: 16px; height: 16px; flex: none; font-size: 0;
+  background: var(--gilt);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><g fill='black'><circle cx='10' cy='4.2' r='3.6'/><circle cx='15.5' cy='8.2' r='3.6'/><circle cx='13.4' cy='14.6' r='3.6'/><circle cx='6.6' cy='14.6' r='3.6'/><circle cx='4.5' cy='8.2' r='3.6'/></g></svg>") no-repeat center / contain;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><g fill='black'><circle cx='10' cy='4.2' r='3.6'/><circle cx='15.5' cy='8.2' r='3.6'/><circle cx='13.4' cy='14.6' r='3.6'/><circle cx='6.6' cy='14.6' r='3.6'/><circle cx='4.5' cy='8.2' r='3.6'/></g></svg>") no-repeat center / contain;
+}
+.heading::after { display: none; }
+#news-h { background: repeating-linear-gradient(90deg, transparent 0 7px, color-mix(in srgb, var(--vellum) 35%, transparent) 7px 9px), color-mix(in srgb, var(--sky) 60%, var(--paper-hi)); rotate: 1.2deg; }
+#service-h, .service .heading { rotate: .8deg; }
+
+/* ── tarot hand: spread so every card reads; card column not stretched ── */
+.about .letter .tcard + .tcard { margin-left: 4px; }
+.about .letter .tcard:nth-child(1) { rotate: -6deg; translate: 0 6px; }
+.about .letter .tcard:nth-child(3) { rotate: 6deg; translate: 0 6px; }
+.about__grid { align-items: start; }
+.about__grid > .sheet--card { margin-top: 1.5rem; }
+.about__grid { grid-template-columns: minmax(0, 8fr) minmax(0, 3.6fr); }
+.letter { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.75rem; }
+.about .letter .arc { justify-self: end; }
+
+/* ── About, final: the hand of cards as a figure the letter wraps around ── */
+.letter { display: block; }
+.about .letter .arc { float: right; width: auto; margin: -.25rem -.5rem 1rem 1.75rem; padding: 0; display: flex; flex-direction: column; align-items: center; gap: .25rem; background: none; box-shadow: none; }
+.arc__cap { font-style: italic; font-size: .8rem; color: var(--gilt); letter-spacing: .02em; }
+.letter__text { display: block; }
+.letter__text::after { content: ""; display: block; clear: both; }
+@media (max-width: 820px) {
+  .about__grid { grid-template-columns: minmax(0, 1fr); }
+  .about__grid > .sheet--card { margin-top: 0; }
+}
+@media (max-width: 560px) {
+  .about .letter .arc { float: none; margin: 0 auto 1.25rem; }
+  .about .letter .tarot { flex-wrap: nowrap; }
+  .about .letter .tcard { --w: 84px; }
 }

@@ -117,9 +117,49 @@
       <div class="about__grid">
         <div class="sheet sheet--letter">
           <div class="paper letter" data-torn="top">
+            <figure class="arc" id="arc">
+              <ol class="tarot" aria-label="From models to agents">
+                <li class="tcard" style="--i:0">
+                  <div class="tcard__inner">
+                    <div class="leaf__back" aria-hidden="true"><svg viewBox="0 0 300 520" data-card-back></svg></div>
+                    <a class="leaf__face tcard__face" href="#publications" data-open-album="consistency" title="Where I started: consistency across models">
+                      <svg class="leaf__art" data-leaf-art viewBox="0 0 400 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+                      <span class="tcard__num">I</span>
+                      <span class="arc__bloom" data-bloom="bud" aria-hidden="true"></span>
+                      <span class="arc__what">Consistency</span>
+                    </a>
+                  </div>
+                </li>
+                <li class="tcard" style="--i:1">
+                  <div class="tcard__inner">
+                    <div class="leaf__back" aria-hidden="true"><svg viewBox="0 0 300 520" data-card-back></svg></div>
+                    <a class="leaf__face tcard__face" href="#publications" data-open-album="llm-mde" title="The bridge: language models for modelling">
+                      <svg class="leaf__art" data-leaf-art viewBox="0 0 400 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+                      <span class="tcard__num">II</span>
+                      <span class="arc__bloom" data-bloom="half" aria-hidden="true"></span>
+                      <span class="arc__what">Language models</span>
+                    </a>
+                  </div>
+                </li>
+                <li class="tcard" style="--i:2">
+                  <div class="tcard__inner">
+                    <div class="leaf__back" aria-hidden="true"><svg viewBox="0 0 300 520" data-card-back></svg></div>
+                    <a class="leaf__face tcard__face" href="#publications" data-open-album="agents" title="Where I work now: coding agents and their requirements">
+                      <svg class="leaf__art" data-leaf-art viewBox="0 0 400 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+                      <span class="tcard__num">III</span>
+                      <span class="arc__bloom" data-bloom="full" aria-hidden="true"></span>
+                      <span class="arc__what">Coding agents</span>
+                    </a>
+                  </div>
+                </li>
+              </ol>
+              <figcaption class="arc__cap">From models to agents</figcaption>
+            </figure>
+            <div class="letter__text">
             <p>I am a third-year PhD student at the Karlsruhe Institute of Technology (KIT), in the KASTEL institute, advised by Prof. Anne Koziolek. Before coming to KIT, I completed an MSc in Computer Science at Waseda University in Japan.</p>
             <p>My research is moving from model-driven engineering toward AI coding agents. I study how coding agents work in practice: how requirements change during agent sessions, how agents affect open-source communities, and how multi-agent systems support requirements engineering.</p>
             <p>Before this, I worked on consistency between software models: repairing inconsistencies with automated planning, exploring consistency-preserving paths, and evaluating large language models for model transformation languages.</p>
+            </div>
           </div>
         </div>
         <div class="sheet sheet--card">
@@ -142,64 +182,20 @@
         </div>
       </div>
 
-      <div class="arc" id="arc">
-        <ol class="tarot" aria-label="From models to agents">
-          <li class="tcard" style="--i:0">
-            <div class="tcard__inner">
-              <div class="leaf__back" aria-hidden="true"><svg viewBox="0 0 300 520" data-card-back></svg></div>
-              <a class="leaf__face tcard__face" href="#publications" data-open-album="consistency">
-                <svg class="leaf__art" data-leaf-art viewBox="0 0 400 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-                <span class="tcard__num">I</span>
-                <span class="arc__bloom" data-bloom="bud" aria-hidden="true"></span>
-                <span class="arc__when">Where I started</span>
-                <span class="arc__what">Consistency across models</span>
-              </a>
-            </div>
-          </li>
-          <li class="tcard" style="--i:1">
-            <div class="tcard__inner">
-              <div class="leaf__back" aria-hidden="true"><svg viewBox="0 0 300 520" data-card-back></svg></div>
-              <a class="leaf__face tcard__face" href="#publications" data-open-album="llm-mde">
-                <svg class="leaf__art" data-leaf-art viewBox="0 0 400 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-                <span class="tcard__num">II</span>
-                <span class="arc__bloom" data-bloom="half" aria-hidden="true"></span>
-                <span class="arc__when">The bridge</span>
-                <span class="arc__what">Language models for modelling</span>
-              </a>
-            </div>
-          </li>
-          <li class="tcard" style="--i:2">
-            <div class="tcard__inner">
-              <div class="leaf__back" aria-hidden="true"><svg viewBox="0 0 300 520" data-card-back></svg></div>
-              <a class="leaf__face tcard__face" href="#publications" data-open-album="agents">
-                <svg class="leaf__art" data-leaf-art viewBox="0 0 400 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-                <span class="tcard__num">III</span>
-                <span class="arc__bloom" data-bloom="full" aria-hidden="true"></span>
-                <span class="arc__when">Where I work now</span>
-                <span class="arc__what">Coding agents and their requirements</span>
-              </a>
-            </div>
-          </li>
-        </ol>
-      </div>
     </section>
 
     <!-- Plate III · news -->
     <section class="news" id="news" aria-labelledby="news-h">
       <h2 class="heading" data-plate="III" id="news-h">News</h2>
-      <div class="sheet sheet--news"><div class="paper" data-torn="all"><ol class="news__list" id="news-list"></ol></div></div>
+      <ol class="news__list" id="news-list"></ol>
     </section>
 
-    <!-- Plate IV · the award, a dark plate -->
-    <section class="laurel" id="award" aria-labelledby="laurel-h">
-      <div class="laurel__inner">
-        <svg class="seal" id="seal" viewBox="0 0 400 400" role="img" aria-label="Best Paper Award seal, ECMFA 2026"></svg>
-        <div class="laurel__text">
-          <p class="laurel__kicker">Best Paper Award, ECMFA 2026, Rennes</p>
-          <h2 id="laurel-h">LLM4MTLs: Automated Generation and Empirical Evaluation of Model Transformation Languages</h2>
-          <p>An automated workflow that builds and compares prompting strategies for generating model transformation code, evaluated on ATL, ETL, QVTo and the Reactions language with three LLMs. Few-shot examples consistently improve syntactic correctness; semantic correctness depends on the language.</p>
-          <p class="laurel__links"><a href="https://doi.org/10.5381/jot.2026.25.3.a22">Read the paper</a><a href="https://arxiv.org/abs/2606.25193">arXiv</a></p>
-        </div>
+    <!-- the award, as a quiet ribbon -->
+    <section class="ribbon" id="award" aria-label="Best Paper Award">
+      <div class="ribbon__inner">
+        <svg class="seal" id="seal" viewBox="0 0 400 400" aria-hidden="true"></svg>
+        <p class="ribbon__text"><span class="ribbon__kicker">Best Paper Award, ECMFA 2026</span>
+          <a href="https://doi.org/10.5381/jot.2026.25.3.a22">LLM4MTLs: Automated Generation and Empirical Evaluation of Model Transformation Languages</a></p>
       </div>
     </section>
 
@@ -218,6 +214,7 @@
           <div class="rose-sticky">
             <svg class="rose" id="rose" viewBox="0 0 600 600" role="group" aria-label="Rose window of publications"></svg>
             <p class="rose__caption" id="rose-caption" aria-live="polite"></p>
+            <p class="rose__hint"><svg viewBox="0 0 42 24" aria-hidden="true"><path d="M1 19 C 9 21, 12 6, 22 10 S 30 14, 33 12"/><path class="tip" d="M41 12 L 32 7.5 L 34 12 L 32 16.5 Z"/></svg>Click a pane to open its paper, or a line's name for the whole group.</p>
             <ul class="rose__key" aria-label="Key">
               <li><span class="key-jewel" aria-hidden="true"></span>First-authored</li>
               <li><span class="key-gilt" aria-hidden="true"></span>Best Paper Award</li>
