@@ -154,7 +154,7 @@
     function wake(cross) {
       if (!napping) return;
       napping = false; clearTimeout(napT); cat.classList.remove("is-napping");
-      if (cross) { mood("angry", 1700); poke("is-pounce", pick(["hmph!", "MRAOW.", "grr.", "five more minutes…"])); }
+      if (cross) { mood("angry", 1700); poke("is-pounce", pick(["(｀へ´)", "MRAOW!", "grrr…", "zzz… (－_－)"])); }
       else { mood("yawn", 1300); say("mrrrow~"); }
     }
     /* cats push things off ledges: a ball of yarn appears, gets a look, then goes over the edge */
@@ -165,12 +165,12 @@
       setTimeout(function () { say("…"); }, 500);
       setTimeout(function () {
         poke("is-pounce"); y.classList.add("is-falling");
-        say(pick(["oops.", "…wasn't me", "mrrp?"]));
+        say(pick(["(・ω・)?", "(¬‿¬)", "mrrp?"]));
       }, 1500);
       setTimeout(function () { y.remove(); mood(null); }, 3300);
     }
     function scratch() {
-      mood("angry", 1900); poke("is-trap", pick(["mine!", "hehe."]));
+      mood("angry", 1900); poke("is-trap", pick(["(=｀ω´=)", "(=^ω^=)"]));
       var s = document.createElement("span"); s.className = "cat__scratch"; s.setAttribute("aria-hidden", "true"); s.innerHTML = "<i></i><i></i><i></i>";
       cat.appendChild(s); setTimeout(function () { s.remove(); }, 3200);
     }
@@ -182,17 +182,17 @@
       var tx = (hr.left + hr.width * .55 - br.left) / k - cat.offsetWidth / 2;
       mood("smug");
       onArrive = function () {
-        poke("is-pounce", pick(["boop!", "hehe.", "tilted. better."]));
+        poke("is-pounce", pick(["mrrp! (=^･ω･^=)", "(=^ω^=)", "(￣ω￣)"]));
         hd.classList.remove("is-bonked"); void hd.offsetWidth; hd.classList.add("is-bonked");
         setTimeout(function () { hd.classList.remove("is-bonked"); mood(null); }, 1400);
       };
       if (!place(freeX(tx), true)) arrive();
     }
     var MIS = {
-      nap: function () { napping = true; mood("sleepy"); cat.classList.add("is-napping"); say("nap time…"); napT = setTimeout(function () { wake(false); }, 10000); },
+      nap: function () { napping = true; mood("sleepy"); cat.classList.add("is-napping"); say("zzz… (=˘ω˘=)"); napT = setTimeout(function () { wake(false); }, 10000); },
       yawn: function () { mood("yawn", 1500); say("nyaaa…"); },
       blep: function () { mood("blep", 3500); },
-      stare: function () { mood("smug", 2600); say(pick(["…", "hmm."])); },
+      stare: function () { mood("smug", 2600); say(pick(["…", "(=・ω・=)"])); },
       knock: knock, knock2: knock,
       scratch: scratch,
       bonk: bonk,
@@ -236,7 +236,7 @@
       crouching = true; cat.classList.toggle("is-left", dx < 0); cat.classList.add("is-crouch"); say("!");
       setTimeout(function () {
         cat.classList.remove("is-crouch"); crouching = false;
-        onArrive = function () { poke("is-pounce", pick(["aw…", "got it!", "mrrp!", "where'd it go?"])); mood("happy", 1400); };
+        onArrive = function () { poke("is-pounce", pick(["mew… (´･ω･`)", "mrrp! (=^▽^=)", "mrrp!", "mew? (・ω・)"])); mood("happy", 1400); };
         if (!place(freeX((cx || 0) + dx), true)) arrive();
       }, 650);
     }
@@ -248,7 +248,7 @@
       lastWhoa = Date.now();
       if (napping) { wake(true); return; }
       mood("shock", 1100); cat.classList.remove("is-whoa"); void cat.offsetWidth; cat.classList.add("is-whoa");
-      say(pick(["whoa!", "eek!", "slow down!"]));
+      say(pick(["(⊙ω⊙)!", "MEW?!", "(=ﾟωﾟ=)!!"]));
       setTimeout(function () { cat.classList.remove("is-whoa"); }, 900);
     }, { passive: true });
     /* selected text is something shiny */
@@ -256,7 +256,7 @@
     document.addEventListener("selectionchange", function () {
       var t = String(window.getSelection()); if (t.length < 3 || held || napping || !onScreen() || Date.now() - lastSel < 15000) return;
       lastSel = Date.now(); mood("shock", 700);
-      setTimeout(function () { mood("happy", 1300); say(pick(["ooh, shiny ✿", "ooh!"])); }, 700);
+      setTimeout(function () { mood("happy", 1300); say(pick(["nya ✿ (=✪ω✪=)", "(=✪ω✪=)"])); }, 700);
     });
     /* ── a toy on the ledge: drag it next to the cat (or press it) and the cat pushes it off ── */
     var toy = document.createElement("button");
@@ -286,7 +286,7 @@
         cat.classList.toggle("is-left", !right); mood("smug"); say("…");
         setTimeout(function () {
           poke("is-pounce"); toy.style.setProperty("--fx", (right ? 18 : -18) + "px"); toy.classList.add("is-falling");
-          say(pick(["oops.", "…wasn't me", "gravity works.", "mrrp?"]));
+          say(pick(["(・ω・)?", "(¬‿¬)", "(=ΦωΦ=)", "mrrp?"]));
           setTimeout(function () { toy.hidden = true; mood(null); setTimeout(spawnToy, 6000); }, 1500);
         }, reduce ? 300 : 900);
       };
@@ -334,7 +334,7 @@
       mood("smug");
       onArrive = function () {
         cat.classList.toggle("is-left", !fromLeft);
-        poke("is-paw", pick(["crooked. better.", "hmm.", "oops."]));
+        poke("is-paw", pick(["(￣ω￣)", "(=・ω・=)", "(・ω・)?"]));
         var el = best.el, sgn = fromLeft ? 1 : -1;
         el.style.animation = "none";
         el.style.transition = "rotate .45s cubic-bezier(.3,1.5,.5,1), translate .45s cubic-bezier(.3,1.5,.5,1)";
@@ -362,10 +362,10 @@
       if (r.top < 70 || r.top > innerHeight - 20) return knock();
       var w = cat.offsetWidth, h = cat.offsetHeight;
       var x = ((r.left + r.right) / 2 - br.left) / k - w / 2, y = (r.top - br.top) / k + 9 - cat.offsetTop - h;
-      sitting = t; mood("happy"); say(pick(["up!", "mrrp!"]));
+      sitting = t; mood("happy"); say(pick(["prrt!", "mrrp!"]));
       jumpTo(x, y, reduce ? 0 : 650, function () {
         if (sitting !== t) return;
-        t.classList.add("is-sat"); mood("smug", 2000); poke("is-pounce", pick(["comfy.", "my tab.", "comfy.", "this one's mine"]));
+        t.classList.add("is-sat"); mood("smug", 2000); poke("is-pounce", pick(["prrr… (=˘ω˘=)", "(=^･ω･^=)", "prrr… (=˘ω˘=)", "mrrp ♥"]));
       });
       sitT = setTimeout(function () { hopOff(); }, 7000);
     }
@@ -384,7 +384,7 @@
     function hello() {
       if (!helloPending || !onScreen() || held) return;
       helloPending = false;
-      setTimeout(function () { mood("love", 2400); say(visits > 3 ? pick(["you again! ♥", "missed you ♥", "my favourite human!"]) : "you're back!"); hearts(4); }, 900);
+      setTimeout(function () { mood("love", 2400); say(visits > 3 ? pick(["nya ♥ (=^･ｪ･^=)", "mrrrp ♥", "(=^‥^=)♥"]) : "mew! ♥"); hearts(4); }, 900);
     }
     setTimeout(function () { hello(); spawnToy(); }, 1600);
     addEventListener("scroll", function () { if (helloPending) hello(); }, { passive: true });
@@ -402,13 +402,13 @@
     /* drag it along the top edge; a plain click is a pat */
     var lastPart = null;
     var REACT = {
-      head: ["is-pat", ["purr…", "prrrr ♥", "nya~", "more pets!"], 3, false, "happy"],
-      ear: ["is-ear", ["mrr!", "hey!", "mrr?"], 0, false, "angry"],
-      nose: ["is-boop", ["mew?", "achoo!", "mew?"], 1, false, "blep"],
-      belly: ["is-trap", ["hssss~", "gotcha!", "nope!"], 0, false, "angry"],
-      paw: ["is-paw", ["hi!", "mrrp", "prrr…"], 2, false, "love"],
+      head: ["is-pat", ["purr…", "prrrr ♥", "nya~", "prrr (=^ω^=)"], 3, false, "happy"],
+      ear: ["is-ear", ["mrr!", "(=｀ェ´=)", "mrr?"], 0, false, "angry"],
+      nose: ["is-boop", ["mew?", "(>ω<)", "mew?"], 1, false, "blep"],
+      belly: ["is-trap", ["hssss~", "hsss!", "(=`ω´=)"], 0, false, "angry"],
+      paw: ["is-paw", ["mew~", "mrrp", "prrr…"], 2, false, "love"],
       tail: ["is-tail", ["…mew?", "prrp!", "…mew?"], 0, true],
-      crown: ["is-glow", ["achoo!", "nya ✿", "pretty?"], 4],
+      crown: ["is-glow", ["(>ω<)", "nya ✿", "(=^･ω･^=)✿"], 4],
       halo: ["is-glow", ["…?", "prrt ✦"], 3]
     };
     var cy = 0, runT;
@@ -416,7 +416,7 @@
     cat.addEventListener("pointerdown", function (e) {
       lastPoke = Date.now();
       if (napping) { wake(true); justWoke = true; return; }
-      if (sitting) { hopOff(); say(pick(["fine.", "hmph."])); justWoke = true; return; }
+      if (sitting) { hopOff(); say(pick(["(￣ー￣)", "(｀へ´)"])); justWoke = true; return; }
       var p = e.target.closest && e.target.closest("[data-part]"); lastPart = p ? p.getAttribute("data-part") : null;
       held = { x0: e.clientX, y0: e.clientY, c0: cx || 0, moved: false, off: false };
       clearTimeout(runT); cat.classList.remove("is-running");
@@ -442,7 +442,7 @@
       cat.classList.remove("is-held");
       cat.dataset.dragged = was ? "1" : "";
       if (!was) return;
-      if (!off) { mood("smug", 1400); poke("is-pounce", "phew."); return; }
+      if (!off) { mood("smug", 1400); poke("is-pounce", "(=ˇωˇ=)"); return; }
       /* let go: land, then scramble back up to the ledge */
       cat.classList.add("is-landed"); mood("dizzy");
       setTimeout(function () {
@@ -456,7 +456,7 @@
         runT = setTimeout(function () {
           cat.classList.remove("is-running", "is-scared");
           mood(pick(["angry", "smug", "dizzy"]), 1500);
-          poke("is-pounce", ["phew.", "hmph.", "mrrp."][Math.floor(Math.random() * 3)]);
+          poke("is-pounce", ["(=ˇωˇ=)", "(｀へ´)", "mrrp."][Math.floor(Math.random() * 3)]);
         }, ms + 30);
       }, reduce ? 0 : 260);
     }
