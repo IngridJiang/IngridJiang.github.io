@@ -1101,3 +1101,25 @@ button { font: inherit; color: inherit; }
 .rose__lines { max-width: 340px; }
 .rose__lines a { white-space: normal; }
 .rose__lines span { overflow: visible; text-overflow: clip; }
+
+/* ── the poster as a Mucha arch, with vines spilling out of it ── */
+@media (min-width: 821px) {
+  .sheet--sky { transform: rotate(-1.8deg); filter: drop-shadow(0 18px 22px var(--shade-2)); }
+  .sheet--sky .paper { box-shadow: none; }
+  .cut--halo { top: 44%; transform: translate(-50%, -50%) rotate(-5deg); }
+}
+.spill { position: absolute; overflow: visible; pointer-events: none; z-index: 2; }
+.spill--r { right: -16%; top: 16%; width: 34%; }
+.spill--l { left: -9%; bottom: 4%; width: 22%; }
+.spill .pa-stem { fill: none; stroke: var(--gilt); stroke-width: 1.6; stroke-linecap: round; }
+.spill .pa-hair { fill: none; stroke: color-mix(in srgb, var(--gilt) 55%, transparent); stroke-width: .9; }
+.spill .pa-leaf { fill: var(--sage); opacity: .9; }
+.spill .pa-leaf.light { fill: color-mix(in srgb, var(--sage) 45%, #fff); }
+.spill .pa-petal { fill: var(--blossom); }
+.spill .pa-petal.soft { fill: var(--blossom-hi); }
+.spill .pa-heart { fill: var(--gilt); }
+@media (prefers-reduced-motion: no-preference) {
+  .spill .pa-stem, .spill .pa-hair { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 2.6s var(--ease) .8s forwards; }
+}
+@media (max-width: 820px) { .spill { display: none; } }
+@media print { .spill { display: none; } }

@@ -353,11 +353,47 @@
       el.innerHTML = '<circle class="b-halo" cx="52" cy="52" r="50" style="fill: var(--paper-hi); stroke: none"/>' + inner;
     });
   }
+  /* a Mucha arch: smooth round top, torn paper bottom (measured in px, redrawn on resize) */
+  function archTear(el, rnd) {
+    function draw() {
+      var w = el.offsetWidth, h = el.offsetHeight, rv = Math.min(w * .5, h * .4), pts = [], i, n = 48, amp = 6;
+      if (!w || !h) return;
+      pts.push("0px " + h * .98 + "px");
+      for (i = 0; i <= n; i++) { var t = Math.PI - (i / n) * Math.PI; pts.push(f(w / 2 + (w / 2) * Math.cos(t)) + "px " + f(rv - rv * Math.sin(t)) + "px"); }
+      var bottom = [];
+      for (i = 44; i >= 0; i--) bottom.push(f((i / 44) * w) + "px " + f(h - (el._tb ? el._tb[i] : 0)) + "px");
+      el.style.clipPath = "polygon(" + pts.concat(bottom).join(",") + ")";
+    }
+    el._tb = []; for (var i = 0; i <= 44; i++) el._tb.push(rnd() * 6);
+    draw();
+    window.addEventListener("resize", draw);
+  }
+
+  /* vines that grow out past the poster's edge */
+  function buildSpill() {
+    var sheet = document.querySelector(".sheet--sky");
+    if (!sheet) return;
+    var n = 0;
+    function L(x, y, d, l, c) { return '<g class="gl" style="--i:' + (n++ % 9) + '">' + leaf(x, y, d, l, c) + "</g>"; }
+    function B(x, y, r, t) { return '<g class="gb" style="--i:' + (n++ % 9) + '">' + blossom(x, y, r, "pa-petal" + (t ? " " + t : ""), "pa-heart") + "</g>"; }
+    var right = '<svg class="spill spill--r" viewBox="0 0 220 240" aria-hidden="true">' +
+      '<path class="pa-stem" d="M4 200 C 40 190, 60 150, 50 120 S 70 60, 120 58 C 150 57, 168 80, 156 98 C 148 110, 132 104, 136 94"/>' +
+      '<path class="pa-hair" d="M10 214 C 60 214, 90 196, 110 170 S 160 150, 190 160"/>' +
+      L(50, 126, -150, 26, "pa-leaf") + L(62, 92, -30, 22, "pa-leaf light") + L(96, 62, -100, 22, "pa-leaf") + L(150, 158, -20, 20, "pa-leaf light") + L(34, 178, 30, 22, "pa-leaf") +
+      B(136, 94, 12) + B(190, 160, 9, "soft") + B(84, 66, 7, "soft") + "</svg>";
+    var left = '<svg class="spill spill--l" viewBox="0 0 200 200" aria-hidden="true">' +
+      '<path class="pa-stem" d="M196 30 C 150 40, 120 20, 90 44 S 40 90, 30 140 C 26 160, 40 172, 52 164"/>' +
+      L(120, 34, 200, 22, "pa-leaf") + L(78, 64, 150, 24, "pa-leaf light") + L(44, 104, 210, 22, "pa-leaf") + L(36, 150, 120, 18, "pa-leaf light") +
+      B(52, 164, 10, "soft") + B(100, 42, 7) + "</svg>";
+    sheet.insertAdjacentHTML("beforeend", right + left);
+  }
+
   function tear() {
     var seed = 7;
     function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
     [].forEach.call(document.querySelectorAll("[data-torn]"), function (el) {
       var m = el.getAttribute("data-torn");
+      if (m === "arch") { archTear(el, rnd); return; }
       var T = m === "all" || m === "y" || m === "top", B = m === "all" || m === "y" || m === "bottom";
       var L = m === "all" || m === "x", R = m === "all" || m === "x";
       var amp = 6, pts = [], i, n = 44, k = 12;
@@ -672,6 +708,7 @@
   linePointer();
   buildRose();
   buildGarland(document.getElementById("garland"));
+  buildSpill();
   (function latest() {
     var ol = document.getElementById("latest"), news = window.NEWS || [];
     if (!ol) return;
