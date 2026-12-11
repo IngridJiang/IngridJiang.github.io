@@ -1160,22 +1160,23 @@ button { font: inherit; color: inherit; }
 @media (min-width: 821px) and (max-width: 1100px) { .note .ties { flex-wrap: wrap; row-gap: .3rem; } }
 
 @media (min-width: 1001px) and (max-width: 1240px) { .note .ties { flex-wrap: nowrap; gap: .6rem; } .note .ties a { font-size: .78rem; } }
-/* Email: no mail link; pointing at it shows the address written with [at] */
-.mail { position: relative; color: var(--sky-deep); cursor: default; white-space: nowrap;
-  text-decoration: underline 1px var(--sky); text-underline-offset: .22em; }
+/* Email: no mail link. Desktop: hover shows the [at] address; touch screens: written out in full */
+.mail { position: relative; color: var(--sky-deep); cursor: default; white-space: nowrap; }
+.mail__label { text-decoration: underline 1px var(--sky); text-underline-offset: .22em; }
 .note .ties .mail { font-size: .84rem; }
 @media (min-width: 1001px) and (max-width: 1240px) { .note .ties .mail { font-size: .78rem; } }
-.colophon__ties .mail { display: inline-block; padding: .18rem .75rem; font-size: .76rem; text-decoration: none;
+.colophon__ties .mail { display: inline-block; padding: .18rem .75rem; font-size: .76rem;
   border: 1px solid color-mix(in srgb, var(--gilt) 55%, transparent); border-radius: 999px; color: var(--vellum); }
-.mail::after { content: attr(data-mail); position: absolute; right: 0; bottom: calc(100% + .4rem); translate: 0 4px;
-  padding: .25rem .55rem; white-space: nowrap; font-size: .78rem; color: var(--ink); background: var(--paper-hi);
-  box-shadow: 0 0 0 1px var(--gilt-soft), 0 6px 14px -8px var(--shade-2); opacity: 0; pointer-events: none;
-  transition: opacity .15s, translate .15s; z-index: 10; }
-.mail:hover::after, .mail:focus::after { opacity: 1; translate: 0 0; }
-/* touch screens and phones: no hover, so the address is simply written out in place of "Email" */
+.colophon__ties .mail__label { text-decoration: none; }
+.mail__addr { position: absolute; right: 0; bottom: calc(100% + .4rem); padding: .25rem .55rem; font-size: .78rem; color: var(--ink);
+  background: var(--paper-hi); box-shadow: 0 0 0 1px var(--gilt-soft), 0 6px 14px -8px var(--shade-2);
+  opacity: 0; translate: 0 4px; pointer-events: none; transition: opacity .15s, translate .15s; z-index: 10; }
+.mail:hover .mail__addr, .mail:focus .mail__addr { opacity: 1; translate: 0 0; }
 @media (hover: none), (max-width: 760px) {
-  .mail { font-size: 0 !important; text-decoration: none; cursor: text; user-select: all; }
-  .mail::before { content: attr(data-mail); font-size: .82rem; color: var(--ink); }
-  .colophon__ties .mail::before { font-size: .76rem; color: var(--vellum); }
-  .mail::after { display: none; }
+  .mail { cursor: text; white-space: normal; }
+  .mail__label { text-decoration: none; }
+  .mail__label::after { content: ":"; }
+  .mail__addr { position: static; opacity: 1; translate: none; padding: 0 0 0 .3em; background: none; box-shadow: none;
+    font-size: inherit; color: inherit; white-space: nowrap; user-select: all; pointer-events: auto; }
+  .note .ties .mail { color: var(--ink); }
 }
