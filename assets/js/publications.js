@@ -11,7 +11,7 @@ window.ALBUMS = [
   {
     id: "agents",
     numeral: "I",
-    title: "Coding Agents at Work",
+    title: "AI Coding Agents",
     short: "Coding agents",
     blurb:
       "How developers work with AI coding agents: requirements that appear after the agent has started coding, changes in open-source contributor communities, and multi-agent systems for requirements engineering.",
@@ -43,7 +43,7 @@ window.ALBUMS = [
 ];
 
 window.PUBLICATIONS = [
-  /* ── I · Coding Agents at Work ───────────────────────────────── */
+  /* ── I · AI Coding Agents ───────────────────────────────── */
   {
     album: "agents",
     title: "Requirements After the First Edit: Mining Late Requirement Emergence and Rework in Real-World Coding-Agent Sessions",
