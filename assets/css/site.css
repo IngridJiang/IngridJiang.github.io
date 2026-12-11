@@ -1146,3 +1146,8 @@ button { font: inherit; color: inherit; }
   .masthead nav a { font-size: .8rem; }
 }
 .letter a strong { color: inherit; }
+/* the four profile links on one line in the hero note */
+@media (min-width: 821px) {
+  .note .ties { flex-wrap: nowrap; gap: .85rem; }
+  .note .ties a { font-size: .84rem; white-space: nowrap; }
+}
