@@ -1145,3 +1145,4 @@ button { font: inherit; color: inherit; }
   .masthead nav { gap: .6rem; margin-inline: auto; }
   .masthead nav a { font-size: .8rem; }
 }
+.letter a strong { color: inherit; }
