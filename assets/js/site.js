@@ -779,7 +779,7 @@
   (function petals() {
     var box = document.createElement("div"); box.className = "petals"; box.setAttribute("aria-hidden", "true");
     var h = "";
-    for (var i = 0; i < 16; i++) {
+    for (var i = 0; i < 22; i++) {
       var x = (i * 61 + 7) % 100, s = 9 + (i * 7) % 8, t = 13 + (i * 5) % 10, d = -((i * 3.7) % 20), dr = (i % 2 ? -1 : 1) * (30 + (i * 13) % 50);
       h += '<i style="--x:' + x + "%;--s:" + s + "px;--t:" + t + "s;--d:" + d.toFixed(1) + "s;--drift:" + dr + 'px"></i>';
     }

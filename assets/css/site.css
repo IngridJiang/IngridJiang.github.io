@@ -1273,7 +1273,9 @@ button { font: inherit; color: inherit; }
 }
 
 /* ── computers: the window sits a little higher, and a vine reaches across to the cards ── */
-.spill--reach { left: 93%; top: 30%; width: 52%; z-index: 0; }
+.spill--reach { left: 93%; top: 30%; width: 52%; }
+/* vines that leave the window climb over its frame, in front of it */
+.sheet--sky .spill { z-index: 3; }
 @media (min-width: 821px) {
   .sheet--sky { top: -3%; }
   .cut--halo { top: 40%; }
