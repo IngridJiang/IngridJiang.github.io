@@ -363,10 +363,47 @@
       var bottom = [];
       for (i = 44; i >= 0; i--) bottom.push(f((i / 44) * w) + "px " + f(h - (el._tb ? el._tb[i] : 0)) + "px");
       el.style.clipPath = "polygon(" + pts.concat(bottom).join(",") + ")";
+      archVine(el, w, h, rv);
     }
     el._tb = []; for (var i = 0; i <= 44; i++) el._tb.push(rnd() * 6);
     draw();
     window.addEventListener("resize", draw);
+  }
+
+  /* two stems twine along the arch's left shoulder, hugging its real outline */
+  function archVine(el, w, h, rv) {
+    var sheet = el.parentNode, svg = sheet.querySelector(".arch-vine");
+    if (!svg) { sheet.insertAdjacentHTML("beforeend", '<svg class="arch-vine" aria-hidden="true"></svg>'); svg = sheet.querySelector(".arch-vine"); }
+    svg.setAttribute("viewBox", "0 0 " + f(w) + " " + f(h));
+    function P(t, off) { /* point on the arch at angle t, pushed off along the normal (+ = outside) */
+      var x = w / 2 + (w / 2) * Math.cos(t), y = rv - rv * Math.sin(t);
+      var nx = Math.cos(t) * rv, ny = -Math.sin(t) * (w / 2), L = Math.hypot(nx, ny) || 1;
+      return [x + nx / L * off, y + ny / L * off];
+    }
+    function stem(phase, amp) {
+      var d = "", i, n = 40, t0 = Math.PI, t1 = Math.PI * .5;
+      /* start a little way down the straight left side, inside the paper */
+      d += "M" + f(14 + amp) + " " + f(rv + h * .2);
+      for (i = 0; i <= n; i++) {
+        var t = t0 + (t1 - t0) * (i / n), p = P(t, Math.sin(i / n * 9 + phase) * amp - 10);
+        d += " L" + f(p[0]) + " " + f(p[1]);
+      }
+      return '<path class="pa-stem" d="' + d + '"/>';
+    }
+    var o = [stem(0, 5), stem(Math.PI, 4)], k = 0;
+    function along(fr) { return Math.PI - fr * Math.PI * .5; }
+    [[.1, 1], [.22, -1], [.36, 1], [.5, -1], [.66, 1], [.8, -1], [.92, 1]].forEach(function (q) {
+      var t = along(q[0]), p = P(t, q[1] * 6 - 9), tang = Math.atan2(-Math.cos(t) * rv, -Math.sin(t) * (w / 2)) * 180 / Math.PI;
+      o.push('<g class="gl" style="--i:' + (k++ % 9) + '">' + leaf(f(p[0]), f(p[1]), f(tang + (q[1] > 0 ? -50 : 50)), 15, k % 2 ? "pa-leaf" : "pa-leaf light") + "</g>");
+    });
+    [[.3, 11, ""], [.44, 7, "soft"], [.6, 8, ""], [.16, 6, "soft"]].forEach(function (q) {
+      var p = P(along(q[0]), -6);
+      o.push('<g class="gb" style="--i:' + (k++ % 9) + '">' + blossom(f(p[0]), f(p[1]), q[1], "pa-petal" + (q[2] ? " " + q[2] : ""), "pa-heart") + "</g>");
+    });
+    /* a tendril dropping off the shoulder */
+    var s0 = P(along(.3), 6), s1 = P(along(.3), 26);
+    o.push('<path class="pa-hair" d="M' + f(s0[0]) + " " + f(s0[1]) + " C " + f(s1[0]) + " " + f(s0[1] + 4) + ", " + f(s1[0] - 4) + " " + f(s1[1] + 18) + ", " + f(s1[0] + 6) + " " + f(s1[1] + 16) + '"/>');
+    svg.innerHTML = o.join("");
   }
 
   /* vines that grow out past the poster's edge */
@@ -385,15 +422,7 @@
       '<path class="pa-stem" d="M196 30 C 150 40, 120 20, 90 44 S 40 90, 30 140 C 26 160, 40 172, 52 164"/>' +
       L(120, 34, 200, 22, "pa-leaf") + L(78, 64, 150, 24, "pa-leaf light") + L(44, 104, 210, 22, "pa-leaf") + L(36, 150, 120, 18, "pa-leaf light") +
       B(52, 164, 10, "soft") + B(100, 42, 7) + "</svg>";
-    var tl = '<svg class="spill spill--tl" viewBox="0 0 200 240" aria-hidden="true">' +
-      '<path class="pa-stem" d="M132 240 C 128 214, 112 186, 96 160 C 82 136, 64 112, 46 94 C 30 78, 16 62, 22 48 C 27 37, 42 38, 40 50"/>' +
-      '<path class="pa-stem" d="M78 128 C 92 100, 118 78, 150 66 C 170 59, 186 60, 190 70"/>' +
-      '<path class="pa-hair" d="M104 172 C 92 150, 80 140, 66 136"/>' +
-      L(98, 164, 200, 20, "pa-leaf") + L(64, 114, 150, 20, "pa-leaf light") + L(40, 86, 220, 18, "pa-leaf") + L(122, 84, 230, 18, "pa-leaf light") + L(160, 64, 160, 16, "pa-leaf") + L(24, 60, 120, 16, "pa-leaf light") +
-      B(40, 50, 10) + B(190, 70, 8, "soft") + B(66, 136, 6, "soft") +
-      '<path class="pa-spark" d="' + star(14, 22, 5, 1.5, 4) + '"/><path class="pa-spark" d="' + star(74, 30, 6, 1.7, 4) + '"/><path class="pa-spark" d="' + star(118, 40, 3.5, 1, 4) + '"/>' +
-      "</svg>";
-    sheet.insertAdjacentHTML("beforeend", right + left + tl);
+    sheet.insertAdjacentHTML("beforeend", right + left);
   }
 
   function tear() {
