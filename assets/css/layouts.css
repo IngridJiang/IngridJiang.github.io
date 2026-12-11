@@ -298,3 +298,25 @@
   .layout-book .cat.is-running svg { animation-duration: .22s; }
 }
 @keyframes cat-hops { 0%, 100% { translate: 0 0; } 45% { translate: 0 -7px; } }
+
+/* phones: the tab row sits fully above the page, in front of it */
+@media (max-width: 760px) {
+  .layout-book .book { padding-top: 0; }
+  .layout-book .book__tabs { position: relative; top: auto; left: auto; z-index: 3; display: flex; gap: .3rem; margin: 0 .3rem -1px; max-width: none;
+    overflow-x: auto; scrollbar-width: none; padding-top: .3rem; }
+  .layout-book .book__tabs::-webkit-scrollbar { display: none; }
+  .layout-book .book__tab { flex: none; translate: 0 0; padding: .45rem .75rem .5rem; border-radius: 10px 10px 0 0; box-shadow: none; opacity: .78; }
+  .layout-book .book__tab:hover { translate: 0 0; }
+  .layout-book .book__tab[aria-selected="true"] { opacity: 1; padding-bottom: .65rem; margin-top: -.2rem; }
+  .layout-book .cat { top: -74px; }
+}
+@media (max-width: 400px) {
+  .layout-book .book__tabs { gap: .2rem; margin-inline: .15rem; }
+  .layout-book .book__tab { padding: .4rem .5rem .45rem; font-size: .74rem; }
+  .layout-book .book__tab-flower { display: none; }
+  .about .letter .tcard { --w: 70px; }
+  .about .letter .tarot { padding-inline: 0; }
+  .letter { padding-inline: 1rem; }
+  .about__grid, .about__grid > * { min-width: 0; }
+}
+@media (max-width: 400px) { .about .letter .arc__what { font-size: .54rem; letter-spacing: 0; } }
