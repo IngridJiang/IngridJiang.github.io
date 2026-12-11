@@ -303,3 +303,24 @@
 @media (prefers-reduced-motion: no-preference) { .cat.is-toot svg { animation: cat-hop .5s var(--ease); } }
 .cat__tail { filter: drop-shadow(0 0 .5px var(--cat-line)) drop-shadow(0 0 .5px var(--cat-line)); }
 .cat .cat__white { fill: #f5f7fa; }
+
+/* pulled off the ledge: panic, then a scramble home */
+.layout-book .cat { translate: var(--cx, 0px) var(--cy, 0px); transition-timing-function: cubic-bezier(.3, .7, .4, 1); }
+.cat.is-held { cursor: grabbing; z-index: 8; }
+.cat.is-scared .cat__eye { scale: 1.45; transform-box: fill-box; transform-origin: center; }
+.cat.is-scared .cat__glint { opacity: 0; }
+.cat.is-scared .cat__ear--l { rotate: -28deg; } .cat.is-scared .cat__ear--r { rotate: 28deg; }
+.cat.is-scared .cat__tailpath, .cat.is-scared .cat__tailtip { stroke-width: 12; }
+.cat.is-scared .cat__blush { opacity: 0; }
+.cat.is-scared::after { content: "! !"; position: absolute; top: -6%; right: 4%; font: 700 .8rem/1 var(--font-text); color: var(--blossom); letter-spacing: .1em; rotate: 12deg; }
+.cat.is-scared svg { scale: 1.08; }
+.cat.is-scared.is-left svg { scale: -1.08 1.08; }
+@media (prefers-reduced-motion: no-preference) {
+  .cat.is-scared.is-held svg { animation: cat-tremble .12s linear infinite; }
+  .cat.is-scared.is-held .cat__paw, .cat.is-scared.is-held [data-part="paw"] { animation: cat-kick .3s ease-in-out infinite; }
+  .cat.is-landed svg { animation: cat-land .26s var(--ease); }
+  .cat.is-running svg { animation: cat-walk .18s ease-in-out infinite; }
+}
+@keyframes cat-tremble { 0%, 100% { translate: 0 0; } 25% { translate: -1px 0; } 75% { translate: 1px 0; } }
+@keyframes cat-kick { 0%, 100% { translate: 0 0; } 50% { translate: 0 4px; } }
+@keyframes cat-land { 0% { scale: 1.1 .85; } 100% { scale: 1; } }

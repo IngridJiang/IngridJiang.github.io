@@ -155,22 +155,50 @@
       crown: ["is-glow", ["*sneezes at flower*", "nya ✿", "*preens*"], 4],
       halo: ["is-glow", ["*stares at nothing*", "prrt ✦"], 3]
     };
+    var cy = 0, runT;
+    function setY(y) { cy = y; cat.style.setProperty("--cy", y + "px"); }
     cat.addEventListener("pointerdown", function (e) {
       var p = e.target.closest && e.target.closest("[data-part]"); lastPart = p ? p.getAttribute("data-part") : null;
-      held = { x0: e.clientX, c0: cx || 0, moved: false };
+      held = { x0: e.clientX, y0: e.clientY, c0: cx || 0, moved: false, off: false };
+      clearTimeout(runT); cat.classList.remove("is-running");
       cat.setPointerCapture(e.pointerId);
     });
     cat.addEventListener("pointermove", function (e) {
       if (!held) return;
-      var dx = e.clientX - held.x0;
-      if (!held.moved && Math.abs(dx) > 5) { held.moved = true; cat.classList.add("is-held"); say("MEW?!"); }
-      if (held.moved) place(held.c0 + dx, false);
+      var dx = e.clientX - held.x0, dy = e.clientY - held.y0;
+      if (!held.moved && Math.hypot(dx, dy) > 5) { held.moved = true; cat.classList.add("is-held"); say("MEW?!"); }
+      if (!held.moved) return;
+      if (!held.off && dy > 22) { /* pulled off the ledge: panic */
+        held.off = true; cat.classList.add("is-scared"); say(["!!!", "MRAOW?!", "HSSS!"][Math.floor(Math.random() * 3)]);
+      }
+      cat.style.transitionDuration = "0ms";
+      if (held.off) {
+        var x = held.c0 + dx; cx = x; cat.style.setProperty("--cx", x + "px");
+        setY(Math.max(-40, Math.min(book.offsetHeight - cat.offsetHeight, dy)));
+      } else place(held.c0 + dx, false);
     });
     function drop() {
       if (!held) return;
-      var was = held.moved; held = null;
-      if (was) { cat.classList.remove("is-held"); poke("is-pounce", "*shakes fur*"); }
+      var was = held.moved, off = held.off; held = null;
+      cat.classList.remove("is-held");
       cat.dataset.dragged = was ? "1" : "";
+      if (!was) return;
+      if (!off) { poke("is-pounce", "*shakes fur*"); return; }
+      /* let go: land, then scramble back up to the ledge */
+      cat.classList.add("is-landed");
+      setTimeout(function () {
+        cat.classList.remove("is-landed");
+        var tx = Math.max(0, Math.min(room(), freeX(Math.max(0, Math.min(room(), cx))))), d = Math.hypot(tx - cx, cy);
+        var ms = reduce ? 0 : Math.min(1400, 250 + d * 1.6);
+        if (Math.abs(tx - cx) > 2) cat.classList.toggle("is-left", tx < cx);
+        cat.classList.add("is-running");
+        cat.style.transitionDuration = ms + "ms";
+        cat.style.setProperty("--cx", tx + "px"); cx = tx; setY(0);
+        runT = setTimeout(function () {
+          cat.classList.remove("is-running", "is-scared");
+          poke("is-pounce", ["*shakes fur*", "hmph.", "*licks paw*"][Math.floor(Math.random() * 3)]);
+        }, ms + 30);
+      }, reduce ? 0 : 260);
     }
     cat.addEventListener("pointerup", drop);
     cat.addEventListener("pointercancel", drop);
