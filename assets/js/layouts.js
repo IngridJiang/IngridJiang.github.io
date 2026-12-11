@@ -238,6 +238,9 @@
     var h = location.hash.slice(1), start = h && document.getElementById(h) && document.getElementById(h).closest(".book__page");
     show(start ? start.dataset.page : "about", false);
     requestAnimationFrame(function () { place(freeX(room() * spot[current]), false); });
+    /* fonts and images change the hero's size: look again once everything has loaded */
+    window.addEventListener("load", function () { place(freeX(cx || 0), false); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(freeX(cx || 0), false); });
   }
 
 })();

@@ -1157,3 +1157,17 @@ button { font: inherit; color: inherit; }
 .contact__mail a { font-weight: 500; }
 .letter__contact { margin-top: 1.1rem; padding-top: .9rem; border-top: 1px dashed var(--gilt-soft); font-size: .95em; }
 .letter__contact a { font-weight: 500; }
+/* contact line in the hero note */
+.note__contact { margin: .55rem 0 .7rem; font-size: .8rem; line-height: 1.5; color: var(--ink-soft); padding-left: 1.4rem; }
+.note__contact a { font-weight: 500; white-space: nowrap; }
+@media (min-width: 821px) {
+  .sheet--note { width: min(34%, 420px); }
+  .sheet--latest { top: 52%; }
+}
+@media (min-width: 821px) and (max-width: 1240px) {
+  .collage { height: clamp(600px, 72svh, 660px); }
+  .sheet--lines { top: 56%; }
+  .sheet--latest { top: 58%; }
+}
+@media (min-width: 821px) and (max-width: 1100px) { .note .ties { flex-wrap: wrap; row-gap: .3rem; } }
+.note__contact .mail { font-weight: 500; color: var(--ink); white-space: nowrap; }
